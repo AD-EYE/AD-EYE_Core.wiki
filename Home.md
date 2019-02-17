@@ -1,6 +1,6 @@
 AD-EYE is a co-simulation platform for Automated Driving Simulations, primarily for the purposes of functional safety.
 
-Buidling blocks:
+* Buidling blocks:
 1. ROS
 2. PreScan
 3. Autoware
@@ -8,33 +8,25 @@ Buidling blocks:
 Box folder: https://kth.app.box.com/folder/53895848591
 
 
-Capabilities:
+**Platform Capabilities:**
 
-•Test automation
+* Test automation
+* Reusable scenario database
+* Code reusability
+* Safety checks
+* Easy configuration
+* Fault Injection
 
-•Reusable scenario database
+**Contributors:**
 
-•Code reusability
+* Naveen Mohan: naveenm@kth.se
+* José Manuel Gaspar Sánchez: jmgs@kth.se
 
-•Safety checks
+**Previous contributors:**
 
-•Easy configuration
-
-•Fault Injection
-
-Contributors:
-
-Naveen Mohan: naveenm@kth.se
-
-José Manuel Gaspar Sánchez: jmgs@kth.se
-
-Previous contributors:
-
-Nicolas Dubois: Internship 2018
-
-Kevin Jebbink: Internship 2018
-
-Students of ESHK group NVIDIA: 2018
+* Nicolas Dubois: Internship 2018
+* Kevin Jebbink: Internship 2018
+* Students of ESHK group NVIDIA: 2018
 
 
 
