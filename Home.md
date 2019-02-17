@@ -1,1 +1,1 @@
-Welcome to the AD-EYE-WASP wiki!
+Welcome to the adeye wiki!
