@@ -9,21 +9,31 @@ Box folder: https://kth.app.box.com/folder/53895848591
 
 
 Capabilities:
+
 •Test automation
+
 •Reusable scenario database
+
 •Code reusability
+
 •Safety checks
+
 •Easy configuration
+
 •Fault Injection
 
 Contributors:
 
 Naveen Mohan: naveenm@kth.se
+
 José Manuel Gaspar Sánchez: jmgs@kth.se
 
 Previous contributors:
+
 Nicolas Dubois: Internship 2018
+
 Kevin Jebbink: Internship 2018
+
 Students of ESHK group NVIDIA: 2018
 
 
