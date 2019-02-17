@@ -1,27 +1,27 @@
 # Info
-[Information about versions](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Information-about-versions)
+[Information about versions](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Information-about-versions)
 
 # Installation
-[Computer setup](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Computer-setup)
+[Computer setup](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Computer-setup)
 
-[Install ROS Kinetic](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Install-ROS-Kinetic)
+[Install ROS Kinetic](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-ROS-Kinetic)
 
-[Install Autoware](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Install-Autoware)
+[Install Autoware](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-Autoware)
 
-[Install Ad-Eye Package](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Install-AdEye-Package)
+[Install Ad-Eye Package](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-AdEye-Package)
 
-[Install Autoware PX2](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Install-Autoware-PX2)
+[Install Autoware PX2](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-Autoware-PX2)
 
-[Install VectorMapper](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Install-VectorMapper)
+[Install VectorMapper](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-VectorMapper)
 
 # Execution
-[Create a point cloud map](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Create-a-point-cloud-map)
+[Create a point cloud map](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Create-a-point-cloud-map)
 
-[Create a vector map](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Create-a-vector-map)
+[Create a vector map](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Create-a-vector-map)
 
-[Run a simulation](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Run-a-simulation)
+[Run a simulation](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Run-a-simulation)
 
-[Run a test automation experiment](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Run-a-test-automation-experiment)
+[Run a test automation experiment](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Run-a-test-automation-experiment)
 
 # Deeper descriptions
-[Detection](https://gits-15.sys.kth.se/jmgs/adeye/wiki/Detection)
+[Detection](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Detection)
