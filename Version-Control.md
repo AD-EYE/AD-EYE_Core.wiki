@@ -1,5 +1,7 @@
 Branching conventions
 
+[guide](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
+
 Commit conventions
 
 Pull requests
