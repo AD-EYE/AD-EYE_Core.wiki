@@ -1,12 +1,12 @@
-Branching conventions
+**Branching conventions**
 
 [guide](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
 
-Commit conventions
+**Commit conventions**
 
-Pull requests
+**Pull requests**
 
-Submodules or embedded repos
+**Submodules or embedded repos**
 
 Autoware
 
