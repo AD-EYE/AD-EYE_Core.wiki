@@ -30,4 +30,4 @@
 [Detection](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Detection)
 
 # Known bugs and possible workarounds
-[Visual C++ Runtime Library: Runtime Error] (https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Error_1_VcPP)
+[Visual C++ Runtime Library: Runtime Error](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Error_1_VcPP)
