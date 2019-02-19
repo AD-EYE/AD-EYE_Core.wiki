@@ -5,8 +5,8 @@ AD-EYE is a co-simulation platform for Automated Driving Simulations, primarily 
 2. PreScan
 3. Autoware
 
-Box folder: https://kth.app.box.com/folder/53895848591
-
+Box folder: [https://kth.app.box.com/folder/53895848591](https://kth.app.box.com/folder/53895848591)
+Trello: [https://trello.com/b/kBRz7fwb/ad-eye](https://trello.com/b/kBRz7fwb/ad-eye)
 
 **Platform Capabilities:**
 
