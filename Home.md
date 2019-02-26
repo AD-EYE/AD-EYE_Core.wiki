@@ -1,7 +1,7 @@
-![Image1](AD-EYE_Overview.png)
-
-
 AD-EYE is a co-simulation platform for Automated Driving Simulations, primarily for the purposes of functional safety.
+
+[[Images/AD-EYE_Overview.png]]
+
 
 **Buidling Blocks:**
 1. ROS (middleware)
