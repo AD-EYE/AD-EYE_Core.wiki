@@ -1,3 +1,4 @@
+[https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/AD-EYE_Overview.jpg] 
 AD-EYE is a co-simulation platform for Automated Driving Simulations, primarily for the purposes of functional safety.
 
 **Buidling Blocks:**
