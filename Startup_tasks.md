@@ -10,9 +10,9 @@ git submodule update --init --recursive
 
 ## Build Autoware packages
 cd /Autoware_Private_Fork/ros  
-catkin_init_workspace
-cd ..
-./catkin_make_release
+catkin_init_workspace  
+cd ..  
+./catkin_make_release  
 
 ## Build AD-EYE packages
 cd /AD-EYE/ROS_Packages/
