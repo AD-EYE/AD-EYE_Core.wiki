@@ -13,8 +13,9 @@ Gridmap
 `sudo apt-get install ros-kinetic-grid-map`
 
 ## Install dependencies: Autoware
+### Package dependencies
 `sudo apt-get install -y python-catkin-pkg python-rosdep python-wstool ros-$ROS_DISTRO-catkin libmosquitto-dev`  
-## Install gksu
+### Install gksu
 The gksu application lets you run Nautilus as a different user which means you will have access to the files and folders that are currently greyed out. To install it use the next command:  
 `sudo apt-get install gksu`
 
