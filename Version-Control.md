@@ -1,12 +1,16 @@
-**Branching conventions**
+*Branching conventions*
 
-[guide](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
+Pushes to the master and dev branch are discouraged (and usually disabled).  
+All integration to 'master' via pull requests assigned to Naveen.  
+All integration to 'dev' via pull requests assigned to José.  
 
-**Commit conventions**
+[Guide based on](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
 
-**Pull requests**
+*Commit conventions*
 
-**Submodules or embedded repos**
+*Pull requests*
+
+*Submodules or embedded repos*
 
 Autoware
 
