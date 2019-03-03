@@ -6,9 +6,6 @@
 # Version Control
 [Information about version control conventions](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Version-Control)
 
-
-
-
 # Installation
 [Computer setup](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Computer-setup)
 
