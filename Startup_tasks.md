@@ -3,10 +3,11 @@
 [Meeting dependencies](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install_dependencies)
 
 ## Clone to home directory
+cd $HOME
 git clone URL
 
 ## Update submodules to right version
-cd to repo root directory  
+cd $HOME/AD-EYE-WASP
 git submodule update --init --recursive
 
 ## Build Autoware packages
