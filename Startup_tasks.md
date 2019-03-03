@@ -24,7 +24,9 @@ rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 catkin_make  
 
 ## Source the built files
-cd to home directory  
+cd $HOME 
+nano .bashrc
+Add the following lines to .bashrc 
 source /opt/ros/kinetic/setup.bash  
 source /home/<USERNAME>/AD-EYE-WASP/AD-EYE/ROS_Packages/devel/setup.bash --extend  
 source /home/<USERNAME>/AD-EYE-WASP/Autoware_Private_Fork/ros/devel/setup.bash --extend  
