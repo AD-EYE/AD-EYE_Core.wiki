@@ -13,6 +13,7 @@ Gridmap
 `sudo apt-get install ros-kinetic-grid-map`
 
 ## Install dependencies: Autoware
+
 ### Package dependencies
 `sudo apt-get install -y python-catkin-pkg python-rosdep python-wstool ros-$ROS_DISTRO-catkin libmosquitto-dev`  
 ### Generic dependencies
