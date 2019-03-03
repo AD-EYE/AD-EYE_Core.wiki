@@ -5,7 +5,7 @@ Latest combination of versions that have been tested together.
 ## ROS
 Kinetic
 ## Autoware
-1.10.0
+Pull from included subrepo
 ## Matlab
 2017b
 ## PreScan
