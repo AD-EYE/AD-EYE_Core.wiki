@@ -28,5 +28,5 @@ cd $HOME
 nano .bashrc  
 Add the following lines to .bashrc   
 source /opt/ros/kinetic/setup.bash    
-source /home/<USERNAME>/AD-EYE-WASP/AD-EYE/ROS_Packages/devel/setup.bash --extend  
-source /home/<USERNAME>/AD-EYE-WASP/Autoware_Private_Fork/ros/devel/setup.bash --extend  
+source $HOME/AD-EYE-WASP/AD-EYE/ROS_Packages/devel/setup.bash --extend  
+source $HOME/AD-EYE-WASP/Autoware_Private_Fork/ros/devel/setup.bash --extend  
