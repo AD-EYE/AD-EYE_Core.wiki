@@ -1,11 +1,3 @@
-# Ubuntu update (needed to install Chrome)
-
-`sudo apt-get update`
-
-`sudo apt-get upgrade`
-
-`sudo apt -f install`
-
 # Nvidia drivers
 `sudo add-apt-repository ppa:graphics-drivers/ppa`
 
