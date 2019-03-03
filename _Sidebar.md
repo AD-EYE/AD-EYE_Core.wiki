@@ -1,10 +1,12 @@
 # Info
+[Startup](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/startup_tasks)
+
 [Information about module versions](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Information-about-versions)
 
 # Version Control
 [Information about version control conventions](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Version-Control)
 
-[Startup](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/startup_tasks)
+
 
 
 # Installation
