@@ -1,5 +1,20 @@
-### *Branching conventions*
 
+## Branching conventions
+
+### Contribute/Edit code
+
+Switch to dev branch  
+1. git checkout dev  
+Create a new branch for your needs   
+2. git checkout -b <new-branch-name> 
+Work on the branch 
+3. 
+push branch upstream when ready  
+4. 
+merge changes to dev by setting a pull request  
+
+
+### Branch protection
 Pushes to the master and dev branch are discouraged (and usually disabled).  
 All integration to 'master' via pull requests assigned to Naveen.  
 All integration to 'dev' via pull requests assigned to José.  
@@ -7,11 +22,11 @@ All integration to 'dev' via pull requests assigned to José.
 
 [Guide based on this link](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
 
-### *Commit conventions*
+### Commit conventions
 
-### *Pull requests*
+### Pull requests
 
-### *Submodules or embedded repos*
+### Submodules or embedded repos
 
 ### Autoware
 
