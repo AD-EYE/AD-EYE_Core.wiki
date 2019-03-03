@@ -3,7 +3,6 @@
 
 [Information about module versions](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Information-about-versions)
 
-# Dependencies
 [Meeting dependencies](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install_dependencies)
 
 # Version Control
