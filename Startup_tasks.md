@@ -1,10 +1,10 @@
 # Ubuntu
-## Meet Dependencies 
-[Meeting dependencies](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install_dependencies)
+## Meet Dependencies   
+[Meeting dependencies](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install_dependencies)  
 
 ## Clone to home directory
-cd $HOME
-git clone URL
+cd $HOME  
+git clone URL  
 
 ## Update submodules to right version
 cd $HOME/AD-EYE-WASP
