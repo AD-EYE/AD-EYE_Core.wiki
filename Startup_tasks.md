@@ -1,3 +1,11 @@
+# Windows
+## Basic
+Install PreScan  
+Open PreScan  
+Choose menu option file -> open experiment and navigate to the base world simulation pex file  
+Click build experiment  
+Chose menu option file -> Invoke Simulink in run mode
+
 # Ubuntu
 ## Meet Dependencies   
 [Meeting dependencies](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install_dependencies)  
