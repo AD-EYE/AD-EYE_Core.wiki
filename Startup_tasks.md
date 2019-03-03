@@ -7,8 +7,8 @@ cd $HOME
 git clone URL  
 
 ## Update submodules to right version
-cd $HOME/AD-EYE-WASP
-git submodule update --init --recursive
+cd $HOME/AD-EYE-WASP  
+git submodule update --init --recursive  
 
 ## Build Autoware packages
 cd /Autoware_Private_Fork/ros  
