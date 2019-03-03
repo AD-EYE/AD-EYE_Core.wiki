@@ -6,7 +6,7 @@ Latest combination of versions that have been tested together.
 Kinetic
 ## Autoware
 Current version on included sub-repo
-##Pex data extraction
+## Pex data extraction
 Current version on included sub-repo
 ## Matlab
 2017b
