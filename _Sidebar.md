@@ -1,5 +1,5 @@
 # Info
-[Startup](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/startup_tasks)
+[Get Started](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/startup_tasks)
 
 [Information about module versions](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Information-about-versions)
 
