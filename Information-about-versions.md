@@ -4,6 +4,13 @@ Latest combination of versions that have been tested together.
 16.04
 ## ROS
 Kinetic
+## OpenCV  
+2.4.10 or higher  
+## CUDA
+
+## QT
+Qt 5.2.1 or higher  
+
 ## Autoware
 Current version on included sub-repo
 ## Pex data extraction
@@ -12,3 +19,5 @@ Current version on included sub-repo
 2017b
 ## PreScan
 8.6
+
+
