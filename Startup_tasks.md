@@ -5,7 +5,7 @@
 git clone URL
 
 ## Update submodules to right version
-cd to repo root directory
+cd to repo root directory  
 git submodule update --init --recursive
 
 ## Build Autoware packages
