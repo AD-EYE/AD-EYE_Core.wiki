@@ -9,7 +9,7 @@ cd to repo root directory
 git submodule update --init --recursive
 
 ## Build Autoware packages
-cd /Autoware_Private_Fork/ros
+cd /Autoware_Private_Fork/ros  
 catkin_init_workspace
 cd ..
 ./catkin_make_release
