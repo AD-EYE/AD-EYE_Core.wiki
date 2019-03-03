@@ -18,8 +18,6 @@
 
 [Install Autoware](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-Autoware)
 
-[Install Ad-Eye Package](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-AdEye-Package)
-
 [Install Autoware PX2](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-Autoware-PX2)
 
 [Install VectorMapper](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-VectorMapper)
