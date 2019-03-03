@@ -9,8 +9,6 @@
 # Installation
 [Computer setup](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Computer-setup)
 
-[Install ROS Kinetic](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-ROS-Kinetic)
-
 [Install Autoware PX2](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-Autoware-PX2)
 
 [Install VectorMapper](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-VectorMapper)
