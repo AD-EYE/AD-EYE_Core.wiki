@@ -11,7 +11,7 @@ cd $HOME/AD-EYE-WASP
 git submodule update --init --recursive  
 
 ## Build Autoware packages
-cd /Autoware_Private_Fork/ros  
+cd /Autoware_Private_Fork/ros/src  
 catkin_init_workspace  
 cd ..  
 ./catkin_make_release  
