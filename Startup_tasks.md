@@ -20,3 +20,8 @@ catkin_init_workspace
 cd ..
 catkin_make
 
+## Source the built files
+cd to home directory
+source /opt/ros/kinetic/setup.bash
+source /home/<USERNAME>/AD-EYE-WASP/AD-EYE/ROS_Packages/devel/setup.bash --extend
+source /home/<USERNAME>/AD-EYE-WASP/Autoware_Private_Fork/ros/devel/setup.bash --extend
