@@ -19,6 +19,7 @@ cd ..
 cd /AD-EYE/ROS_Packages/  
 catkin_init_workspace  
 cd ..  
+rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO  
 catkin_make  
 
 ## Source the built files
