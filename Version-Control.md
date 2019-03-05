@@ -1,4 +1,4 @@
-
+Add info about relative vs hardcoded paths  
 ## Branching conventions
 
 ### Contribute/Edit code
