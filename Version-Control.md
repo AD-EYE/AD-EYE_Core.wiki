@@ -1,4 +1,7 @@
+#todo
 Add info about relative vs hardcoded paths  
+sudo ufw allow 11311
+
 ## Branching conventions
 
 ### Contribute/Edit code
