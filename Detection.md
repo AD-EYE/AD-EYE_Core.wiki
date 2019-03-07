@@ -1,5 +1,5 @@
 # Detection diagram
-![image](https://gits-15.sys.kth.se/storage/user/8436/files/98a1dd00-2f73-11e9-8b4d-d20d0ce23d53)
+[[Images/Detection_Diagram.jpg]]
 
 _The white nodes are part of Autoware, while the blue ones are custom nodes that are included in the Adeye package._
 
@@ -15,7 +15,7 @@ In the current implementation, a static transformation between base_link and the
 `<node pkg="tf" type="static_transform_publisher" name="base_link_to_camera" args="2.0 0.0 1.32 -0.5 0.5 -0.5 0.5 base_link camera 10"/>`
 
 # Camera intrinsics - CameraInfo message
-![image](https://gits-15.sys.kth.se/storage/user/8436/files/fb8e6800-2ed0-11e9-8b7b-f4e4eedc55a4)
+[[Images/Camera_Intrinsics.jpg]]
 
 # Nodes description
 ## /camera_info_publisher
