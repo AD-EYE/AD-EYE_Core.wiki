@@ -1,6 +1,6 @@
 #todo
 Add info about relative vs hardcoded paths  
-sudo ufw allow from 192.168.122.0/24
+sudo ufw allow from 192.168.122.0/24  
 ssd caffe
 
 ## Branching conventions
