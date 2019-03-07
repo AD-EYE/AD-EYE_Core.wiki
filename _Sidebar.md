@@ -1,29 +1,29 @@
 # Info
-[Get Started](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/startup_tasks)
+[Get Started](startup_tasks)
 
-[Meeting dependencies](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install_dependencies)
+[Meeting dependencies](Install_dependencies)
 
 # Version Control
-[Information about version control conventions](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Version-Control)
+[Information about version control conventions](Version-Control)
 
 # Installation
-[Computer setup](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Computer-setup)
+[Computer setup](Computer-setup)
 
-[Install Autoware PX2](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-Autoware-PX2)
+[Install Autoware PX2](Install-Autoware-PX2)
 
-[Install VectorMapper](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install-VectorMapper)
+[Install VectorMapper](Install-VectorMapper)
 
 # Execution
-[Create a point cloud map](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Create-a-point-cloud-map)
+[Create a point cloud map](Create-a-point-cloud-map)
 
-[Create a vector map](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Create-a-vector-map)
+[Create a vector map](Create-a-vector-map)
 
-[Run a simulation](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Run-a-simulation)
+[Run a simulation](Run-a-simulation)
 
-[Run a test automation experiment](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Run-a-test-automation-experiment)
+[Run a test automation experiment](Run-a-test-automation-experiment)
 
 # Deeper descriptions
-[Detection](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Detection)
+[Detection](Detection)
 
 # Known bugs and possible workarounds
-[Visual C++ Runtime Library: Runtime Error](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Error_1_VcPP)
+[Visual C++ Runtime Library: Runtime Error](Error_1_VcPP)

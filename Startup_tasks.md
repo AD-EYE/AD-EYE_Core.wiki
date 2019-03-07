@@ -8,14 +8,14 @@ Chose menu option file -> Invoke Simulink in run mode
 
 # Ubuntu
 ## Meet Dependencies   
-[Meeting dependencies](https://gits-15.sys.kth.se/naveenm/AD-EYE-WASP/wiki/Install_dependencies)  
+[Meeting dependencies](Install_dependencies)  
 
 ## Clone to home directory
 cd $HOME  
 git clone URL  
 
 ## Update submodules to right version
-cd $HOME/AD-EYE-WASP  
+cd $HOME/AD-EYE  
 git submodule update --init --recursive  
 
 ## Build Autoware packages
@@ -36,5 +36,5 @@ cd $HOME
 nano .bashrc  
 Add the following lines to .bashrc   
 source /opt/ros/kinetic/setup.bash    
-source $HOME/AD-EYE-WASP/AD-EYE/ROS_Packages/devel/setup.bash --extend  
-source $HOME/AD-EYE-WASP/Autoware_Private_Fork/ros/devel/setup.bash --extend  
+source $HOME/AD-EYE/AD-EYE/ROS_Packages/devel/setup.bash --extend  
+source $HOME/AD-EYE/Autoware_Private_Fork/ros/devel/setup.bash --extend  
