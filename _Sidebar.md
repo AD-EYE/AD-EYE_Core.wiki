@@ -1,3 +1,6 @@
+# Home
+[Home Page](home)
+
 # Info
 [Get Started](startup_tasks)
 
