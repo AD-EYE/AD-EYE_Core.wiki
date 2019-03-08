@@ -14,8 +14,6 @@
 
 [Install Autoware PX2](Install-Autoware-PX2)
 
-[Install VectorMapper](Install-VectorMapper)
-
 # Execution
 [Create a point cloud map](Create-a-point-cloud-map)
 
