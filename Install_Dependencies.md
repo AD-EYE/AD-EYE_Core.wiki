@@ -20,7 +20,8 @@ Gridmap
 ### Package dependencies
 `sudo apt-get install -y python-catkin-pkg python-rosdep python-wstool ros-$ROS_DISTRO-catkin libmosquitto-dev`  
 ### Generic dependencies
-The gksu application allows the use of graphical applications with super user privileges. Needed only for use of autoware runtime manager.   
+The gksu application allows the use of graphical applications with super user privileges.   
+Needed only for use of autoware runtime manager.   
 `sudo apt-get install gksu`
 
 Web archive: https://web.archive.org/web/20180914084339/https://github.com/CPFL/Autoware/wiki/Source-Build
