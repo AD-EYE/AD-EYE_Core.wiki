@@ -25,3 +25,6 @@ Needed only for use of autoware runtime manager.
 `sudo apt-get install gksu`
 
 Web archive: https://web.archive.org/web/20180914084339/https://github.com/CPFL/Autoware/wiki/Source-Build
+
+## Install dependencies: Pex_Data_Extraction
+[Pex Extraction sub-module dependencies](Install-VectorMapper)
