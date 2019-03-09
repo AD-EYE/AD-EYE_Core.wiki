@@ -3,6 +3,9 @@ Add info about relative vs hardcoded paths
 sudo ufw allow from 192.168.122.0/24  
 ssd caffe
 
+
+
+
 ## Branching conventions
 
 ### Contribute/Edit code
@@ -22,6 +25,10 @@ merge changes to dev by setting a pull request
 Pushes to the master and dev branch are discouraged (and usually disabled).  
 All integration to 'master' via pull requests assigned to Naveen.  
 All integration to 'dev' via pull requests assigned to José.  
+
+## Common git commands/cheatsheet
+
+Some of the most common commands can be found [here] (Git_hints)
 
 
 [Guide based on this link](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)

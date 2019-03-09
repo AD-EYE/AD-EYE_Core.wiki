@@ -7,8 +7,12 @@ Click build experiment
 Chose menu option file -> Invoke Simulink in run mode
 
 # Ubuntu
+## Automated method
+Has not been tested extensively, but the script "Install_AD-EYE.run" in the Helper_Scripts folder should automate the steps shown below.
+
+
 ## Meet Dependencies   
-[Meeting dependencies](Install_dependencies)  
+[Meeting depdendencies](Install_dependencies)  
 
 ## Clone to home directory
 cd $HOME  
