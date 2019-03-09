@@ -30,6 +30,7 @@ All integration to 'dev' via pull requests assigned to José.
 
 Some of the most common commands can be found [here](Git_hints)
 
+## Conventions
 
 [Guide based on this link](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
 
