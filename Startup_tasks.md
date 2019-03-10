@@ -8,6 +8,7 @@ Chose menu option file -> Invoke Simulink in run mode
 
 # Ubuntu
 ## Automated method
+#TODO: checkout master instead of TransitionToOrg branch after merge into master
 Has not been tested extensively, but the script "Install_AD-EYE.run" in the Helper_Scripts folder should automate the steps shown below.
 
 
