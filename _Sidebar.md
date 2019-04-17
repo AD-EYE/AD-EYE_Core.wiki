@@ -2,6 +2,8 @@
 [Home Page](home)
 
 # Info
+[Information about versions](Information_about_versions)
+
 [Get Started](startup_tasks)
 
 [Meeting dependencies](Install_dependencies)
