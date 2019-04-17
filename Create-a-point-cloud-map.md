@@ -8,6 +8,7 @@ The process requires a car mounting the point cloud sensors following a certain 
 # Simulink
 
 In Simulink, the output of the sensors has to be connected with the point cloud map creator block as seen is the next image. The block assumes that four sensors are been used to map. If that were not the case, the block would have to be modified.
+Make sure to set the end of the simulation in Simulink according to the time required to drive the path in PreScan.
 
 [[Images/Point_cloud_2.png]]
 
