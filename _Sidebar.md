@@ -7,7 +7,7 @@
 [Meeting dependencies](Install_dependencies)
 
 # Version Control
-[Information about version control conventions](Version-Control)
+[Version control conventions](Version-Control)
 
 # Installation
 [Computer setup](Computer-setup)
