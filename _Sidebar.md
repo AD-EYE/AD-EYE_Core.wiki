@@ -34,5 +34,7 @@
 
 [Detection](Detection)
 
+[Behavior selector](Behavior-selector)
+
 # Known bugs and possible workarounds
 [Visual C++ Runtime Library: Runtime Error](Error_1_VcPP)
