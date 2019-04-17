@@ -1,3 +1,3 @@
 # General diagram
 
-[[PDFs|General_diagram.pdf]]
+[[General_diagram|PDFs/General_diagram.pdf]]
