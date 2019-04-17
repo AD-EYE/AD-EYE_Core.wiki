@@ -2,7 +2,7 @@
 [Home Page](home)
 
 # Info
-[Information about versions](Information_about_versions)
+[Information about versions](Information-about-versions)
 
 [Get Started](startup_tasks)
 
