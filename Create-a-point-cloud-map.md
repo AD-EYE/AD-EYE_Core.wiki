@@ -3,13 +3,13 @@ The process of creating a point cloud map is done in Simulink, without using ROS
 
 The process requires a car mounting the point cloud sensors following a certain path as shown in the following picture:
 
-![image](https://gits-15.sys.kth.se/storage/user/8436/files/0b062900-3389-11e9-8d7c-ffe538291fa4)
+[[Images/Point_cloud_1.png]]
 
 # Simulink
 
 In Simulink, the output of the sensors has to be connected with the point cloud map creator block as seen is the next image. The block assumes that four sensors are been used to map. If that were not the case, the block would have to be modified.
 
-![image](https://gits-15.sys.kth.se/storage/user/8436/files/726fa900-3388-11e9-804b-04c3f168d206)
+[[Images/Point_cloud_2.png]]
 
 The pcd files will be saved in the experiment directory.
 
