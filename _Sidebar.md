@@ -12,6 +12,8 @@
 [Version control conventions](Version-Control)
 
 # Installation
+[Install ROS Kinetic](Install-ROS-Kinetic)
+
 [Computer setup](Computer-setup)
 
 [Install Autoware PX2](Install-Autoware-PX2)
