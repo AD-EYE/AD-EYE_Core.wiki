@@ -21,13 +21,14 @@
 [Install VectorMapper](Install-VectorMapper)
 
 # Execution
-[Create a point cloud map](Create-a-point-cloud-map)
-
-[Create a vector map](Create-a-vector-map)
-
 [Run a simulation](Run-a-simulation)
 
 [Run a test automation experiment](Run-a-test-automation-experiment)
+
+# Modifying the map
+[Create a point cloud map](Create-a-point-cloud-map)
+
+[Create a vector map](Create-a-vector-map)
 
 # Deeper descriptions
 [General diagram](General-diagram)
