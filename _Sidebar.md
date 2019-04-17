@@ -32,5 +32,7 @@
 # Deeper descriptions
 [Detection](Detection)
 
+[General diagram](General-diagram)
+
 # Known bugs and possible workarounds
 [Visual C++ Runtime Library: Runtime Error](Error_1_VcPP)
