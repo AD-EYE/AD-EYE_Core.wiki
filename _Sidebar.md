@@ -30,9 +30,9 @@
 [Run a test automation experiment](Run-a-test-automation-experiment)
 
 # Deeper descriptions
-[Detection](Detection)
-
 [General diagram](General-diagram)
+
+[Detection](Detection)
 
 # Known bugs and possible workarounds
 [Visual C++ Runtime Library: Runtime Error](Error_1_VcPP)
