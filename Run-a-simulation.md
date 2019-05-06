@@ -1,5 +1,11 @@
 --
 
+[[Images/PreScan_Build.png]]
+[[Images/PreScan_Simulink.png]]
+[[Images/Simulink_Compilation.png]]
+[[Images/Simulink_Experiment.png]]
+[[Images/Simulink_Folder.png]]
+
 # Message length in Simulink
 Some of the messages sent in Simulink exceed the maximum array size and have to be manually modified the first time that the simulation is going to be executed in a computer or when the length of the message changes (for example, by changing the resolution of the lidar).
 
