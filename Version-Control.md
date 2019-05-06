@@ -13,11 +13,11 @@ ssd caffe
 Switch to dev branch  
 1. git checkout dev  
 Create a new branch for your needs   
-2. git checkout -b <new-branch-name> 
-Work on the branch 
-3. 
+2. git checkout -b <new-branch-name>
+Work on the branch
+3.
 push branch upstream when ready  
-4. 
+4.
 merge changes to dev by setting a pull request  
 
 
@@ -27,8 +27,10 @@ All integration to 'master' via pull requests assigned to Naveen.
 All integration to 'dev' via pull requests assigned to José.  
 
 ## Common git commands/cheatsheet
+The most common git commands are represented in the next diagram:
+[[Images/Git_Diagram.png]]
 
-Some of the most common commands can be found [here](Git_hints)
+Some other commands can be found [here](Git_hints)
 
 ## Conventions
 
@@ -43,5 +45,3 @@ Some of the most common commands can be found [here](Git_hints)
 ### Autoware
 
 ### Pex_Data_Extraction
-
-
