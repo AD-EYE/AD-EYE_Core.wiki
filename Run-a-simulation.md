@@ -1,12 +1,18 @@
 # Run a Simulation
 After finishing the scenario in PreScan, the model has to be built:
+
 [[Images/PreScan_Build.png]]
 
+
 Then, Simulink has to be launched from the PreScan Gui:
+
 [[Images/PreScan_Simulink.png]]
 
+
 Once Simulink finishes loading, the folder containing the experiment has to be added to the path:
+
 [[Images/Simulink_Folder.png]]
+
 
 In that folder, a Simulink file with the same name as the experiment can be found:
 [[Images/Simulink_Experiment.png]]
@@ -14,7 +20,8 @@ In that folder, a Simulink file with the same name as the experiment can be foun
 After opening the Simulink model, the model has to be rebuilt to reflect the changes made:
 [[Images/Simulink_Compilation.png]]
 
-Before playing the 
+Before starting the simulation, the connection with the roscore must be established using the following command in Matlab:
+`rosinit('Name_of_the_host_computer')`
 
 # Message length in Simulink
 Some of the messages sent in Simulink exceed the maximum array size and have to be manually modified the first time that the simulation is going to be executed in a computer or when the length of the message changes (for example, by changing the resolution of the lidar).
