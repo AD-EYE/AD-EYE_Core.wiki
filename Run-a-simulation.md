@@ -21,6 +21,7 @@ After opening the Simulink model, the model has to be rebuilt to reflect the cha
 [[Images/Simulink_Compilation.png]]
 
 Before starting the simulation, the connection with the roscore must be established using the following command in Matlab:
+
 `rosinit('Name_of_the_host_computer')`
 
 # Message length in Simulink
