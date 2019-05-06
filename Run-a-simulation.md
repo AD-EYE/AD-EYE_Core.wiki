@@ -1,4 +1,10 @@
-# Run a Simulation
+# Linux computer
+
+Execute the manager launcher:
+
+`roslaunch adeye manager.launch`
+
+# Simulation computer
 After finishing the scenario in PreScan, the model has to be built:
 
 [[Images/PreScan_Build.png]]
@@ -24,7 +30,7 @@ Before starting the simulation, the connection with the roscore must be establis
 
 `rosinit('Name_of_the_host_computer')`
 
-# Message length in Simulink
+## Posible error 1: Message length in Simulink
 Some of the messages sent in Simulink exceed the maximum array size and have to be manually modified the first time that the simulation is going to be executed in a computer or when the length of the message changes (for example, by changing the resolution of the lidar).
 
 The easiest way to find the messages that have to be modified is to execute the simulation and look at the error messages. In the following image, it is possible to see that the "Data"  variable inside the "sensor_msgs/Image" message has a wrong length.
