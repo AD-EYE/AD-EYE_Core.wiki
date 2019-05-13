@@ -46,4 +46,4 @@ The result should be as follows:
 [[Images/Message_length_3.png]]
 
 ## Posible error 2: Error in the intensity block from the point cloud
-Sometimes, when the configuration of the point cloud sensor is modified, the block to output the intensity of the beans is generated in Simulink even if the output of the intensity was not selected in PreScan. In that case, the simulation will give an error. The way to solve this problem is to mark select again the intensity output in PreScan.
+Sometimes, when the configuration of the point cloud sensor is modified, the block to output the intensity of the beans is generated in Simulink even if the output of the intensity was not selected in PreScan. In that case, the simulation will give an error. The way to solve this problem is to select again the intensity output in PreScan.
