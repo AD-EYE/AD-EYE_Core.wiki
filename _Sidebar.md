@@ -13,11 +13,11 @@
 
 # Installation
 
-## Windows
+### Windows
 
 [Install PreScan](Install-PreScan)
 
-## Linux
+### Linux
 
 [Install ROS Kinetic](Install-ROS-Kinetic)
 
