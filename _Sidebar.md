@@ -12,6 +12,8 @@
 [Version control conventions](Version-Control)
 
 # Installation
+[Install PreScan](Install-PreScan)
+
 [Install ROS Kinetic](Install-ROS-Kinetic)
 
 [Computer setup](Computer-setup)
