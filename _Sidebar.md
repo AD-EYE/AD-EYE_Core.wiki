@@ -15,6 +15,8 @@
 
 ### Windows
 
+[Install Matlab](Install-Matlab)
+
 [Install PreScan](Install-PreScan)
 
 ### Linux
