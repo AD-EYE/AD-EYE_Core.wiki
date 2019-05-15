@@ -12,7 +12,12 @@
 [Version control conventions](Version-Control)
 
 # Installation
+
+## Windows
+
 [Install PreScan](Install-PreScan)
+
+## Linux
 
 [Install ROS Kinetic](Install-ROS-Kinetic)
 
