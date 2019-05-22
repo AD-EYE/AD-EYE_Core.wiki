@@ -19,6 +19,8 @@
 
 [Install PreScan](Install-PreScan)
 
+[PreScan Code Generator](PreScan-Code-Generator)
+
 ### Linux
 
 [Install ROS Kinetic](Install-ROS-Kinetic)
