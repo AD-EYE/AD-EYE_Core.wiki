@@ -1,0 +1,33 @@
+# Visual Studio required componets
+.NET
+* 	.NET Framework 4.6.1 SDK
+* 	.NET Framework 4.6.1 targeting pack
+
+Code tools
+* 	Static analysis tools
+* 	Text Template Transformations
+
+Compilers, build tools, and runtimes
+* 	C# and Visual Basic Roslyn compilers
+* 	C++ Universal Windows Platform tools for ARM64
+* 	C++/CLI support
+* 	MSBuild
+* 	VC++ 2017 version 15.4 v14.11 toolset
+* 	VC++ 2017 version 15.9 v14.16 latest v141 tools
+* 	Visual C++ 2017 Redistributable Update
+* 	Visual C++ compilers and libraries for ARM64
+
+Debugging and testing
+* 	C++ profiling tools
+
+Development activities
+* 	Visual C++ for Linux Development
+* 	Visual C++ tools for CMake and Linux
+* 	Visual Studio C++ core features
+
+Games and Graphics
+* 	Graphics debugger and GPU profiler for DirectX
+
+SDKs, libraries, and frameworks
+* 	Graphics Tools Windows 8.1 SDK
+* 	Windows 10 SDK(10.0.177763.0)
