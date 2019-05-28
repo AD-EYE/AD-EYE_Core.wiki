@@ -7,7 +7,7 @@
 
 `python -m pip install bezier --user`
 
-
+`python -m pip install matplotlib --user`
 
 
 # Linux
