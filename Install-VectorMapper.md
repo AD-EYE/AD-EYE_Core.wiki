@@ -1,4 +1,18 @@
-# Installation python3.6
+# Windows
+## Install dependencies
+
+`python -m pip install numpy --user`
+
+`python -m pip install lxml --user`
+
+`python -m pip install bezier --user`
+
+
+
+
+# Linux
+
+## Installation python3.6
 Install the required dependencies
 
 `sudo apt install python3-pip`
@@ -23,7 +37,7 @@ Install the required dependencies
 
 `sudo apt-get install python3.6-tk`
 
-# Installation
+## Installation
 Install the required dependencies
 
 `sudo apt install python3-pip`
@@ -38,7 +52,7 @@ Install the required dependencies
 
 `sudo apt-get install python3-tk`
 
-# Installation old
+## Installation old
 Install the required dependencies
 
 `python3 -m pip install numpy –user`
