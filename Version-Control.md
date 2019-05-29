@@ -5,7 +5,6 @@ ssd caffe
 
 
 
-
 ## Branching conventions
 
 ### Contribute/Edit code
@@ -45,3 +44,8 @@ Some other commands can be found [here](Git_hints)
 ### Autoware
 
 ### Pex_Data_Extraction
+
+## Known possible problems
+
+### Error when using the git token
+Be careful when copying the token, it might give an error because of the line endings. There is a button next to it to directly copy it.
