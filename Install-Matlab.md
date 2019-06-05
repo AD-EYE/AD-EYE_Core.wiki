@@ -1,4 +1,4 @@
-## List of Add-ons:
+## List of Add-ons to be included during Matlab installation:
 * Aerospace blockset
 * Aerospace toolbox
 * Computer vision toolbox
@@ -7,4 +7,5 @@
 * Robotic systems toolbox
 * Simulink coder
 
-Finally, it is required to install the MinGW-w64 compiler. It can be found in the Add-ons Explorer.
+## List of Add-ons that can be installed from the Add-ons Explorer:
+* MinGW-w64
