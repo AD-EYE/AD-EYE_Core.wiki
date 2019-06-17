@@ -31,6 +31,8 @@ The most common git commands are represented in the next diagram:
 
 Some other commands can be found [here](Git_hints)
 
+A tutorial about git can be found [Here](https://marklodato.github.io/visual-git-guide/index-en.html)
+
 ## Conventions
 
 [Guide based on this link](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
