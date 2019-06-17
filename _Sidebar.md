@@ -50,3 +50,5 @@
 
 # Known bugs and possible workarounds
 [Visual C++ Runtime Library: Runtime Error](Error_1_VcPP)
+
+[Installation of Autoware: Bugs and how to fix them](BugAutoware)
