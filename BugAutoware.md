@@ -13,13 +13,9 @@ gnu/lib vtkRenderingPythonTkwidgets.so “ but the file does not exist. Possible
 Fixed 
 
 By installing the right package (being libvtk6-dev check this website 
-https://packages.ubuntu.com/search?
-suite=trusty&arch=any&mode=exactfilename&searchon=contents&keywords=libvtkRenderingPyt
-honTkWidgets.so to see which package you should install depending on the path written in the 
-error) AND if this doesnt work by creating a Symlink of this package with the command : 
-sudo ln -s /usr/lib/python2.7/dist-
-packages/vtk/libvtkRenderingPythonTkWidgets.x86_64-linux-gnu.so 
-/usr/lib/x86_64-linux-gnu/libvtkRenderingPythonTkWidgets.so
+https://packages.ubuntu.com/search?suite=trusty&arch=any&mode=exactfilename&searchon=contents&keywords=libvtkRenderingPythonTkWidgets.so to see which package you should install depending on the path written in the error) AND if this doesnt work by creating a Symlink of this package with the command : 
+
+`sudo ln -s /usr/lib/python2.7/dist-packages/vtk/libvtkRenderingPythonTkWidgets.x86_64-linux-gnu.so /usr/lib/x86_64-linux-gnu/libvtkRenderingPythonTkWidgets.so`
 
 
 -“ The imported target “vtk” references the file “/usr/bin/vtk “ but the file does not exist. Possible 
@@ -28,7 +24,7 @@ reasons : etc etc “
 Fixed 
 
 w/ 
-sudo update-alternatives --install /usr/bin/vtk vtk /usr/bin/vtk6 10
+`sudo update-alternatives --install /usr/bin/vtk vtk /usr/bin/vtk6 10`
 
 -/usr/include/pcl-1.7/pcl/point_cloud.h:586:100 : error: template-id ‘getMapping<PointT>’ used as 
 a declarator friend boost::shared_ptr<MsgFieldMap>& 
