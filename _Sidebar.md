@@ -31,6 +31,8 @@
 
 [Install VectorMapper](Install-VectorMapper)
 
+[Install ssdCaffe](Install-ssdCaffe)
+
 # Execution
 [Run a simulation](Run-a-simulation)
 
