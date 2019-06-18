@@ -8,6 +8,7 @@ Kinetic
 ## OpenCV  
 2.4.10 or higher  
 ## CUDA
+Adapted to the GPU and below 10.1
 
 ## QT
 Qt 5.2.1 or higher  
