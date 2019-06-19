@@ -1,6 +1,9 @@
-Check: region_tlr_ssd/README.md
+### General guide
 
----
+https://github.com/autowarefoundation/autoware/blob/master/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/README.md
+
+
+### Modifications
 
 Comment out “-gencode arch=compute_20,code=sm_20 \” in Makefile.config
 
