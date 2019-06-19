@@ -25,5 +25,6 @@ Modify `hdf5_hl` and `hdf5` to `hdf5_serial_hl` and `hdf5_serial` at line 173 in
 ```
 --- LIBRARIES += glog gflags protobuf boost_system boost_filesystem m hdf5_hl hdf5
 +++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem m hdf5_serial_hl hdf5_serial
+```
 
 Source: https://gist.github.com/wangruohui/679b05fcd1466bb0937f#fix-hdf5-naming-problem
