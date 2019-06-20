@@ -25,13 +25,13 @@
 
 [Install ROS Kinetic](Install-ROS-Kinetic)
 
-[Computer setup](Computer-setup)
+[Install Nvidia driver, CUDA and ssdCaffe](Install-ssdCaffe)
 
 [Install Autoware PX2](Install-Autoware-PX2)
 
 [Install VectorMapper](Install-VectorMapper)
 
-[Install ssdCaffe](Install-ssdCaffe)
+[Computer setup OLD](Computer-setup)
 
 # Execution
 [Run a simulation](Run-a-simulation)
