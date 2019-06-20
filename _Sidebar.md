@@ -25,7 +25,7 @@
 
 [Install ROS Kinetic](Install-ROS-Kinetic)
 
-[Install Nvidia driver, CUDA and ssdCaffe](Install-ssdCaffe)
+[Install CUDA and ssdCaffe](Install-CUDA-and-ssdCaffe)
 
 [Install Autoware PX2](Install-Autoware-PX2)
 
