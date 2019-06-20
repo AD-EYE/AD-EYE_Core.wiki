@@ -1,4 +1,4 @@
-Installation of NVIDIA Driver
+Installation of NVIDIA Driver and CUDA
 ========================================
 
 
@@ -59,11 +59,11 @@ Source: https://github.com/autowarefoundation/autoware/wiki/NVIDIA-Driver
 
 
 Install SSDCAFE
-------------
+=========================
 
 Source: https://github.com/autowarefoundation/autoware/blob/master/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/README.md
 
-# Modifications
+### Modifications
 Comment out “-gencode arch=compute_20,code=sm_20 \” in Makefile.config
 
 sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
