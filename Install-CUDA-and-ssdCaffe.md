@@ -57,6 +57,8 @@ $sudo ln -s /usr/lib/libGL.so.1 /usr/lib/libGL.so
 
 Source: https://github.com/autowarefoundation/autoware/wiki/NVIDIA-Driver
 
+https://web.archive.org/web/20190620095443/https://github.com/autowarefoundation/autoware/wiki/NVIDIA-Driver
+
 
 Install SSDCAFE
 =========================
