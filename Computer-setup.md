@@ -1,11 +1,4 @@
-# Nvidia drivers
-`sudo add-apt-repository ppa:graphics-drivers/ppa`
-
-`sudo apt update`
-
-`sudo apt install nvidia-387`
-
-Reboot
+# Install NVIDIA Driver
 
 # Install netgear A6100 wifi adapter
 
@@ -21,6 +14,14 @@ Reboot
 
 `sudo make install`
 
+# Nvidia drivers (OLD)
+`sudo add-apt-repository ppa:graphics-drivers/ppa`
+
+`sudo apt update`
+
+`sudo apt install nvidia-387`
+
+Reboot
 
 # Sources
 Nvidia drivers: https://www.tecmint.com/install-nvidia-drivers-on-ubuntu/
