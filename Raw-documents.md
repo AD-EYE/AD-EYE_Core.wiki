@@ -1,3 +1,3 @@
-[1. General Diagram](Raw_files/1._General_Diagram.vsdx)
+[1. General Diagram](files/1._General_Diagram.vsdx)
 
-[[Raw_files/1._General_Diagram.vsdx]]
+[[files/1._General_Diagram.vsdx]]
