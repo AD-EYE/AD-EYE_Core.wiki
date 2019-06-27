@@ -1,16 +1,24 @@
-Bug report following the installation of Autoware : 
-Every dependency correctly installed (cf wiki)
-Ros Kinetic
-Ubuntu 16,04
-CUDA 10.1 
-QT 5.5.1
+# Bug report following the installation of Autoware : 
+
+
+Every dependency correctly installed (cf wiki) and the following software:
+
+- Ros Kinetic
+
+- Ubuntu 16,04
+
+- CUDA 10.1 
+
+- QT 5.5.1
+
+## Bugs encountered
 
 During the installation of Autoware (w/ the repo AD-EYE_Core on git), 4 bugs were encountered : 
 
--“ The imported target “vtkRenderingPythonTkwidgets” references the file “/usr/lib/x86_64-linux-
-gnu/lib vtkRenderingPythonTkwidgets.so “ but the file does not exist. Possible reasons : etc etc “
 
-Fixed 
+- **The imported target “vtkRenderingPythonTkwidgets” references the file “/usr/lib/x86_64-linux-gnu/lib vtkRenderingPythonTkwidgets.so “ but the file does not exist. Possible reasons : etc etc**
+
+_Fixed_ 
 
 By installing the right package (being libvtk6-dev check this website 
 https://packages.ubuntu.com/search?suite=trusty&arch=any&mode=exactfilename&searchon=contents&keywords=libvtkRenderingPythonTkWidgets.so to see which package you should install depending on the path written in the error) AND if this doesnt work by creating a Symlink of this package with the command : 
@@ -18,13 +26,56 @@ https://packages.ubuntu.com/search?suite=trusty&arch=any&mode=exactfilename&sear
 `sudo ln -s /usr/lib/python2.7/dist-packages/vtk/libvtkRenderingPythonTkWidgets.x86_64-linux-gnu.so /usr/lib/x86_64-linux-gnu/libvtkRenderingPythonTkWidgets.so`
 
 
--“ The imported target “vtk” references the file “/usr/bin/vtk “ but the file does not exist. Possible 
-reasons : etc etc “
 
-Fixed 
+- **The imported target “vtk” references the file “/usr/bin/vtk “ but the file does not exist.**
+ 
+  **Possible reasons : etc etc**
+
+_Fixed_
 
 w/ 
 `sudo update-alternatives --install /usr/bin/vtk vtk /usr/bin/vtk6 10`
+
+
+- **CMake Error at /usr/lib/x86_64-linux-gnu/cmake/Qt5Gui/Qt5GuiConfig.cmake:27 (message):**
+
+  **The imported target "Qt5::Gui" references the file**
+
+  **"/usr/lib/x86_64-linux-gnu/libEGL.so"**
+
+  **but this file does not exist.  Possible reasons include:**
+
+     **- The file was deleted, renamed, or moved to another location.**
+
+     **- An install or uninstall procedure did not complete successfully.**
+
+     **- The installation package was faulty and contained...**
+
+But in facts this exists. And I had the same problem with **libGL** (instead of **libEGL**) just after that. 
+
+_Fix :_
+
+To solve it, make symlinks as follow :
+
+run the following commands :
+
+### For libEGL:
+
+`ls /usr/lib/x86_64-linux-gnu | grep -i libegl`
+--> find the file name to do the symlink
+
+`sudo rm /usr/lib/x86_64-linux-gnu/libEGL.so`
+
+`sudo ln -s /usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0 /usr/lib/x86_64-linux-gnu/libEGL.so`
+
+`ls /usr/lib/x86_64-linux-gnu | grep -i libgl`
+--> find the file name to do the symlink
+
+`sudo rm /usr/lib/x86_64-linux-gnu/libGL.so`
+
+`sudo ln -s /usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0 /usr/lib/x86_64-linux-gnu/libGL.so`
+ 
+
 
 -/usr/include/pcl-1.7/pcl/point_cloud.h:586:100 : error: template-id ‘getMapping<PointT>’ used as 
 a declarator friend boost::shared_ptr<MsgFieldMap>& 
