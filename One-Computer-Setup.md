@@ -141,6 +141,8 @@ In the parameters of the VM, change the following settings:
 - Boot Options : Select VirtIO Disk 1, IDE CDROM 1 & 2 and put them in the following order : CDROM 1 > VirtIO Disk 1 > CDROM 2
 - Add Hardware -> PCI Host Device -> Add the GPU ids (all of them)
 
+***
+
 ### Windows installation
 
 When selecting the storage on which to install Windows, select install drivers -> Browse and select the right storage driver (usually `viostor/`). Then follow the steps until windows boots on desktop screen.
