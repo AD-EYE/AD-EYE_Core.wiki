@@ -10,72 +10,104 @@ _**WARNING : Before attempting anything further, we highly recommand to read thi
 
 ## GPU Isolation
 
+Before doing anything, update BIOS to latest available version.
+
+Then, in BIOS :
+- Disable all raid configuration
+- Turn on VT-d / IOMMU options
 
 ### NVidia settings
 
+***
+
 First of all, attach one monitor to a GPU, and another monitor to the **other** GPU.
 Then go to the NVidia settings by typing `sudo gksu nvidia-settings` (the "sudo" is important as we'll change the configuration of the X-server). 
+
 Go to the X server Display configuration. Enable the screen connected to the second GPU. Activate the Xinerama setting.
 
 Before continuing, Ubuntu should show the display on both monitors.
 
-### IOMMU Groups
+### Enabling IOMMU
 
-First, ensure IOMMU is enabled i.e. bios settings are right :
-run "dmesg | grep AMD-Vi"
-		This command should show information about IOMMU being enabled.
+***
 
-	Run file "iommu_grouping_check" in terminal, check file.txt on your desktop to ensure that the two nvidia cards are in different groups
+First, enable IOMMU by modifying the GRUB config: `sudo nano /etc/default/grub`
 
-	Sample from my file.txt below.
-		"
-		IOMMU Group 16 01:00.0 VGA compatible controller [0300]: NVIDIA Corporation Device [10de:1b06] (rev a1)
-		IOMMU Group 17 02:00.0 VGA compatible controller [0300]: NVIDIA Corporation Device [10de:1b06] (rev a1)
- 		"
-	Every device group must be passed through together. A passthrough of only one of the devices will not work.
-	Each GPU typically also has an audio device associated with it that must also "passed through".
+and edit it to match: 
+- `GRUB_CMDLINE_LINUX_DEFAULT="amd_iommu=on iommu=pt kvm_amd.npt=1"` if you run on an AMD CPU
+- `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash intel_iommu=on vfio_iommu_type1.allow_unsafe_interrupts=1 pcie_acs_override=downstream` if you run on an Intel CPU
 
-		02.00.0,1 are my device IDs, note the IDs for yours.
+afterwards use: `sudo update-grub` and reboot your system.
 
-	Modify file vfio-pci-override-vga.sh to add ONE of your groups in the place of mine.
+Afterwards one can verify if iommu is enabled: `dmesg |grep AMD-Vi`
 
-	Place file vfio.conf                   in     /etc/modprobe.d/
-	Place file vfio-pci-override-vga.sh    in     /sbin/
-	Make the .sh file executable "chmod u+x /sbin/vfio-pci-override-vga.sh"
+### Identification of the guest GPU
+
+***
+
+To list all the IOMMU Groups and devices, run the following command:
+
+`for d in /sys/kernel/iommu_groups/*/devices/*; do n=${d#*/iommu_groups/*}; n=${n%%/*}; printf 'IOMMU Group %s ' "$n"; lspci -nns "${d##*/}"; done; | grep nvidia`
+
+You should get an output of this type:
+
+_**INSERT OUTPUT FROM UBUNTU**_
+
+**I would recommand to store this output into a text file, so you won't have to run this command multiple times.**
+
+_**Every device group must be passed through together. A passthrough of only one of the devices will not work.**_
+Each GPU typically also has an audio device associated with it that must also "passed through". In the last NVidia GPUs, like the RTX2000 series, you will also see a USB bus manager. That is due to the USB-c port on the GPU.
+
+### Isolation of the selected GPU
+
+_Remark : the first GPU in the IOMMU Groups is not necessarely the first on the motherboard._
+
+In the vfio-pci-override-vga.sh file, add one line for each subcomponent of the GPU (4 for the NVidia RTX for example). Example bellow :
+
+```
+echo "vfio-pci" > /sys/bus/pci/devices/0000:02:00.0/driver_override
+echo "vfio-pci" > /sys/bus/pci/devices/0000:02:00.1/driver_override
+echo "vfio-pci" > /sys/bus/pci/devices/0000:02:00.2/driver_override
+echo "vfio-pci" > /sys/bus/pci/devices/0000:02:00.3/driver_override
+```
+
+Then, 
+- place file vfio.conf in /etc/modprobe.d/
+- place file vfio-pci-override-vga.sh in /sbin/
+- make the .sh file executable "chmod u+x /sbin/vfio-pci-override-vga.sh"
+
+Create separately the file /etc/modprobe.d/nvidia.conf which contains :
+
+```
+softdep nvidia_430 pre: vfio-pci (sans doute la seule ligne utile)
+softdep nouveau pre: vfio-pci
+softdep nvidia pre: vfio-pci
+softdep nvidia-* pre: vfio-pci
+softdep nvidia_* pre: vfio-pci
+```
+
+Run `sudo update-initramfs -u` to update your boot image. Reboot
+
+In case of success, only one of your GPUs will be capable of showing you the login screen, the one that you have not overridden. Else, both screens display information as before.
+
+run `lspci -nk` to confirm
+
+```
+02:00.0 0300: 10de:1b06 (rev a1)
+   Subsystem: 1028:3600
+   Kernel driver in use: vfio-pci
+   Kernel modules: nvidiafb, nouveau, nvidia_drm, nvidia
+02:00.1 0403: 10de:10ef (rev a1)
+   Subsystem: 1028:3600
+   Kernel driver in use: vfio-pci
+   Kernel modules: snd_hda_intel
+```
+
+If the isolation is successful, the Kernel driver in use for the isolated GPU is vfio-pci. A failure will show the NVIDIA/nouveau module in use which will mean that you have to debug what went wrong.
 
 
-	replace the "GRUB_CMDLINE_LINUX_DEFAULT" line in file "/etc/default/grub" with ONE the following
-	Intel CPU:
-		"GRUB_CMDLINE_LINUX_DEFAULT="quiet splash intel_iommu=on vfio_iommu_type1.allow_unsafe_interrupts=1 pcie_acs_override=downstream""
-	AMD CPU: (untested, since I use intel)
-		"GRUB_CMDLINE_LINUX_DEFAULT="amd_iommu=on iommu=pt kvm_amd.npt=1""
-
-	run "sudo update-grub"
-
-	run "sudo update-initramfs -u"
 
 
-
-	Reboot.
-
-		Success
-			On reboot, only one of your GPUs will be capable of showing you the login screen, the one that you have not overridden
-		Failure?
-			Both screens display information as before.
-
-	Run "lspci -nk" to confirm
-		Sample output from my system (success) showing that kernel driver in use is "vfio-pci"
-		"
-			02:00.0 0300: 10de:1b06 (rev a1)
-				Subsystem: 1028:3600
-				Kernel driver in use: vfio-pci
-				Kernel modules: nvidiafb, nouveau, nvidia_drm, nvidia
-			02:00.1 0403: 10de:10ef (rev a1)
-				Subsystem: 1028:3600
-				Kernel driver in use: vfio-pci
-				Kernel modules: snd_hda_intel
-		"
-		A failure will show the NVIDIA/nouveau module in use which will mean that you have to debug what went wrong.
 
 	---------------------------------------------------------------------
 	Next step:
@@ -134,10 +166,16 @@ run "dmesg | grep AMD-Vi"
 		dumpxml is a nice way to clone the VM.
 		"sudo systemctl restart libvirtd" after changes to the xml
 
-	References:
-	https://wiki.archlinux.org/index.php/PCI_passthrough_via_OVMF
-	https://bufferoverflow.io/gpu-passthrough/
-	https://blog.zerosector.io/2018/07/28/kvm-qemu-windows-10-gpu-passthrough/
-	http://mathiashueber.com/amd-ryzen-based-passthrough-setup-between-xubuntu-16-04-and-windows-10/
-	http://mathiashueber.com/ryzen-based-virtual-machine-passthrough-setup-ubuntu-18-04/
-	https://heiko-sieger.info/running-windows-10-on-linux-using-kvm-with-vga-passthrough/#The_Need
+References:
+
+http://mathiashueber.com/amd-ryzen-based-passthrough-setup-between-xubuntu-16-04-and-windows-10/ (maybe the most useful if the setup is done with a Ryzen CPU)
+
+http://mathiashueber.com/ryzen-based-virtual-machine-passthrough-setup-ubuntu-18-04/
+
+https://wiki.archlinux.org/index.php/PCI_passthrough_via_OVMF
+
+https://bufferoverflow.io/gpu-passthrough/
+
+https://blog.zerosector.io/2018/07/28/kvm-qemu-windows-10-gpu-passthrough/
+
+https://heiko-sieger.info/running-windows-10-on-linux-using-kvm-with-vga-passthrough/#The_Need
