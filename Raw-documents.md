@@ -1,3 +1,3 @@
 [text](files/Colors.docx)
 
-[text](files/1._General_Diagram.vsdx)
+[text](files/1.-General-Diagram.vsdx)
