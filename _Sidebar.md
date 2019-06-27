@@ -33,6 +33,10 @@
 
 [Computer setup OLD](Computer-setup)
 
+# One Computer Setup
+
+[One Computer Setup](One-Computer-Setup)
+
 # Execution
 [Run a simulation](Run-a-simulation)
 
