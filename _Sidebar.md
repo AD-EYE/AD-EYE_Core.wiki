@@ -50,6 +50,8 @@
 
 [Behavior selector](Behavior-selector)
 
+[Raw documents](Raw-documents)
+
 # Known bugs and possible workarounds
 [Visual C++ Runtime Library: Runtime Error](Error_1_VcPP)
 
