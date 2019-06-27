@@ -168,6 +168,14 @@ Then copy the following lines between `</vcpu>` and `<os>` :
 </qemu:commandline>
 ```
 
+To have better performance, we'll use hugepages. This feature is enabled by adding the following lines just after the previous qemu:commandline ones:
+
+```
+<memoryBacking>
+  <hugepages/>
+</memoryBacking>
+```
+
 Lastly, remove the path between `<nvram>` and `</nvram>`
 
 Execute : `virsh define NewXMLfile` (We define a new VM from the file we just modified). To ensure that the changes are taken into account, run `sudo systemctl restart libvirtd`.
@@ -190,7 +198,7 @@ Once it has booted on the secondary screen, shutdown the VM and assign half the 
 In my case, with a 32 core CPU, I gave 1 socket 8 cores and 2 threads. For each the RAM and and the CPU, in the current allocation, set the maxmimal allocation (16 cores and 32GB RAM in my case).
 In windows, make sure it uses the hardware you gave to the VM.
 
-_**🎊 Congratulations, the setup is finished 🎊**_
+🎊 _**Congratulations, the setup is finished**_ 🎊
 
 
 References:
