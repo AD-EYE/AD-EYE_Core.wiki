@@ -16,9 +16,9 @@ Then, in BIOS :
 - Disable all raid configuration
 - Turn on VT-d / IOMMU options
 
-### NVidia settings
-
 ***
+
+### NVidia settings
 
 First of all, attach one monitor to a GPU, and another monitor to the **other** GPU.
 Then go to the NVidia settings by typing `sudo gksu nvidia-settings` (the "sudo" is important as we'll change the configuration of the X-server). 
@@ -27,9 +27,9 @@ Go to the X server Display configuration. Enable the screen connected to the sec
 
 Before continuing, Ubuntu should show the display on both monitors.
 
-### Enabling IOMMU
-
 ***
+
+### Enabling IOMMU
 
 First, enable IOMMU by modifying the GRUB config: `sudo nano /etc/default/grub`
 
@@ -41,9 +41,9 @@ afterwards use: `sudo update-grub` and reboot your system.
 
 Afterwards one can verify if iommu is enabled: `dmesg |grep AMD-Vi`
 
-### Identification of the guest GPU
-
 ***
+
+### Identification of the guest GPU
 
 To list all the IOMMU Groups and devices, run the following command:
 
@@ -57,6 +57,8 @@ _**INSERT OUTPUT FROM UBUNTU**_
 
 _**Every device group must be passed through together. A passthrough of only one of the devices will not work.**_
 Each GPU typically also has an audio device associated with it that must also "passed through". In the last NVidia GPUs, like the RTX2000 series, you will also see a USB bus manager. That is due to the USB-c port on the GPU.
+
+***
 
 ### Isolation of the selected GPU
 
@@ -79,18 +81,18 @@ Then,
 Create separately the file /etc/modprobe.d/nvidia.conf which contains :
 
 ```
-softdep nvidia_430 pre: vfio-pci (sans doute la seule ligne utile)
+softdep nvidia_430 pre: vfio-pci (might be the only useful line)
 softdep nouveau pre: vfio-pci
 softdep nvidia pre: vfio-pci
 softdep nvidia-* pre: vfio-pci
 softdep nvidia_* pre: vfio-pci
 ```
 
-Run `sudo update-initramfs -u` to update your boot image. Reboot
+Run `sudo update-initramfs -u` to update your boot image. Reboot.
 
 In case of success, only one of your GPUs will be capable of showing you the login screen, the one that you have not overridden. Else, both screens display information as before.
 
-run `lspci -nk` to confirm
+run `lspci -nk` to confirm the isolation. You might get an output as this one:
 
 ```
 02:00.0 0300: 10de:1b06 (rev a1)
@@ -105,66 +107,91 @@ run `lspci -nk` to confirm
 
 If the isolation is successful, the Kernel driver in use for the isolated GPU is vfio-pci. A failure will show the NVIDIA/nouveau module in use which will mean that you have to debug what went wrong.
 
+***
 
+## Virtual Machine
 
+### Prerequisites
 
+Before starting, install the virtualization manager and related software via: `sudo apt-get install qemu-kvm libvirt-bin libvirt-daemon-system bridge-utils virt-manager ovmf hugepages`
 
-	---------------------------------------------------------------------
-	Next step:
+Download the stable VirtIO: https://docs.fedoraproject.org/en-US/quick-docs/creating-windows-virtual-machines-using-virtio-drivers/index.html
 
-	Install "virt-manager and related packages"
-		run "sudo apt install qemu-kvm libvirt-clients libvirt-daemon-system bridge-utils virt-manager ovmf hugepages"
+***
 
-	Download redhat driver ISO : https://launchpad.net/kvm-guest-drivers-windows/+download
+### Setup of the VM
 
-	Create a new VM
+Open Virt Manager.
 
-	Add the ISO for the windows disk as the install media
-	Create a disk of at least a 100 GB.
+We'll first do a VM that will be temporary.
 
-	Select "configure before final install"  in the options
-	Select in the tab "overview firmware UEFI : This step is important.
+Select first to setup the VM with an iso file. Search for the Windows iso (that can be downloaded from the Box).
 
-	Change processor configuration to core2duo with 2 cores and 2 gb of ram: This may not be necessary in every case, but was needed in mine
+Then, select 2 cores and 4096 GB of RAM. Assign 100GB at least (150 would be better).
+Select Customize before installation in the last window.
 
-	Add a CD drive and connect the redhat driver ISO to it
+_Remark: Leave all network settings as is (no need to setup a bridge network in our case)._
 
-	Click on "begin installation"
-	Follow instructions to install windows
-	Go to device manager in windows, install drivers from the Redhat ISO CD
+In the parameters of the VM, change the following settings:
+- Overview : UEFI Bios; leave the chipset as is
+- CPU : Core2duo
+- Disk 1 -> Advanced options -> Disk bus : VirtIO
+- IDE CDROM 1 : select the Windows iso
+- Add Hardware -> Storage -> Select or create custom storage -> VitIO driver -> Device Type : CDROM
+- Boot Options : Select VirtIO Disk 1, IDE CDROM 1 & 2 and put them in the following order : CDROM 1 > VirtIO Disk 1 > CDROM 2
+- Add Hardware -> PCI Host Device -> Add the GPU ids (all of them)
 
-	Once installation is done, all drivers are installed, edit the VM you created and change the CPUs tab such that you have half the CPU cores available allocated to windows.
-	Check the "copy host configuration tab"
-		info: windows has socket limitations: not more than 2 sockets are allowd for home/education edition
+### Windows installation
 
-		In my case, I allocated 6 of 12 available cores to the windows machine.
-			example below
-			"	Logical host cpu: 12
-				current allocation : 6
-				manually set top
-				2 Sockets
-				4 Cores
-				1 Threads
-			"
-	Allocate half the RAM avaialable to the VM
+When selecting the storage on which to install Windows, select install drivers -> Browse and select the right storage driver (usually `viostor/`). Then follow the steps until windows boots on desktop screen.
 
-	--------------------------
-	Errors and Performance
+Once you've booted in Windows, go to device manager and install the missing drivers from the VirtIO CDROM.
 
-	//this part involves modifying the VM. I do not exactly recollect what tools I used other than virsh, dumpxml. but google is your friend.
+If you get error code 43 for your GPU, don't panic and shutdown Windows. This error can occur when the NVidia driver in the windows VM detects that it is running in a virtual environment.
 
-	Nvidia error 43 error can occur when the nvidia driver in the windows VM detects that it is running in a virtual environment.
-	This causes the display connected to the "passed through GPU" to not be used.
+Then execute the following command: `virsh dumpxml VMtodumpfrom > NewXMLfile`. This will copy the config file of the VM you just set up.
 
-	Google for the solution which involves editing the xml file that defines your machine.
-	See example file: VM_Windows_XML_fixed_43
+Modify this new xml file to have the first lines like this :
 
-	Huge pages are needed for increasing performance.
-	See example file:	"VM_Windows_XML_fixed_43_hugep.xml"
+```
+<domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
+  <name>NAME_OF_THE_NEW_VM</name>
+  <title>NAME_OF_THE_NEW_VM</title>
+```
 
-	tips:
-		dumpxml is a nice way to clone the VM.
-		"sudo systemctl restart libvirtd" after changes to the xml
+Then copy the following lines between `</vcpu>` and `<os>` :
+
+```
+<qemu:commandline>
+<qemu:arg value='-cpu'/> 
+<qemu:arg value='host,kvm=off,hv_relaxed,hv_spinlocks=0x1fff,hv_vapic,hv_time,hv_vendor_id=whatever'/>
+</qemu:commandline>
+```
+
+Lastly, remove the path between `<nvram>` and `</nvram>`
+
+Execute : `virsh define NewXMLfile` (We define a new VM from the file we just modified). To ensure that the changes are taken into account, run `sudo systemctl restart libvirtd`.
+
+***
+
+### In case of bluescreen at boot...
+
+If you have a **blue screen** at startup of the VM, exectute the following command lines :
+
+`echo 1 > /sys/module/kvm/parameters/ignore_msrs` (root access required)
+
+Then create a .conf file in `/etc/modprobe.d/` (for example `kvm.conf`) that includes the line : `options kvm ignore_msrs=1`
+
+Set the CPU configuration to "host-passthough" (enter it by hand as it doesn't exist in the list).
+
+In virt-manager, make sure that the display is configured as "Display VNC" (type: VNC server and Adress: Localhost only).
+
+Once it has booted on the secondary screen, shutdown the VM and assign half the RAM to the VM. For the CPU, check Copy host CPU configuration and manually set CPU topology.
+In my case, with a 32 core CPU, I gave 1 socket 8 cores and 2 threads. For each the RAM and and the CPU, in the current allocation, set the maxmimal allocation (16 cores and 32GB RAM in my case).
+In windows, make sure it uses the hardware you gave to the VM.
+
+_**🎊 Congratulations, the setup is finished 🎊**_
+
 
 References:
 
