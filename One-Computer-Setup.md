@@ -203,7 +203,7 @@ In windows, make sure it uses the hardware you gave to the VM.
 🎊 _**Congratulations, the setup is finished**_ 🎊
 
 
-References:
+## References
 
 http://mathiashueber.com/amd-ryzen-based-passthrough-setup-between-xubuntu-16-04-and-windows-10/ (maybe the most useful if the setup is done with a Ryzen CPU)
 
