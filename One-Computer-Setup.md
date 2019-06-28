@@ -6,15 +6,25 @@ Essentially, with the PCI passthrough, one of the GPUs is isolated from the NVID
 
 For its part, the VM allows to have 2 OS running on the same computer at the same moment, with great graphic performance (it is not always the case with standard virtual machines without GPU passthrough).
 
-_**WARNING : Before attempting anything further, we highly recommand to read this guide in its entirety and the links in the references section.**_
+_**WARNING : Before attempting anything further, we highly recommend to read this guide in its entirety and the links in the references section.**_
+
+## Specifications
+
+This guide has been tested with the following machine:
+- AMD Ryzen Threadripper 2950X 16-Core
+- 64 GB of RAM
+- 2x NVidia RTX 2080Ti
+- Ubuntu 16.04
+- Windows 10 for the virtual Machine
 
 ## GPU Isolation
 
 Before doing anything, update BIOS to latest available version.
 
 Then, in BIOS :
-- Disable all raid configuration
-- Turn on VT-d / IOMMU options
+- Disable all raid configuration (in Advanced -> AMD PBS)
+- Enable Enumarate all IOMMU in IVRS (in Advanced -> AMD PBS)
+- Turn on VT-d / SVM Mode (in advanced -> CPU Configuration)
 
 ***
 
@@ -62,10 +72,10 @@ IOMMU Group 34 42:00.2 USB controller [0c03]: NVIDIA Corporation Device [10de:1a
 IOMMU Group 34 42:00.3 Serial bus controller [0c80]: NVIDIA Corporation Device [10de:1ad7] (rev a1)
 ```
 
-**I would recommand to store this output into a text file, so you won't have to run this command multiple times.**
+**I would recommend to store this output into a text file, so you won't have to run this command multiple times.**
 
 _**Every device group must be passed through together. A passthrough of only one of the devices will not work.**_
-Each GPU typically also has an audio device associated with it that must also "passed through". In the last NVidia GPUs, like the RTX2000 series, you will also see a USB bus manager. That is due to the USB-c port on the GPU.
+Each GPU typically also has an audio device associated with it that must also "passed through". In the latest NVidia GPUs, like the RTX2000 series, you will also see a USB bus manager. That is due to the USB-c port on the GPU.
 
 ***
 
@@ -73,7 +83,7 @@ Each GPU typically also has an audio device associated with it that must also "p
 
 _Remark : the first GPU in the IOMMU Groups is not necessarely the first on the motherboard._
 
-In the vfio-pci-override-vga.sh file, add one line for each subcomponent of the GPU (4 for the NVidia RTX for example). Example bellow :
+In the vfio-pci-override-vga.sh file, add one line for each sub-component of the GPU (4 for the NVidia RTX for example). Example bellow :
 
 ```
 echo "vfio-pci" > /sys/bus/pci/devices/0000:02:00.0/driver_override
@@ -104,14 +114,20 @@ In case of success, only one of your GPUs will be capable of showing you the log
 run `lspci -nk` to confirm the isolation. You might get an output as this one:
 
 ```
-02:00.0 0300: 10de:1b06 (rev a1)
-   Subsystem: 1028:3600
-   Kernel driver in use: vfio-pci
-   Kernel modules: nvidiafb, nouveau, nvidia_drm, nvidia
-02:00.1 0403: 10de:10ef (rev a1)
-   Subsystem: 1028:3600
-   Kernel driver in use: vfio-pci
-   Kernel modules: snd_hda_intel
+0a:00.0 0300: 10de:1e04 (rev a1)
+	Subsystem: 1462:3711
+	Kernel driver in use: vfio-pci
+	Kernel modules: nvidiafb, nouveau, nvidia_drm, nvidia
+0a:00.1 0403: 10de:10f7 (rev a1)
+	Subsystem: 1462:3711
+	Kernel driver in use: vfio-pci
+	Kernel modules: snd_hda_intel
+0a:00.2 0c03: 10de:1ad6 (rev a1)
+	Subsystem: 1462:3711
+	Kernel driver in use: vfio-pci
+0a:00.3 0c80: 10de:1ad7 (rev a1)
+	Subsystem: 1462:3711
+	Kernel driver in use: vfio-pci
 ```
 
 If the isolation is successful, the Kernel driver in use for the isolated GPU is vfio-pci. A failure will show the NVIDIA/nouveau module in use which will mean that you have to debug what went wrong.
@@ -193,7 +209,7 @@ Execute : `virsh define NewXMLfile` (We define a new VM from the file we just mo
 
 ***
 
-### In case of bluescreen at boot...
+### In case of blue screen of death at boot...
 
 If you have a **blue screen** at startup of the VM, exectute the following command lines :
 
@@ -206,7 +222,7 @@ Set the CPU configuration to "host-passthough" (enter it by hand as it doesn't e
 In virt-manager, make sure that the display is configured as "Display VNC" (type: VNC server and Adress: Localhost only).
 
 Once it has booted on the secondary screen, shutdown the VM and assign half the RAM to the VM. For the CPU, check Copy host CPU configuration and manually set CPU topology.
-In my case, with a 32 core CPU, I gave 1 socket 8 cores and 2 threads. For each the RAM and and the CPU, in the current allocation, set the maxmimal allocation (16 cores and 32GB RAM in my case).
+In my case, with a 32 threads CPU, I gave 1 socket 8 cores and 2 threads. For each the RAM and and the CPU, in the current allocation, set the maximal allocation (16 cores and 32GB RAM in my case).
 In windows, make sure it uses the hardware you gave to the VM.
 
 🎊 _**Congratulations, the setup is finished**_ 🎊
