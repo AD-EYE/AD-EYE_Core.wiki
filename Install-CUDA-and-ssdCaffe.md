@@ -63,7 +63,7 @@ https://web.archive.org/web/20190620095443/https://github.com/autowarefoundation
 Install SSDCAFE
 =========================
 
-1. Complete the [pre-requisites](http://caffe.berkeleyvision.org/install_apt.html).
+1. Complete the [pre-requisites](http://caffe.berkeleyvision.org/install_apt.html). Make sure the version of OpenCV that you've installed is at least 2.4.10.
 
 2. Clone the SSD Caffe fork in your home directory (CMake files will be looking for it there).
 ```
