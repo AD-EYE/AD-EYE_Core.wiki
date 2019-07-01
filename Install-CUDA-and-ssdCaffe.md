@@ -134,13 +134,38 @@ Append `/usr/include/hdf5/serial/` to `INCLUDE_DIRS` at line 85 in `Makefile.con
 +++ INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include /usr/include/hdf5/serial/
 ```
 
-Modify `hdf5_hl` and `hdf5` to `hdf5_serial_hl` and `hdf5_serial` at line 173 in `Makefile`
+Modify `hdf5_hl` and `hdf5` to `hdf5_serial_hl` and `hdf5_serial` at line 181 in `Makefile`
 ```
 --- LIBRARIES += glog gflags protobuf boost_system boost_filesystem m hdf5_hl hdf5
 +++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem m hdf5_serial_hl hdf5_serial
 ```
 
 Source: https://gist.github.com/wangruohui/679b05fcd1466bb0937f#fix-hdf5-naming-problem
+
+### Fix "undefined reference to boost:: ..."
+
+Just add `boost_regex` to the `LIBRARY` line (line 181) in `Makefile`.
+```
+--- LIBRARIES += glog gflags protobuf boost_system boost_filesystem m hdf5_serial_hl hdf5_serial
++++ LIBRARIES += glog gflags protobuf boost_system boost_regex boost_filesystem m hdf5_serial_hl hdf5_serial 
+```
+
+Source: https://github.com/rbgirshick/fast-rcnn/issues/52
+
+### Fix "undefined reference to cv2:: ..."
+
+Make sure to have a compatible version of cv2 installed. In my case, the problem has been solved by installing the 2.4.13 and note that the 2.4.9 doesn't seem to work.
+
+### Fix "numpy/arrayobject.h: No such file or directory"
+
+Add to `Makefile.config` the path where numpy is installed line 64. In my case, I had to do the following change:
+```
+--- PYTHON_INCLUDE := /usr/include/python2.7 \
+		/usr/lib/python2.7/dist-packages/numpy/core/include \
++++ PYTHON_INCLUDE := /usr/include/python2.7 \
+		/usr/lib/python2.7/dist-packages/numpy/core/include \
+                /usr/local/lib/python2.7/dist-packages/numpy/core/include
+```
 
 ### Issue about the new models
 
