@@ -114,7 +114,8 @@ Open the file `$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/deploy.prototxt`
 Source: https://github.com/autowarefoundation/autoware/blob/master/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/README.md
 
 ### Modifications
-Comment out “-gencode arch=compute_20,code=sm_20 \” in Makefile.config
+Comment out “-gencode arch=compute_20,code=sm_20 \” in Makefile.config. 
+_NOTE: Removing the next line containing "...compute_20..." may also be necessary._
 
 sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
 
