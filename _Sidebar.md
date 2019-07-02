@@ -57,8 +57,4 @@
 [Raw documents](Raw-documents)
 
 # Known bugs and possible workarounds
-[Visual C++ Runtime Library: Runtime Error](Error_1_VcPP)
-
-[Installation of Autoware: Bugs and how to fix them](BugAutoware)
-
-[Login loop in Ubuntu after security update of the kernel](Login-loop-in-Ubuntu-after-security-update-of-the-kernel)
+[Known bugs and possible workarounds](Known-bugs-and-possible-workarounds)
