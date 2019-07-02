@@ -60,6 +60,14 @@ Source: https://github.com/autowarefoundation/autoware/wiki/NVIDIA-Driver
 https://web.archive.org/web/20190620095443/https://github.com/autowarefoundation/autoware/wiki/NVIDIA-Driver
 
 
+Install cuDNN
+-------------
+
+CuDNN could be useful if you have to do heavy GPU computation (like Deep Learning stuff). Everything's really well explained in the source link and no bugs were encountered during the installation and verification process.
+
+Source: https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html
+
+
 Install SSDCAFE
 =========================
 
@@ -165,6 +173,20 @@ Add to `Makefile.config` the path where numpy is installed line 64. In my case, 
 +++ PYTHON_INCLUDE := /usr/include/python2.7 \
 		/usr/lib/python2.7/dist-packages/numpy/core/include \
                 /usr/local/lib/python2.7/dist-packages/numpy/core/include
+```
+
+### Fix "[vision_ssd_detect-18] process has died..."
+
+I do not know if these two fixes effectively resolve the bug but I did that and it worked afterwards.
+
+First, add `-gencode arch=compute_XX,code=sm_XX` to the CUDA_ARCH line 35 by replacing XX by the correct number (e.g. 75 for RTX GPU).
+
+In some cases, the library `libcaffe.so.1.0.0-rc3` is not found at execution time. To solve it:
+
+In the bashrc file, in addition to the CUDA path in the LD_LIBRARY_PATH variable, add the path to the file `libcaffe.so.1.0.0-rc3` and separate the two paths with a colon. For me, it was:
+
+```
+export LD_LIBRARY_PATH=/usr/local/cuda/lib64:/home/adeye/ssdcaffe/build/lib:$LD_LIBRARY_PATH
 ```
 
 ### Issue about the new models
