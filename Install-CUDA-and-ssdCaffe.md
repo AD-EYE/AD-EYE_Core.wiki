@@ -1,5 +1,5 @@
-Installation of NVIDIA Driver and CUDA
-========================================
+Installation of NVIDIA Driver, CUDA and cuDNN
+=============================================
 
 
 Disable Nouveau (default graphic driver on Ubuntu)
