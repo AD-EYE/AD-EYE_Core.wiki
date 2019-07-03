@@ -219,7 +219,7 @@ If you have a **blue screen** at startup of the VM, exectute the following comma
 
 Then create a .conf file in `/etc/modprobe.d/` (for example `kvm.conf`) that includes the line : `options kvm ignore_msrs=1`
 
-Set the CPU configuration to "host-passthough" (enter it by hand as it doesn't exist in the list) in virt Manager.
+Set the CPU configuration to "host-passthrough" (enter it by hand as it doesn't exist in the list) in virt Manager.
 
 Also in virt-manager, make sure that the display is configured as "Display VNC" (type: VNC server and Adress: Localhost only).
 
