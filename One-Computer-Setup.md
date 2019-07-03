@@ -186,6 +186,8 @@ Modify this new xml file to have the first lines like this :
   <title>NAME_OF_THE_NEW_VM</title>
 ```
 
+Remove the line defining the `uuid` of the VM (this line is normally located just under the `name` line).
+
 Then copy the following lines between `</vcpu>` and `<os>` :
 
 ```
@@ -217,9 +219,9 @@ If you have a **blue screen** at startup of the VM, exectute the following comma
 
 Then create a .conf file in `/etc/modprobe.d/` (for example `kvm.conf`) that includes the line : `options kvm ignore_msrs=1`
 
-Set the CPU configuration to "host-passthough" (enter it by hand as it doesn't exist in the list).
+Set the CPU configuration to "host-passthough" (enter it by hand as it doesn't exist in the list) in virt Manager.
 
-In virt-manager, make sure that the display is configured as "Display VNC" (type: VNC server and Adress: Localhost only).
+Also in virt-manager, make sure that the display is configured as "Display VNC" (type: VNC server and Adress: Localhost only).
 
 Once it has booted on the secondary screen, shutdown the VM and assign half the RAM to the VM. For the CPU, check Copy host CPU configuration and manually set CPU topology.
 In my case, with a 32 threads CPU, I gave 1 socket 8 cores and 2 threads. For each the RAM and and the CPU, in the current allocation, set the maximal allocation (16 cores and 32GB RAM in my case).
