@@ -73,6 +73,8 @@ Install SSDCAFE
 
 1. Complete the [pre-requisites](http://caffe.berkeleyvision.org/install_apt.html). Make sure the version of OpenCV that you've installed is at least 2.4.10.
 
+**NOTE:** From this step, you can download a script to automatically install ssdCaffe. This script is located in the dev branch, in the Helper Script folder. **WARNING:** For it to work, you have to have installed cuDNN (see previously) and openCV must be version 2. If you have version 3, this is not a big issue as you can modify a file to take this into account (see the script for further information).
+
 2. Clone the SSD Caffe fork in your home directory (CMake files will be looking for it there).
 ```
 % git clone -b ssd https://github.com/weiliu89/caffe.git ssdcaffe
