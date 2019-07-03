@@ -67,6 +67,7 @@ CuDNN could be useful if you have to do heavy GPU computation (like Deep Learnin
 
 Source: https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html
 
+https://web.archive.org/save/https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html
 
 Install SSDCAFE
 =========================
