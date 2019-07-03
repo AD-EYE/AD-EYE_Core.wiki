@@ -142,6 +142,8 @@ Before starting, install the virtualization manager and related software via: `s
 
 Download the stable VirtIO: https://docs.fedoraproject.org/en-US/quick-docs/creating-windows-virtual-machines-using-virtio-drivers/index.html
 
+This ISO file will be used later on during the setup.
+
 ***
 
 ### Setup of the VM
@@ -153,12 +155,12 @@ We'll first do a VM that will be temporary.
 Select first to setup the VM with an iso file. Search for the Windows iso (that can be downloaded from the Box).
 
 Then, select 2 cores and 4096 GB of RAM. Assign 100GB at least (150 would be better).
-Select Customize before installation in the last window.
+Select **Customize before installation** in the last window.
 
 _Remark: Leave all network settings as is (no need to setup a bridge network in our case)._
 
 In the parameters of the VM, change the following settings:
-- Overview : UEFI Bios; leave the chipset as is
+- Overview : Bios ; leave the chipset as is
 - CPU : Core2duo
 - Disk 1 -> Advanced options -> Disk bus : VirtIO
 - IDE CDROM 1 : select the Windows iso
@@ -205,11 +207,14 @@ To have better performance, we'll use hugepages. This feature is enabled by addi
 </memoryBacking>
 ```
 
-Lastly, remove the path between `<nvram>` and `</nvram>`
+Important : if you see a path between `<nvram>` and `</nvram>` then something went wrong during the installation (Make sure you choose BIOS instead of UEFI as a firmware setting in overview)
 
-Execute : `virsh define NewXMLfile` (We define a new VM from the file we just modified). To ensure that the changes are taken into account, run `sudo systemctl restart libvirtd`.
+Execute : `virsh define NewXMLfile` (We define a new VM from the file we just modified). To ensure that the changes are taken into account, close VirtManager and run `sudo systemctl restart libvirtd`.
 
+Reboot VirtManager and launch your VM. It should boot on the secondary screen. Make sure Windows detect and use the assign GPU (the one you isolated). If it´s the case then you are done with the One Computer Setup!! Well played !! 🥇
+ 
 ***
+
 
 ### In case of blue screen of death at boot...
 
