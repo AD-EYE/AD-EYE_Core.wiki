@@ -114,6 +114,10 @@ and point the network and pre-trained models to your paths.
 |`camera_id`|*String*|Camera ID to subscribe, i.e. `camera0`|`/`|
 |`image_src`|*String*|Name of the image topic to subscribe to|`/image_raw`|
 
+Source: http://caffe.berkeleyvision.org/installation.html#compilation
+
+https://web.archive.org/web/20190703125543/http://caffe.berkeleyvision.org/installation.html
+
 ## Notes
 
 Remember to modify the `deploy.prototxt` to use the **FULL PATH** to the VOC label prototxt file.
