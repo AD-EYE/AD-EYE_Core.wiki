@@ -160,7 +160,7 @@ Select **Customize before installation** in the last window.
 _Remark: Leave all network settings as is (no need to setup a bridge network in our case)._
 
 In the parameters of the VM, change the following settings:
-- Overview : Bios ; leave the chipset as is
+- Overview : Bios (seems to work better for RTX GPU, UEFI is adviced for all other type of Nvidia GPU) ; leave the chipset as is
 - CPU : Core2duo
 - Disk 1 -> Advanced options -> Disk bus : VirtIO
 - IDE CDROM 1 : select the Windows iso
