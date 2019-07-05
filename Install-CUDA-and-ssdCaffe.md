@@ -196,6 +196,26 @@ In the bashrc file, in addition to the CUDA path in the LD_LIBRARY_PATH variable
 export LD_LIBRARY_PATH=/usr/local/cuda/lib64:/home/adeye/ssdcaffe/build/lib:$LD_LIBRARY_PATH
 ```
 
+### Fix Gflags/glog issues
+
+Error : 
+`In files included from src/caffe/net.cpp
+./include/caffe/common.hpp:_numberofline_:_numberofline_ fatal error: gflags/gflags.h **OR** glog/logging.h: No such file or directory compilation terminated
+recipe for target build_release/src/caffe/net.o failed`
+
+Fix : install libgflags-dev or libgoogle-glob-dev
+
+### Fix opencv_imgcodecs opencv_videoio issues:
+
+Error : 
+`/usr/bin/ld: cannot find -lopencv_imgcodecs
+/usr/bin/ld: cannot find -lopencv_videoio
+collect2: error: ld returned 1 exit status
+Makefile:_numberofline_: recipe for target .build_release/lib/libcaffe.so.1.0.0-rc5 failed
+make: *** [.build_release/lib/libcaffe.so.1.0.0-rc5] Error 1`
+
+Fix : Open the **Makefile** with your favorite text editor and locate the following line: `LIBRARIES += glog gflags ....` and add opencv_imgcodecs to it
+
 ### Issue about the new models
 
 https://github.com/autowarefoundation/autoware/issues/1020
