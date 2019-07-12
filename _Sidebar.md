@@ -42,6 +42,8 @@
 
 [Run a test automation experiment](Run-a-test-automation-experiment)
 
+[Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe)
+
 # Modifying the map
 [Create a point cloud map](Create-a-point-cloud-map)
 
