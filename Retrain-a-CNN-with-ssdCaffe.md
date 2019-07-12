@@ -31,10 +31,16 @@ Fix: edit ~/.bashrc and add or modify the python path to add caffe as a Library:
 
 `export PYTHONPATH=/home/adeye/ssdcaffe/python:$PYTHONPATH`
 
-Source: https://github.com/BVLC/caffe/issues/263
+Source: https://github.com/weiliu89/caffe/issues/536
+Source: https://github.com/BVLC/caffe/issues/263 (may be not as useful but check it just in case if the first one doesn't fix the bug)
 
-**WARNING:** again, I had to adapt the fix because I didn't find the path I use on this thread, but it oriented me on the track of a missing path in bashrc.
+http://web.archive.org/web/20190712084145/https://github.com/weiliu89/caffe/issues/536
 
 
+* **No module named google.protobuf.internal**
 
-* 
+Fix: `pip install protobuf`
+
+Source: https://stackoverflow.com/questions/37666241/importing-caffe-results-in-importerror-no-module-named-google-protobuf-interna
+
+http://web.archive.org/save/https://stackoverflow.com/questions/37666241/importing-caffe-results-in-importerror-no-module-named-google-protobuf-interna
