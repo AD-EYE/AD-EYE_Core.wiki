@@ -1,4 +1,4 @@
-# Visual Studio required componets
+# Visual Studio required components
 .NET
 * 	.NET Framework 4.6.1 SDK
 * 	.NET Framework 4.6.1 targeting pack
