@@ -31,6 +31,9 @@ Trello: [https://trello.com/b/kBRz7fwb/ad-eye](https://trello.com/b/kBRz7fwb/ad-
 * Nicolas Dubois: Internship 2018
 * Kevin Jebbink: Internship 2018
 * Students of ESHK group NVIDIA: 2018
+* Radhika Tekade: Internship 2019
+* Nicolas Helleboid: Internship 2019
+* Paul Thomas: Internship 2019
 
 
 
