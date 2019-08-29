@@ -1,4 +1,4 @@
-[Download General_Diagram.jpg](files/1.General_Diagram.jpg")
+[Download General_Diagram.jpg](files/1.General_Diagram.jpg)
 
 [Download General_Diagram.vsdx](files/1.General_Diagram.vsdx)
 
