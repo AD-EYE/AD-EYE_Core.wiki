@@ -18,8 +18,8 @@ Current version on included sub-repo
 ## Pex data extraction
 Current version on included sub-repo
 ## Matlab
-2017b
+2019a
 ## PreScan
-8.6
+2019.2
 
 
