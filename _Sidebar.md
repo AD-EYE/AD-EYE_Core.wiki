@@ -49,6 +49,13 @@
 
 [Create a vector map](Create-a-vector-map)
 
+# VectorMapper
+[General Description](General-Description-VM)
+
+[File by File Walkthrough](Files-Walkthrough)
+
+[How to use](Rules-to-apply-VM)
+
 # Deeper descriptions
 [General diagram](General-diagram)
 
