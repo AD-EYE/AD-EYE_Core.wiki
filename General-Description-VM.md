@@ -13,7 +13,7 @@ knowledge about the VM format that's not in this wiki, feel free to complete it 
  
 ## The Format
 
-[[Images/VMFormat.png]]
+[[Images/VMFormat.PNG]]
 
 The VectorMap format define the road network by breaking down lanes and roadedges with Points, which are basically x,y,z coordinate.
 In our case those point are never more than 1 meter apart. The VectorMap format link a Node to each Points. Those Nodes are then use 
@@ -35,11 +35,11 @@ Finally , the Traffic Light is describe using something called a Vector : 3 poin
 the stopline, a Traffic light need to be linked to a lane (which will always be the same as its own stopline)
 
 To better understand the VectorMap format, you'll find here an example showcassing our previous explaination in a more visual way. 
-[[Images/ExampleVMFormat.png]]
+[[Images/ExampleVMFormat.PNG]]
 
 ## The Code
 
-[[Images/VMapperGeneralView.png]]
+[[Images/VMapperGeneralView.PNG]]
 
 The VectorMapper was origanally coded by a group of students from ESKH using Python. Since then two members of the Ad-Eye team
 work with the code to expand its functionallity : Jose MGS and Nicolas H. 
@@ -59,4 +59,4 @@ the Vmap Module, that actually "translate" those lanes and edges and center line
 So to sum up, you give the localization of the Pex File containing the RoadNetwork you want to put under the VectorMap format, launch the Main.py and you'll get the
 CSV files that define your RN in the Vector Map format, alongside a previsualization of the RN using the matplot library of Python.
 
-[[Images/ExempleOutputVMapper.png]]
+[[Images/ExempleOutputVMapper.PNG]]
