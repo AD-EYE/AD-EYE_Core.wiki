@@ -29,11 +29,14 @@ Just like the Adapter Road, two rules are to be taken into account in order to h
 
 2. The connection between a crosssection and another road must be done so that the origin point of the connecting road is **"shared"** by the crosssection and the connecting road (see below for a visual) 
 
+[[Images/ExempleRoundabout.PNG]]
+
 ### X and Y Crossing
 
 * X Crossing
 
 Crosssections that in front of each other **must have the same number of lanes going each way**
+
 
 * Y Crossing
 
