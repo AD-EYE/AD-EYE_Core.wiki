@@ -218,3 +218,22 @@ This class define the RT AdapterRoad which is a road use to add/remove a lane
 >nb_of_lanes_in_x_dir: nb of lanes going in the x-direction
 
 >Init fill up e1/e2 / c / l of the Road object with the Bend class define in path.py
+
+## Parse.py
+
+The Parse module takes everything useful that define the Road network created in Prescan, and fill up two lists: a list called Road, which contains everything related to roads that compose the Road Network, and a list called StaticalObject that contains only information related to traffic light, at the time of writing. Those two lists are filled up using two function called get_staticalobject and get_roads
+
+Let's first study get_roads
+get_roas call others function get_X with X being a Road Type: Those get_X functions are the one that goe and take the relevant information concerning the road being added to the road list that is in the road network. Most Road type share parameters in common, such as General Heading of the Road, number of lanes, speed limit of the road and so on. So for most road type, the get_X has no notable feature. But for some, such as Roundabout, X and Y crossing, and Straight Road, some feature should be discussed further. 
+
+### Roundabout 
+
+For Roundabout, in addition to all the basic things, you'll find for every Road type, you have the heading and number of lanes for each crosssection. Moreover, you'll find that the parse also outputs a list called TabPointCon, which basically gives out the middle point of each crosssection's beginning.
+
+### X/Y Crossing
+
+Much like Roundabout, you'll find that the get_X/Ycrossing function return heading and the number of lanes per crosssection. But you'll also find that the length of each crosssection is outputted as well:  This lead to the final difference: stop lines for each crosssection are directly calculated here, in a way that supports multilane stop line. This means that if your X crossing, for instance, has 3 lanes with are concerned by the stop line, only one stop line will be created, and that stop line will be created across the 3 lanes. **So for X/Y crossing, you don't have the usual one lane = one stop line**
+
+## Preproc.py
+
+## Vmap.py
