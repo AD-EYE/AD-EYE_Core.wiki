@@ -249,7 +249,21 @@ The only main difference with Straight Road is that multi-lane support for traff
 
 ## Preproc.py
 
+The Preproc Module has 2 main classes: The **RoadProcessor** and the **StaticalObjectProcessor**
+
+Those two classes work in the same way, so we'll only have a  detailed view of the RoadProcessor class.
+
 [[Images/InnerWorkingPreproc.PNG]]
+
+As you can see, the RoadProccesor class has 5 Lists as variables: Road, Lane, Stopline, Edges, and Centers. 
+
+Edges, Centers, and Lane will be filled by an object Lane, which is a class (with a confusing name) used to describe Edges, Centers and Lanes by describing those as lists of points and some other information (cf image) 
+
+Roads is a list filled by Road define using the Road.py module: This list basically contains the Road Network we define while creating the simulated world in Prescan.
+
+Stopline is a list of 3 points (start of the stop line, end of the stop line and middle point of the stop line) and an integer giving the number of lanes on the road on which the stopline is (usefull for traffic light) 
+
+The road list is an input given by the parse module. All the other lists are filled by the __create_lane function, which called every __create_RoadType functions that use two functions: __get_RoadType and __add_RoadType 
 
 
 ## Vmap.py
