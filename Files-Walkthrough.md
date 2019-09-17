@@ -17,6 +17,15 @@ Give the radius of a circle that goes thought P1and P2 with the angle between P1
 Return the distance between P1 and P2
 
 
+•	**Intersection_Lines(L1, L2)**
+
+Find the point of intersection between two lines represented by a tab of (x,y) points (L1 and L2)
+If the lines are parallel, return a middle point 
+
+•	**Intersection_Circle(C1, C2)**
+
+Find the point(s) of intersection between two circles represented by a tab containing the coordinate of the center of the circle and its radius
+
 
 ## Path.py
 
@@ -233,6 +242,10 @@ For Roundabout, in addition to all the basic things, you'll find for every Road 
 ### X/Y Crossing
 
 Much like Roundabout, you'll find that the get_X/Ycrossing function return heading and the number of lanes per crosssection. But you'll also find that the length of each crosssection is outputted as well:  This lead to the final difference: stop lines for each crosssection are directly calculated here, in a way that supports multilane stop line. This means that if your X crossing, for instance, has 3 lanes with are concerned by the stop line, only one stop line will be created, and that stop line will be created across the 3 lanes. **So for X/Y crossing, you don't have the usual one lane = one stop line**
+
+### Straight Road
+
+The only main difference with Straight Road is that multi-lane support for traffics light for attempted. You'll see that in the Stop line tab, the last int of the tab is not 1 but the number of lane on the opposite of x-direction. 
 
 ## Preproc.py
 
