@@ -14,6 +14,15 @@ In the current implementation, a static transformation between base_link and the
 
 `<node pkg="tf" type="static_transform_publisher" name="base_link_to_camera" args="2.0 0.0 1.32 -0.5 0.5 -0.5 0.5 base_link camera 10"/>`
 
+---
+Example of the calculation using Matlab:
+
+    quat_frames = eul2quat([-pi()/2, pi()/2,0], "xyz");
+    quat_orientation = eul2quat([-pi()/12,-pi()/12,0],"zyx");
+    quat_final = quatmultiply(quat_orientation,quat_frames);
+
+The first quaternion is the constant relation between PreScan frame and Autoware frame for the cameras. The second quaternion represents the rotation in PreScan. In this example, the camera is rotated -15 degrees in both z and y frames.
+
 # Camera intrinsics - CameraInfo message
 [[Images/Camera_Intrinsics.jpg]]
 
