@@ -23,6 +23,29 @@ Install the required dependencies
 
 `sudo apt-get install python3.6`
 
+`python3.6 -m pip install numpy`
+
+`python3.6 -m pip install bezier`
+
+`python3.6 -m pip install matplotlib`
+
+`python3.6 -m pip install sphinx`
+
+`python3.6 -m pip install lxml`
+
+`sudo apt-get install python3.6-tk`
+
+## Installation python3.6 OLD
+Install the required dependencies
+
+`sudo apt install python3-pip`
+
+`sudo add-apt-repository ppa:jonathonf/python-3.6`
+
+`sudo apt-get update`
+
+`sudo apt-get install python3.6`
+
 `sudo apt-get remove python3-lxml`
 
 `pip3.6 install lxml --user`
