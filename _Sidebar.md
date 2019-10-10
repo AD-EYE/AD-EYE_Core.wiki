@@ -47,6 +47,8 @@
 # Modifying the map
 [Create a point cloud map](Create-a-point-cloud-map)
 
+[Create a point cloud map from a rosbag](pointcloud_map_from_rosbag)
+
 [Create a vector map](Create-a-vector-map)
 
 # VectorMapper
