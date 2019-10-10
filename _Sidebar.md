@@ -69,3 +69,6 @@
 
 # Known bugs and possible workarounds
 [Known bugs and possible workarounds](Known-bugs-and-possible-workarounds)
+
+# Practical matters
+[Video creation](Video-creation)
