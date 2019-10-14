@@ -85,7 +85,7 @@ Install SSDCAFE
 % git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
 ```
 
-3. Follow the authors' instructions to complete the pre-requisites for compilation.
+3. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
 
 4. Compile Caffe:
 ```
