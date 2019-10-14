@@ -138,6 +138,15 @@ sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
 
 sudo apt-get install libgflags-dev libgoogle-glog-dev liblmdb-dev
 
+### LMDB issues:
+Problem:
+
+    In file included from src/caffe/util/db.cpp:3:0:
+    ./include/caffe/util/db_lmdb.hpp:8:18: fatal error: lmdb.h: No such file or directory
+    compilation terminated.
+
+Solution: Run `sudo apt-get install liblmdb-dev`
+
 ### Fix `hdf5` naming problem
 Your machine may report the following error when compiling Caffe even though `libhdf5-serial-dev` package has been already installed in it.
 ```
