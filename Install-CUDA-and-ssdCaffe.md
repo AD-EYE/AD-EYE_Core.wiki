@@ -147,6 +147,13 @@ Problem:
 
 Solution: Run `sudo apt-get install liblmdb-dev`
 
+### Make: protoc issue:
+Problem:
+
+    make: protoc: Command not found
+
+Solution: `sudo apt-get install protobuf-compiler`
+
 ### Fix `hdf5` naming problem
 Your machine may report the following error when compiling Caffe even though `libhdf5-serial-dev` package has been already installed in it.
 ```
