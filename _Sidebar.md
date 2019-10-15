@@ -27,6 +27,8 @@
 
 [Install CUDA and ssdCaffe](Install-CUDA-and-ssdCaffe)
 
+[Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)
+
 [Install Autoware PX2](Install-Autoware-PX2)
 
 [Install VectorMapper](Install-VectorMapper)
