@@ -20,5 +20,25 @@ Get all the Autoware repositories
     sudo apt-get install -y python3-pip python3-colcon-common-extensions python3-setuptools python3-vcstool
     pip3 install -U setuptools
 
+### Install dependencies using rosdep
+
+    rosdep update
+    rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
+
+### Compile the workspace
+
+With CUDA support
+
+    AUTOWARE_COMPILE_WITH_CUDA=1 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+
+Without CUDA Support
+
+    colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+
+### Update the bashrc
+
+    echo "source $HOME/AD-EYE_Core/autoware.ai/install/setup.bash --extend" >> ~/.bashrc
+    exec bash
+
 ## Install AD-EYE
 
