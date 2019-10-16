@@ -29,8 +29,6 @@
 
 [Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)
 
-[Install Autoware PX2](Install-Autoware-PX2)
-
 [Install VectorMapper](Install-VectorMapper)
 
 [Computer setup OLD](Computer-setup)
@@ -38,6 +36,10 @@
 ### One Computer Setup
 
 [One Computer Setup](One-Computer-Setup)
+
+### PX2
+
+[Install Autoware PX2](Install-Autoware-PX2)
 
 # Execution
 [Run a simulation](Run-a-simulation)
