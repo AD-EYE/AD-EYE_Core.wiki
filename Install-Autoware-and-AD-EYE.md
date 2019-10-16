@@ -61,3 +61,11 @@ Without CUDA Support
 
     echo "source $HOME/AD-EYE_Core/AD-EYE/ROS_Packages/devel/setup.bash --extend" >> ~/.bashrc
     exec bash
+
+## Install OpenSSH
+    sudo apt install openssh-client
+    sudo apt install openssh-server
+
+Source:
+
+https://help.ubuntu.com/lts/serverguide/openssh-server.html
