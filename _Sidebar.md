@@ -31,8 +31,6 @@
 
 [Install VectorMapper](Install-VectorMapper)
 
-[Computer setup OLD](Computer-setup)
-
 ### One Computer Setup
 
 [One Computer Setup](One-Computer-Setup)
