@@ -40,5 +40,24 @@ Without CUDA Support
     echo "source $HOME/AD-EYE_Core/autoware.ai/install/setup.bash --extend" >> ~/.bashrc
     exec bash
 
+### Return to AD-EYE_Core folder
+
+    cd ..
+
 ## Install AD-EYE
 
+### Install AD-EYE dependencies
+
+    sudo apt-get install ros-kinetic-costmap-2d
+    sudo apt-get install ros-kinetic-navigation
+    sudo apt-get install ros-kinetic-grid-map
+
+### Compile the workspace
+
+    cd AD-EYE/ROS_Packages
+    catkin_make
+
+### Update the bashrc
+
+    echo "source $HOME/AD-EYE_Core/AD-EYE/ROS_Packages/devel/setup.bash --extend" >> ~/.bashrc
+    exec bash
