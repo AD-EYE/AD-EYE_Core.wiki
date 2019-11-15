@@ -1,0 +1,1 @@
+* Create or Reuse and OpenSCENARIO file (.xosc) and change the name of the actors accordingly to your actors in the Prescan map. 
