@@ -6,7 +6,7 @@
 
 [[Images/Initial_position_change.PNG]]
 
-* Change weather conditions
+* Change the weather conditions
 
 [[Images/Weather_conditions.PNG]]
 
