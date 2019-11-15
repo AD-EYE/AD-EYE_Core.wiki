@@ -3,6 +3,8 @@
 * Create the map that you want to use with the actors you want. Add cameras to the actors to 
 let them be visible in Simulink (see Wiki -> Execution-> Run a simulation )
 
+*Make sure that the name of the cameras of the ego vehicle are called CameraSensor_1_CM_Demux and CameraSensor_1_CM_Demux in Simulink
+
 * Change the ROS Message length accordingly  (see Wiki -> Execution-> Run a simulation ) and save the Simulink file
 
 * Change the maximum simulation time to your preference
