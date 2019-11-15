@@ -76,7 +76,9 @@
 [Video creation](Video-creation)
 
 # OpenSCENARIO implementation with AD-EYE
-[Creating multiple experiment form an OpenSCENARIO file](Creating-multiple-experiment-form-An-OpenSCENARIO-file)
+[Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)
+
+[Creating an OpenSCENARIO file](Creating-an-OpenSCENARIO-file-with-Variations)
 
 [Running the multiple experiments](Running-the-multiple-experiments-using-the-TA)
 
