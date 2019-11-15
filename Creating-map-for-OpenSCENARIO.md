@@ -3,7 +3,7 @@
 * Create the map in Prescan that you want to use with the actors you want. Add cameras to the actors to 
 let them be visible in Simulink (see Wiki -> Execution-> Run a simulation )
 
-*Save the Prescan map in AD-EYE/Experiments and Rename the main folder 'Simulation'
+* Save the Prescan map in AD-EYE/Experiments and Rename the main folder 'Simulation'
 
 * Make sure that the name of the cameras of the ego vehicle are called CameraSensor_1_CM_Demux and CameraSensor_1_CM_Demux in Simulink
 
