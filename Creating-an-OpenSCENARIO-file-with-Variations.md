@@ -1,4 +1,4 @@
-* Create or Reuse and OpenSCENARIO file (.xosc) and change the name of the actors accordingly to your actors in the Prescan map. 
+* Create or Reuse and OpenSCENARIO file (.xosc) and change the name of the actors accordingly to the actors in the Prescan map. 
 
 * Change the name of the ego vehicle to 'Ego'
 
