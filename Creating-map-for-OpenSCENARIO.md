@@ -5,7 +5,7 @@ let them be visible in Simulink (see Wiki -> Execution-> Run a simulation )
 
 * Make sure that the name of the cameras of the ego vehicle are called CameraSensor_1_CM_Demux and CameraSensor_1_CM_Demux in Simulink
 
-* Change the ROS Message length accordingly  (see Wiki -> Execution-> Run a simulation ) and save the Simulink file
+* Change the ROS Message length accordingly  (see Wiki -> Execution-> Run a simulation )
 
 * Change the maximum simulation time to your preference
 
@@ -14,3 +14,5 @@ let them be visible in Simulink (see Wiki -> Execution-> Run a simulation )
 * Toggle on 'Save results' in DISPLAY: Color CameraSensor block in Simulink if yo prefer to save the data
 
 [[Images/Toggle_save_results.PNG]]
+
+*  Save the Simulink file
