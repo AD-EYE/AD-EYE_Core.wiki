@@ -10,7 +10,7 @@
 
 [[Images/Weather_conditions.PNG]]
 
-* Change the movement functions (step, sinusoidal, linear) and/or conditions (distance, AfterTermination,TimeHeadWay)
+* Change the movement functions (step, sinusoidal, linear) and/or conditions (Distance, AfterTermination,TimeHeadWay)
 
 [[Images/Change_conditions.PNG]]
 
