@@ -16,5 +16,5 @@
 
 * Add an array to the parameter you want in the form [x,y,z]. x is the first value of the array, z the end, y the step value 
 
-* Save the file in AD-EYE/OpenSCENARIO/OpenSCENARIO_experiments
+* Save the file in AD-EYE/OpenSCENARIO/OpenSCENARIO_experiments with the same name as the Prescan map
 
