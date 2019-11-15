@@ -2,9 +2,13 @@
 
 * Change the initial positions of the actors
 
+[[Images/Initial_position_change.PNG]]
+
 * Change weather conditions
 
 * Change the movement functions (step, sinusoidal, linear) and/or conditions (distance, AfterTermination,TimeHeadWay)
+
+[[Images/Change_conditions.PNG]]
 
 * Save the file in AD-EYE/OpenSCENARIO/OpenSCENARIO_experiments
 
