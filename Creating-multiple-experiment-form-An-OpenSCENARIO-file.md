@@ -1,0 +1,11 @@
+#Create experiment in Prescan
+
+Create the map that you want to use with the actors you want. Add cameras to the actors to 
+let them be visible in Simulink 
+
+Change the ROS array sizes accordingly and save the Simulink file
+
+Change the maximum simulation time to your preference
+
+
+
