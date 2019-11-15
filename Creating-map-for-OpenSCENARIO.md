@@ -7,4 +7,8 @@ Change the ROS Message length accordingly  (see Wiki -> Execution-> Run a simula
 
 Change the maximum simulation time to your preference
 
+[[Images/Changing simulation time.png]]
+
 Toggle on 'Save results' in DISPLAY: Color CameraSensor block in Simulink if yo prefer to save the data
+
+[[Images/Toggle save results.png]]
