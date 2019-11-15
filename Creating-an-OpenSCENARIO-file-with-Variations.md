@@ -6,6 +6,8 @@
 
 * Change weather conditions
 
+[[Images/Weather_conditions.PNG]]
+
 * Change the movement functions (step, sinusoidal, linear) and/or conditions (distance, AfterTermination,TimeHeadWay)
 
 [[Images/Change_conditions.PNG]]
