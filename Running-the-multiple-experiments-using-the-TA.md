@@ -9,3 +9,5 @@ The number of experiments created is accordingly to the size of the array in the
 * In Matlab go AD-EYE/TA, Run only TACombinations.m and only TA.m. The length of EgoNameArray, ExpNameArray and AutowareExpNameArray should be equal. TACombinations.m will create a TAOrder.csv with all the combinations of experiments given in the input. 
 
 [[Images/Running_multiple_experiments.PNG]]
+
+TA.m will run all the experiments.
