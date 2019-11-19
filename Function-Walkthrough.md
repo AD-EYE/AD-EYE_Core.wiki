@@ -1,3 +1,5 @@
+* **OpenScenarioMod.m:** Creates multiple .xosc file when a [x,y,z] object is detected. Then creates multiple .xosc files based on this array, . _Inputs:_ name_experiment (name of the original .xosc file) .  _Outputs:_ listOfNames (array with the names of the created .xosc files).
+
 * **API_main.m:** Main function which calls the other function to create the OpenSCENARIO dynamics. _Inputs:_ name_ego (the name of the ego vehicle in Prescan), name_experiment (name of the Prescan experiment) and name_experiment_template (name .xosc file).  _Outputs:_ -.
 
 * **xml2struct.m:** Function which creates a structure from a XML type file. _Inputs:_ XML file. _Outputs:_ structure array.
