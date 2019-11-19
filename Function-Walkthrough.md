@@ -2,6 +2,10 @@
 
 * **xml2struct.m:** Function which creates a structure from a XML type file. _Inputs:_ XML file. _Outputs:_ structure array.
 
+* **struct2xml.m:** Function which creates a XML type file from an structure array. _Inputs:_ structure array. _Outputs:_ XML file.
+
+* **slblocks.m:** Function to make a library visible in the Simulink Library Browser. _Inputs:_ -. _Outputs:_ -.
+
 * **delete_files.m:** Function which deletes old files of which do not have the OpenSCENARIO changes in them. _Inputs:_ folder_name (the name of newly created folder), name_experiment (name of the Prescan experiment).  _Outputs:_ -.
 
 * **initialize_actors.m:** Function which changes the initial positions of the actors in the Prescan experiment. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment). _Outputs:_ Struct_OpenSCENARIO, Struct_pex , models.
@@ -22,7 +26,4 @@
 
 * **trajectory_dynamics.m:** Function which adds trajectories in Dynamics_Empty per declared actor in the .xosc file. _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), trajectory_variable (variable containing trajectory information), Lateral_events (number of lateral trajectories), Longitudinal_event (number of longitudinal trajectories),name_ego (the name of the ego vehicle in Prescan). _Outputs:_ -. 
 
-* **struct2xml.m:** Function which creates a XML type file from an structure array. _Inputs:_ structure array. _Outputs:_ XML file.
-
-* **slblocks.m:** Function to make a library visible in the Simulink Library Browser. _Inputs:_ -. _Outputs:_ -.
 
