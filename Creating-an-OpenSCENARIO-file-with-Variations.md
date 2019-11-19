@@ -1,20 +1,20 @@
 * Create or Reuse and OpenSCENARIO file (.xosc) and change the name of the actors accordingly to the actors in the Prescan map. 
 
-* Change the name of the ego vehicle to 'Ego'
+* Change the name of the ego vehicle to 'Ego'.
 
-* Change the initial positions of the actors
+* Change the initial positions of the actors.
 
 [[Images/Initial_position_change.PNG]]
 
-* Change the weather conditions
+* Change the weather conditions.
 
 [[Images/Weather_conditions.PNG]]
 
-* Change the movement functions (step, sinusoidal, linear) and/or conditions (Distance, AfterTermination,TimeHeadWay)
+* Change the movement functions (step, sinusoidal, linear) and/or conditions (Distance, AfterTermination,TimeHeadWay).
 
 [[Images/Change_conditions.PNG]]
 
-* Add an array to the parameter you want in the form [x,y,z]. x is the first value of the array, z the end, y the step value 
+* Add an array to the parameter you want in the form [x,y,z]. x is the first value of the array, z the end, y the step value.
 
-* Save the file in AD-EYE/OpenSCENARIO/OpenSCENARIO_experiments with the same name as the Prescan map
+* Save the file in AD-EYE/OpenSCENARIO/OpenSCENARIO_experiments with the same name as the Prescan map.
 
