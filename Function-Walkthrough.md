@@ -22,4 +22,7 @@
 
 * **trajectory_dynamics.m:** Function which adds trajectories in Dynamics_Empty per declared actor in the .xosc file. _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), trajectory_variable (variable containing trajectory information), Lateral_events (number of lateral trajectories), Longitudinal_event (number of longitudinal trajectories),name_ego (the name of the ego vehicle in Prescan). _Outputs:_ -. 
 
+* **struct2xml.m:** Function which creates a XML type file from an structure array. _Inputs:_ structure array. _Outputs:_ XML file.
+
+* **slblocks.m:** Function to make a library visible in the Simulink Library Browser. _Inputs:_ -. _Outputs:_ -.
 
