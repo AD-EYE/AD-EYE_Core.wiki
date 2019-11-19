@@ -12,3 +12,6 @@
 
 * **trajectory_counter.m:** Function which creates two variable which contain the number of lateral and longitudinal trajectories. _Inputs:_ models (Structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (Structure made from .xosc file), trajectory_variable (variable containing trajectory information).  _Outputs:_ Lateral_events (number of lateral trajectories), Longitudinal_event (number of longitudinal trajectories). 
 
+* **simulink_ego.m:** Function which adds the main ROS blocks to the ego vehicle in Simulink from the ROS_lib library, it also adjusts the constant R (Rainfall rate, see Prescan manual p. 497). _Inputs:_ name_simulink (the name of the simulink file in of the Prescan experiment), models (Structure made from .pb file of the Prescan experiment), name_ego (the name of the ego vehicle in Prescan), Struct_pex (Structure made from .pex file of the Prescan experiment).  _Outputs:_ -. 
+
+
