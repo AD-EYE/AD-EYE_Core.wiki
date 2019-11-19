@@ -99,8 +99,8 @@ Once compiled, run from the terminal, or launch from RunTimeManager:
 ```
 % roslaunch vision_ssd_detect vision_ssd_detect network_definition_file:=/PATH/TO/deploy.prototxt pretrained_model_file:=/PATH/TO/model.caffemodel
 ```
-Remember to modify the launch file located inside 
-`AUTOWARE_BASEDIR/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/launch/vision_ssd_detect.launch` 
+Remember to modify the launch file located inside
+`AUTOWARE_BASEDIR/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/launch/vision_ssd_detect.launch`
 and point the network and pre-trained models to your paths.
 
 
@@ -131,7 +131,7 @@ Open the file `$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/deploy.prototxt`
 Source: https://github.com/autowarefoundation/autoware/blob/master/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/README.md
 
 ### Modifications
-Comment out “-gencode arch=compute_20,code=sm_20 \” in Makefile.config. 
+Comment out “-gencode arch=compute_20,code=sm_20 \” in Makefile.config.
 _NOTE: Removing the next line containing "...compute_20..." may also be necessary._
 
 sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
@@ -159,7 +159,7 @@ Your machine may report the following error when compiling Caffe even though `li
 ```
 ./include/caffe/util/hdf5.hpp:6:18: fatal error: hdf5.h: No such file or directory
 ```
-This is because of change of default path and name of `hdf5` head files and libraries in Ubuntu 15.10. To solve this problem, we can simply modify `Makefile` files. 
+This is because of change of default path and name of `hdf5` head files and libraries in Ubuntu 15.10. To solve this problem, we can simply modify `Makefile` files.
 
 Append `/usr/include/hdf5/serial/` to `INCLUDE_DIRS` at line 85 in `Makefile.config`.
 ```
@@ -180,7 +180,7 @@ Source: https://gist.github.com/wangruohui/679b05fcd1466bb0937f#fix-hdf5-naming-
 Just add `boost_regex` to the `LIBRARY` line (line 181) in `Makefile`.
 ```
 --- LIBRARIES += glog gflags protobuf boost_system boost_filesystem m hdf5_serial_hl hdf5_serial
-+++ LIBRARIES += glog gflags protobuf boost_system boost_regex boost_filesystem m hdf5_serial_hl hdf5_serial 
++++ LIBRARIES += glog gflags protobuf boost_system boost_regex boost_filesystem m hdf5_serial_hl hdf5_serial
 ```
 
 Source: https://github.com/rbgirshick/fast-rcnn/issues/52
@@ -188,6 +188,20 @@ Source: https://github.com/rbgirshick/fast-rcnn/issues/52
 ### Fix "undefined reference to cv2:: ..."
 
 Make sure to have a compatible version of cv2 installed. In my case, the problem has been solved by installing the 2.4.13 and note that the 2.4.9 doesn't seem to work.
+
+### Fix "undefined reference to cv::VideoCapture::... / cv::VideoWriter::..."
+
+This occurs when some _libopencv_ are not included as libraries.
+
+Solution : Edit the _Makefile_ as follows.
+    Go to the line 204, after some conditional statements, just before \
+    "`PYTHON_LIBRARIES ?= boost_python python2.7`" \
+    And add the following line : `LIBRARIES += opencv_videoio opencv_imgcodecs`
+
+_Note :_ By adding only `opencv_videoio` without `opencv_imgcodecs`, you will have a \
+`undefined reference to symbol '_ZN2cv6imreadERKNS_6StringEi'` error. \
+Which can be fixed by adding `opencv_imgcodecs` to the _LIBRARIES_
+
 
 ### Fix "numpy/arrayobject.h: No such file or directory"
 
@@ -216,7 +230,7 @@ export LD_LIBRARY_PATH=/usr/local/cuda/lib64:/home/adeye/ssdcaffe/build/lib:$LD_
 
 ### Fix Gflags/glog issues
 
-Error : 
+Error :
 `In files included from src/caffe/net.cpp
 ./include/caffe/common.hpp:_numberofline_:_numberofline_ fatal error: gflags/gflags.h **OR** glog/logging.h: No such file or directory compilation terminated
 recipe for target build_release/src/caffe/net.o failed`
@@ -225,7 +239,7 @@ Fix : install libgflags-dev or libgoogle-glob-dev
 
 ### Fix opencv_imgcodecs opencv_videoio issues:
 
-Error : 
+Error :
 `/usr/bin/ld: cannot find -lopencv_imgcodecs
 /usr/bin/ld: cannot find -lopencv_videoio
 collect2: error: ld returned 1 exit status
@@ -237,4 +251,3 @@ Fix : Open the **Makefile** with your favorite text editor and locate the follow
 ### Issue about the new models
 
 https://github.com/autowarefoundation/autoware/issues/1020
-
