@@ -6,8 +6,9 @@
 
 * **weather_conditions.m:** Function which changes the the weather conditions of the Prescan experiment. _Inputs:_ models (Structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (Structure made from .xosc file), Struct_pex (Structure made from .pex file of the Prescan experiment).  _Outputs:_ Struct_pex , models.
 
-* **trajectory_declaring.m:** Function which creates trajectory_variable, which contains all the trajectory information. _Inputs:_ models (Structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (Structure made from .xosc file).  _Outputs:_ trajectory_variable (variable containing trajectory information).
+* **trajectory_declaring.m:** Function which creates a variable which contains all the trajectory information. _Inputs:_ models (Structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (Structure made from .xosc file).  _Outputs:_ trajectory_variable (variable containing trajectory information).
 
-* **initial_velocity_declaring.m:** Function which creates Velocity_variable, which contains all the initial velocity information. _Inputs:_ models (Structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (Structure made from .xosc file).  _Outputs:_ Velocity_variable(variable containing initial velocity information).
+* **initial_velocity_declaring.m:** Function which creates a variable which contains all the initial velocity information. _Inputs:_ models (Structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (Structure made from .xosc file).  _Outputs:_ Velocity_variable(variable containing initial velocity information).
 
+* **trajectory_counter.m:** Function which creates two variable which contain the number of lateral and longitudinal trajectories. _Inputs:_ models (Structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (Structure made from .xosc file), trajectory_variable (variable containing trajectory information).  _Outputs:_ Lateral_events (number of lateral trajectories), Longitudinal_event (number of longitudinal trajectories). 
 
