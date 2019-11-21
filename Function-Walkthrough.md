@@ -4,7 +4,7 @@
 
 * **xml2struct.m:** Function which creates a structure from a XML type file. _Inputs:_ XML file. _Outputs:_ structure array.
 
-* **struct2xml.m:** Function which creates a XML type file from an structure array. _Inputs:_ structure array. _Outputs:_ XML file.
+* **struct2xml.m:** Function which creates a XML type file from a structure array. _Inputs:_ structure array. _Outputs:_ XML file.
 
 * **slblocks.m:** Function to make a library visible in the Simulink Library Browser. _Inputs:_ -. _Outputs:_ -.
 
@@ -12,7 +12,7 @@
 
 * **initialize_actors.m:** Function which calls parameter_sweep_initalPositions.m based on the object type. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment). _Outputs:_ Struct_OpenSCENARIO, Struct_pex , models.
 
-* **parameter_sweep_initalPositions.m:** Function which changed the initial positions of the actors in the .pex file. _Inputs:_ Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment), k (value dependent on the object type in Prescan), i (For loop index) . _Outputs:_ Struct_pex (structure made from .pex file of the Prescan experiment). 
+* **parameter_sweep_initalPositions.m:** Function which changed the initial positions of the actors in the .pex file. _Inputs:_ Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment), k (value dependent on the object type in Prescan), i (for loop index) . _Outputs:_ Struct_pex (structure made from .pex file of the Prescan experiment). 
 
 * **parameter_sweep_vehicle.m:** Function which changes vehicle parameters **(not used).** 
 
