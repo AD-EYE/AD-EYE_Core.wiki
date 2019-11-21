@@ -14,11 +14,11 @@
 
 * **parameter_sweep_initalPositions.m:** Function which changed the initial positions of the actors in the .pex file. _Inputs:_ Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment), k (value dependent on the object type in Prescan), i (For loop index) . _Outputs:_ Struct_pex (structure made from .pex file of the Prescan experiment). 
 
-* **parameter_sweep_vehicle.m:** Function which changes vehicle parameters (not used) 
+* **parameter_sweep_vehicle.m:** Function which changes vehicle parameters **(not used).** 
 
-* **parameter_sweep_pedestrian.m:** Function which changes pedestrian parameters (not used) 
+* **parameter_sweep_pedestrian.m:** Function which changes pedestrian parameters **(not used).**
 
-* **parameter_sweep_bicycle.m:** Function which changes bicycle parameters (not used) 
+* **parameter_sweep_bicycle.m:** Function which changes bicycle parameters **(not used).** 
 
 * **weather_conditions.m:** Function which changes the the weather conditions of the Prescan experiment. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment). _Outputs:_ Struct_pex , models.
 
@@ -35,8 +35,3 @@
 * **initial_velocity_dynamics.m:** Function which adds a constant velocity block in Dynamics_Empty in Simulink per declared actor in the .xosc file. _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), Velocity_variable (variable containing initial velocity information). _Outputs:_ -. 
 
 * **trajectory_dynamics.m:** Function which adds trajectories in Dynamics_Empty in Simulink per declared actor in the .xosc file. _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), trajectory_variable (variable containing trajectory information), Lateral_events (number of lateral trajectories), Longitudinal_event (number of longitudinal trajectories),name_ego (the name of the ego vehicle in Prescan). _Outputs:_ -. 
-
-
-
-
-
