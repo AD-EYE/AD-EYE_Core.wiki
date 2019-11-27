@@ -29,13 +29,29 @@ Follow the steps here: [Install SSDCAFE](https://gits-15.sys.kth.se/AD-EYE/AD-EY
 Source: https://devtalk.nvidia.com/default/topic/1066619/errors-when-build-the-single-shot-detector-ssd-on-px2/
 
 ## Autoware and AD EYE
+[Install Autoware and AD EYE](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-Autoware-and-AD-EYE#install-autoware)
 
 # Precautions for embedded system
 ## Disk space
-The disk space of PX2 is not large, maybe you need a mobile disk when you install some applications which occupy large space.
+The limited disk space of PX2 may cause errors during installation steps, so always keep an eye on the remaining space and clean up useless files. Maybe useful tips: 
+1. Download stuff on a mobile hard drive; but care about the dependencies if installed software on a mobile hard drive.
+2. Use `rosclean purge` to clean up the ros log files. Source: http://wiki.ros.org/rosclean
+### Fix "Package exfat-utils is..." (Hard drive cannot be recognized)
+```
+sudo add-apt-repository "deb http://archive.ubuntu.com/ubuntu $(lsb_release -sc) universe"
+sudo add-apt-repository universe
+sudo apt-get update
+sudo apt-get install exfat-fuse exfat-utils 
+```
+Source: https://unix.stackexchange.com/questions/321494/ubuntu-16-04-package-exfat-utils-is-not-available-but-is-referred-to-by-anothe
+
+
 ## Memory (RAM)
-When we installed the Autoware and ran a demo on Autoware, we met some error messages replied the RAM was not enough. We should close the browser and other applications to free RAM. Furthermore, we can use swap space the get more memory.
+Ubuntu 16.04 on PX2 has less than 6 Gb RAM space, while Autoware installation may need more space. This process will always get stuck and finally terminated with errors, besides keeping applications with large RAM space occupied closing (e.g. browser)，swap space may be needed. There is a trade-off between disk space and ram space, in our cases, we allocate 2G space for swapfile. [Guide to Creating Swap Space](https://devanswers.co/guide-creating-swap-space-ubuntu-16-04/)
+
+
 # Known bugs and possible workarounds
+//三个方法--ssd_detect
 ## 1.Missing package while installing Autoware
 Error: `cmake error at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.cmake:83    Could not find a package configuration file provided by "autoware_build_flags"
 `
