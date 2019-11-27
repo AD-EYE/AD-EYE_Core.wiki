@@ -22,6 +22,9 @@ Source: https://devtalk.nvidia.com/default/topic/1066757/zed-camera-working-on-d
 
 ## ssdCaffe
 Follow the steps here: [Install SSDCAFE](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#install-ssdcafe)
+### Fix error: Permission denied: "/home/adeye/ssdcaffe/results/SSD_512X512"   [vision_ssd_detect-19] process has died
+Solution: the address of vision-ssd-detect is under the adeye folder, we should move it under the nvidia folder.
+
 ### Fix "[vision_ssd_detect-18] process has died..."
 If the methods given [here](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#fix-vision_ssd_detect-18-process-has-died) doesn't work, another method can be try: create a file `caffe.conf` in the folder `/etc/ld.so.conf.d`; add the path of `libcaffe.so.1.0.0-rc3` into the file `caffe.conf`; run `sudo ldconfig`.
 
@@ -31,8 +34,14 @@ If the methods given [here](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/I
 
 Source: https://devtalk.nvidia.com/default/topic/1066619/errors-when-build-the-single-shot-detector-ssd-on-px2/
 
-## Autoware and AD EYE
+## Autoware and AD-EYE
 [Install Autoware and AD EYE](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-Autoware-and-AD-EYE#install-autoware)
+### Fix error: Missing package while installing Autoware
+Error message: `cmake error at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.cmake:83  Could not find a package configuration file provided by "autoware_build_flags"`
+
+Solution: `sudo apt-get update`, `sudo apt-get install -y` + your missing package name
+### 
+
 
 # Precautions for embedded system
 ## Disk space
@@ -54,14 +63,8 @@ Ubuntu 16.04 on PX2 has less than 6 Gb RAM space, while Autoware installation ma
 
 
 # Known bugs and possible workarounds
-//三个方法--ssd_detect
-## Fix "[vision_ssd_detect-18] process has died..."
-Be
-## 1.Missing package while installing Autoware
-Error: `cmake error at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.cmake:83    Could not find a package configuration file provided by "autoware_build_flags"
-`
 
-Solution: `sudo apt-get update`,`sudo apt-get install -y` + your missing package name
+
 ## 2.can not locate the vision-ssd-detect
 
 Solution: the address of vision-ssd-detect is under the adeye folder, we should move it under the nvidia folder.
