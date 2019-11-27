@@ -22,14 +22,12 @@ Source: https://devtalk.nvidia.com/default/topic/1066757/zed-camera-working-on-d
 [Install ROS Kinetic](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-ROS-Kinetic)
 
 ## ssdCaffe
-1. Complete the [pre-requisites](http://caffe.berkeleyvision.org/install_apt.html).
-2. Clone the SSD Caffe fork in your home directory (CMake files will be looking for it there).
-```
-% git clone -b ssd https://github.com/weiliu89/caffe.git ssdcaffe
-% cd ssdcaffe
-% git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
-```
+Follow the steps here: [Install SSDCAFE](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#install-ssdcafe)
+### Note
+1. Besides [Modifications](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#modifications) recommended here; add `sm=61` and `sm=62` to Makefile.config may also needed for PX2 board.
+2. During the compilation process, `make runtest` will report several broken tests, but this won't cause a real error on PX2.
 
+Source: https://devtalk.nvidia.com/default/topic/1066619/errors-when-build-the-single-shot-detector-ssd-on-px2/
 
 ## Autoware and AD EYE
 
