@@ -11,6 +11,7 @@ We followed the instruction(https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/I
 
 # Precautions for embedded system
 ## Disk space
+The disk space of PX2 is not large, maybe you need a mobile disk when you install some applications which occupy large space.
 ## Memory (RAM)
 When we installed the Autoware and ran a demo on Autoware, we met some error messages replied the RAM was not enough. We should close the browser and other applications to free RAM. Furthermore, we can use swap space the get more memory.
 # Known bugs and possible workarounds
