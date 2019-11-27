@@ -9,11 +9,12 @@
 For NVIDIA is continuously updating the software support for Drive PX2, methods on this page are only guaranteed to be valid before November 27, 2019. Please follow up on any updates from NVIDIA after this date; get official support in the [NVIDIA developer forum for Drive PX2](https://devtalk.nvidia.com/default/board/182/drive-px2/).
 
 ## Driver and CUDA
- is provided to flash the board
+ [NVIDIA SDK Manager](https://developer.nvidia.com/nvidia-sdk-manager) is provided to flash the board. The needed GPU driver, CUDA and cuDNN are included. The highest version is SDK Manager 0.9.14.4964 with CUDA 9.2 for now. To know GPU information, run sample `/usr/local/cuda/samples/1_Utilities/deviceQuery`.
+Source: https://devtalk.nvidia.com/default/topic/1066116/gpu-driver-of-px2-autochauffeur-p2379-/ 
+ 
+If the lower version of CUDA is needed, choose past versions of SDK to flash the board.
+Source: https://devtalk.nvidia.com/default/topic/1066757/zed-camera-working-on-drive-px-2/
 
-0.9.14.4964
-
-We tried to delete the old version CUDA and install the latest version following the instructions we found on the Internet, but it didn't work. Then we realized the information is for PC. Regard to NVIDIA Drive PX 2, we should use SDK Manager(https://developer.nvidia.com/nvidia-sdk-manager) to flash PX2 board. After flashing, the board will install Driver and CUDA we need automatically.
 ## ROS Kinetic
 We followed the instruction(https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-ROS-Kinetic) to install ROS successfully.
 ## ssdCaffe
