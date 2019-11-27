@@ -38,6 +38,7 @@
 ### PX2
 
 [Install Autoware PX2](Install-Autoware-PX2)
+[AD-EYE on PX2](AD-EYE-on-PX2)
 
 # Execution
 [Run a simulation](Run-a-simulation)
