@@ -6,7 +6,7 @@ We tried to delete the old version CUDA and install the latest version following
 ## ROS Kinetic
 We followed the instruction(https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-ROS-Kinetic) to install ROS successfully.
 ## ssdCaffe
-
+we followed the instruction(https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe) to install ssdCaffe successfully.
 ## Autoware and AD EYE
 
 # Precautions for embedded system
@@ -15,3 +15,5 @@ The disk space of PX2 is not large, maybe you need a mobile disk when you instal
 ## Memory (RAM)
 When we installed the Autoware and ran a demo on Autoware, we met some error messages replied the RAM was not enough. We should close the browser and other applications to free RAM. Furthermore, we can use swap space the get more memory.
 # Known bugs and possible workarounds
+## 1.Missing package while installing Autoware
+![](file:///Users/miaoshuai/Desktop/pastedImage.png)
