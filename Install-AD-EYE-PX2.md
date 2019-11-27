@@ -24,7 +24,6 @@ Source: https://devtalk.nvidia.com/default/topic/1066757/zed-camera-working-on-d
 ## ssdCaffe
 1. Complete the [pre-requisites](http://caffe.berkeleyvision.org/install_apt.html).
 2. Clone the SSD Caffe fork in your home directory (CMake files will be looking for it there).
-
 ```
 % git clone -b ssd https://github.com/weiliu89/caffe.git ssdcaffe
 % cd ssdcaffe
