@@ -13,7 +13,6 @@ For NVIDIA is continuously updating the software support for Drive PX2, methods 
 
 Source: https://devtalk.nvidia.com/default/topic/1066116/gpu-driver-of-px2-autochauffeur-p2379-/ 
 
-
 If the lower version of CUDA is needed, choose past versions of SDK to flash the board.
 
 Source: https://devtalk.nvidia.com/default/topic/1066757/zed-camera-working-on-drive-px-2/
