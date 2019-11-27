@@ -2,7 +2,7 @@
 
 # Installation
 ## Driver and CUDA
-We tried to delete the old version CUDA and install the latest version following the instructions we found on the Internet, but it didn't work. Then we realized the information is for PC. Regard to NVIDIA Drive PX 2, we should use SDK Manager to flash PX2 board. After flashing, the board will install Driver and CUDA we need automatically.
+We tried to delete the old version CUDA and install the latest version following the instructions we found on the Internet, but it didn't work. Then we realized the information is for PC. Regard to NVIDIA Drive PX 2, we should use SDK Manager(https://developer.nvidia.com/nvidia-sdk-manager) to flash PX2 board. After flashing, the board will install Driver and CUDA we need automatically.
 ## ROS Kinetic
 We followed the instruction(https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-ROS-Kinetic) to install ROS successfully.
 ## ssdCaffe
