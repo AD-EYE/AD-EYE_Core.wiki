@@ -42,6 +42,17 @@ Error message: `cmake error at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.
 Solution: `sudo apt-get update`, `sudo apt-get install -y` + your missing package name
 ### 
 
+# Testing
+
+
+
+
+
+
+
+
+
+
 
 # Precautions for embedded system
 ## Disk space
