@@ -16,4 +16,7 @@ The disk space of PX2 is not large, maybe you need a mobile disk when you instal
 When we installed the Autoware and ran a demo on Autoware, we met some error messages replied the RAM was not enough. We should close the browser and other applications to free RAM. Furthermore, we can use swap space the get more memory.
 # Known bugs and possible workarounds
 ## 1.Missing package while installing Autoware
-![](file:///Users/miaoshuai/Desktop/pastedImage.png)
+### `sudo apt-get update`,`sudo apt-get install` + your missing package name
+## 2.can not locate the vision-ssd-detect
+### the address of vision-ssd-detect is under the adeye folder, we should move it under the nvidia folder.
+## 
