@@ -2,9 +2,9 @@
 
 # Installation
 ## Driver and CUDA
-we
+We tried to delete the old version CUDA and install the latest version following the instructions we found on the Internet, but it didn't work. Then we realized the information is for PC. Regard to NVIDIA Drive PX 2, we should use SDK Manager to flash PX2 board. After flashing, the board will install Driver and CUDA we need automatically.
 ## ROS Kinetic
-
+We followed the instruction(https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-ROS-Kinetic) to install ROS successfully.
 ## ssdCaffe
 
 ## Autoware and AD EYE
@@ -12,5 +12,5 @@ we
 # Precautions for embedded system
 ## Disk space
 ## Memory (RAM)
-
+When we installed the Autoware and ran a demo on Autoware, we met some error messages replied the RAM was not enough. We should close the browser and other applications to free RAM. Furthermore, we can use swap space the get more memory.
 # Known bugs and possible workarounds
