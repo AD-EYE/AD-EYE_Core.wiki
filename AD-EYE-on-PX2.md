@@ -61,10 +61,3 @@ Source: https://unix.stackexchange.com/questions/321494/ubuntu-16-04-package-exf
 ## Memory (RAM)
 Ubuntu 16.04 on PX2 has less than 6 Gb RAM space, while Autoware installation may need more space. This process will always get stuck and finally terminated with errors, besides keeping applications with large RAM space occupied closing (e.g. browser)，swap space may be needed. There is a trade-off between disk space and ram space, in our cases, we allocate 2G space for swapfile. [Guide to Creating Swap Space](https://devanswers.co/guide-creating-swap-space-ubuntu-16-04/)
 
-
-# Known bugs and possible workarounds
-
-
-## 2.can not locate the vision-ssd-detect
-
-Solution: the address of vision-ssd-detect is under the adeye folder, we should move it under the nvidia folder.
