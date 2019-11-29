@@ -20,17 +20,18 @@ Source: https://devtalk.nvidia.com/default/topic/1066757/zed-camera-working-on-d
 ## ROS Kinetic
 [Install ROS Kinetic](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-ROS-Kinetic)
 If broken ROS dependencies show up when running the simulation they can be fixed by executing:
-...
+```
 sudo apt install ros-kinetic-'name of package'
-...
+```
 In our case we had a rviz package dependency missing which got fixed by executing:
-...
+```
 sudo apt install ros-kinetic-jsk-rviz-plugins
-...
+```
+
 ## ssdCaffe
 Follow the steps here: [Install SSDCAFE](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#install-ssdcafe)
 ### Fix error: Permission denied: "/home/adeye/ssdcaffe/results/SSD_512X512"   [vision_ssd_detect-19] process has died
-Solution: the address of vision-ssd-detect is under the adeye folder, we should move it under the nvidia folder.
+Solution: the path to vision-ssd-detect is incorrect, it should be changed to the correct path. The path is set by the file deploy.prototxt which in our case could be found in `/home/nvidia/AD-EYE_Core/AD-EYE/Data/ssdcaffe_models/AD-EYE_SSD_Model/SSD_512x512`. The folder path is set in the code lines 1821, 1824 and 1825. 
 
 ### Fix "[vision_ssd_detect-18] process has died..."
 If the methods given [here](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#fix-vision_ssd_detect-18-process-has-died) doesn't work, another method can be tried: create a file `caffe.conf` in the folder `/etc/ld.so.conf.d`; add the path of `libcaffe.so.1.0.0-rc3` into the file `caffe.conf`; run `sudo ldconfig`.
