@@ -19,6 +19,7 @@ Source: https://devtalk.nvidia.com/default/topic/1066757/zed-camera-working-on-d
 
 ## ROS Kinetic
 [Install ROS Kinetic](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-ROS-Kinetic)
+
 If broken ROS dependencies show up when running the simulation they can be fixed by executing:
 ```
 sudo apt install ros-kinetic-'name of package'
@@ -51,8 +52,7 @@ Solution: `sudo apt-get update`, `sudo apt-get install -y` + your missing packag
 ### 
 
 # Testing
-
-
+If the connection/communication between the prescan computer (host) and the PX2 is not working but no error messages are displayed on the host computer, it is most likely due to the argument of the command used to setup the connection. The command used is `rosinit('IP_OF_COMPUTER')` where IP_OF_COMPUTER can either be the network address or the set name associated with the IP. The command should always use the name which is, unless changed, "tegra-ubuntu". To associate the IP with a name add the IP address and name to the file `C:\Windows\System32\drivers\etc\hosts`.
 
 
 
