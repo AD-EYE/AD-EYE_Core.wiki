@@ -19,7 +19,14 @@ Source: https://devtalk.nvidia.com/default/topic/1066757/zed-camera-working-on-d
 
 ## ROS Kinetic
 [Install ROS Kinetic](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-ROS-Kinetic)
-
+If broken ROS dependencies show up when running the simulation they can be fixed by executing:
+...
+sudo apt install ros-kinetic-'name of package'
+...
+In our case we had a rviz package dependency missing which got fixed by executing:
+...
+sudo apt install ros-kinetic-jsk-rviz-plugins
+...
 ## ssdCaffe
 Follow the steps here: [Install SSDCAFE](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#install-ssdcafe)
 ### Fix error: Permission denied: "/home/adeye/ssdcaffe/results/SSD_512X512"   [vision_ssd_detect-19] process has died
