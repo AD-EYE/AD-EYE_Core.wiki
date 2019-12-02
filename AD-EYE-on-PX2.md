@@ -32,7 +32,7 @@ sudo apt install ros-kinetic-jsk-rviz-plugins
 ## ssdCaffe
 Follow the steps here: [Install SSDCAFE](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#install-ssdcafe)
 ### Fix error: Permission denied: "/home/adeye/ssdcaffe/results/SSD_512X512"   [vision_ssd_detect-19] process has died
-Solution: the path to vision-ssd-detect is incorrect, it should be changed to the correct path. The path is set by the file deploy.prototxt which should be found in a path similar to what we found: `/home/nvidia/AD-EYE_Core/AD-EYE/Data/ssdcaffe_models/AD-EYE_SSD_Model/SSD_512x512`. The folder path code in deploy.prototxt can be found at lines 1821, 1824 and 1825. If you cannot find the file or line simply use the linux grep command, e.g. `grep -Hrn 'search term' path/to/files` where path/to/files can be omitted if you're already in the correct folder.
+Solution: the path to vision-ssd-detect is incorrect, it should be changed to the correct path. The path is set by the file deploy.prototxt which should be found in a path similar to what we found: `/home/nvidia/AD-EYE_Core/AD-EYE/Data/ssdcaffe_models/AD-EYE_SSD_Model/SSD_512x512`. The folder path code in deploy.prototxt can be found at lines 1821, 1824 and 1825. If you cannot find the file or line simply use the linux grep command, e.g. grep `-Hrn 'search term' path/to/files` where path/to/files can be omitted if you're already in the correct folder.
 
 ### Fix "[vision_ssd_detect-18] process has died..."
 If the methods given [here](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#fix-vision_ssd_detect-18-process-has-died) doesn't work, another method can be tried: create a file `caffe.conf` in the folder `/etc/ld.so.conf.d`; add the path of `libcaffe.so.1.0.0-rc3` into the file `caffe.conf`; run `sudo ldconfig`.
@@ -53,14 +53,26 @@ Solution: `sudo apt-get update`, `sudo apt-get install -y` + your missing packag
 
 # Testing
 If the connection/communication between the prescan computer (host) and the PX2 is not working but no error messages are displayed on the host computer, it is most likely due to the argument of the command used to setup the connection. The command used is `rosinit('IP_OF_COMPUTER')` where IP_OF_COMPUTER can either be the network address or the set name associated with the IP. Due to a Prescan bug the command should always use the name which is, unless changed, "tegra-ubuntu". To associate the IP with a name add the IP address and name to the file `C:\Windows\System32\drivers\etc\hosts`.
+#Measuring GPU utilisation and performance 
+NVIDIA Nsight systems tools are performance tools provided by NVIDIA. They are part of the CUDA toolkit which should already be installed when the PX2 is flashed. 
+
+Note however, that the tools can only be used remotely to profile the PX2 via an SSH connection between the host and target hardware (PX2). If the PX2 is flashed using an SDK manger, on the host, the SDK manager will install the CUDA toolkit that matches the one installed on the target which is necessary. The CUDA toolkits and nsight systems performance tools that can be downloads directly from the website are not supported on the PX2.Please refer to the link below:
+https://devtalk.nvidia.com/default/topic/1052052/profiling-drive-targets/connection-error/
+
+##using nvprof and nsight visual profiler 
+You can generate a timeline using nvprof in the terminal, locally on the PX2 then importing the timeline, on the host computer, into visual profiler to get some statistics on gpu utilisation of cuda applications(nodes).
+
+on target run:
+'nvprof --export-profile <path/to/file/timeline%p.prof> --profile-child-processes roslaunch adeye manager.launch'
+
+move files to any directory of your choice on host: 
+go to directory where the files are saved and run the following
+'/usr/local/cuda-9.2/libnvvp/nvvp <timeline#.prof>'
+where '<timeline#.prof>' with correct filename and '/usr/local/cuda-9.2/libnvvp/nvvp' is the path to the visual profiler in the CUDA toolkit installed by the SDK manager.
 
 
 
-
-
-
-
-
+For more information on nvprof and visual profiler refer to the NVIDIA documentation website.
 
 # Precautions for embedded system
 ## Disk space
