@@ -72,7 +72,7 @@ go to directory where the files are saved and run the following
 where `<timeline#.prof>` with correct filename and `/usr/local/cuda-9.2/libnvvp/nvvp` is the path to the visual profiler in the CUDA toolkit installed by the SDK manager.
 
 For more information on nvprof and visual profiler refer to the NVIDIA documentation website.
-Please also note that `tegrastats` does not provide correct GPU statistics on the Drive PX2. 
+Please also note that `tegrastats` does not provide correct dGPU statistics on the Drive PX2. 
 
 
 # Precautions for embedded system
