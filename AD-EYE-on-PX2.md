@@ -61,7 +61,7 @@ Note however, that the tools can only be used remotely to profile the PX2 via an
 https://devtalk.nvidia.com/default/topic/1052052/profiling-drive-targets/connection-error/
 
 ## Using nvprof and nsight visual profiler 
-You can generate a timeline using nvprof in the terminal, locally on the PX2 then importing the timeline, on the host computer, into visual profiler to get some statistics on gpu utilisation of cuda applications(nodes).
+You can generate a timeline using nvprof in the terminal, locally on the PX2. To visualise and get some statistics and recommendations of optimisations, on the host computer, import the timeline  into visual profiler to get some statistics on gpu utilisation of cuda applications(nodes).
 
 on target run:
 `nvprof --export-profile <path/to/file/timeline%p.prof> --profile-child-processes roslaunch adeye manager.launch`
@@ -72,6 +72,8 @@ go to directory where the files are saved and run the following
 where `<timeline#.prof>` with correct filename and `/usr/local/cuda-9.2/libnvvp/nvvp` is the path to the visual profiler in the CUDA toolkit installed by the SDK manager.
 
 For more information on nvprof and visual profiler refer to the NVIDIA documentation website.
+Please also note that `tegrastats` does not provide correct GPU statistics on the Drive PX2. 
+
 
 # Precautions for embedded system
 ## Disk space
