@@ -1,4 +1,7 @@
-# General Specification
+## General Specification
+
+***
+
 **Computing:**  2 Tegra X2 SoCs
                 2 Pascal GPUs
 **CPU:**
@@ -8,5 +11,9 @@
 
 # Tegra X2
 
+***
+
 # Graphical Processing Units
+
+***
 
