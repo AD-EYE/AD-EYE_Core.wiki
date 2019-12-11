@@ -41,7 +41,7 @@
 
 [AD-EYE on PX2](AD-EYE-on-PX2)
 
-[Hardware Info](Hardware Info)
+[Hardware Info](Hardware-Info)
 
 # Execution
 [Run a simulation](Run-a-simulation)
