@@ -6,17 +6,17 @@
 
 2 Pascal GPUs
 
-**CPU:** 
+**CPU (Tegra X2):** 
 
-8 x ARM Cortex A57
+2 x 4 ARM Cortex A57 cores
 
-4 x Denver
+2 x 2 Denver cores
 
 **GPU:** 
 
-2 x Parker GPGPU
+2 x Parker GPGPU (Tegra X2)
 
-2 x 2 Streaming Multiprocessors (SM) Pascal
+2 x dGPU (descrete GPU)
 
 **Memory:**
 
