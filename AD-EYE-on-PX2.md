@@ -11,7 +11,7 @@ For NVIDIA is continuously updating the software support for Drive PX2, methods 
 ## Driver and CUDA
  [NVIDIA SDK Manager](https://developer.nvidia.com/nvidia-sdk-manager) is provided to flash the board. The needed GPU driver, CUDA and cuDNN are included. The highest version is SDK Manager 0.9.14.4964 with CUDA 9.2 for now. To know GPU information, run sample `/usr/local/cuda/samples/1_Utilities/deviceQuery`.
 
-[Install DRIVE with SDK Manager](https://docs.nvidia.com/sdk-manager/install-with-sdkm-drive/index.html) provides the step-by-step installation guide for using the SDK Manager. Note that during the installation you will be asked in SDK-Manager about the HARDWARE CONFIGURATION at STEP 01, if you want to use Nsight toolkit for monitoring GPU usage, please select both "Host Machine" and "Target Hardware". The reason is in the later section [Measuring GPU utilisation and performance](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/AD-EYE-on-PX2#measuring-gpu-utilisation-and-performance).
+[Install DRIVE with SDK Manager](https://docs.nvidia.com/sdk-manager/install-with-sdkm-drive/index.html) provides the step-by-step installation guide for using the SDK Manager. Note that during the installation you will be asked in SDK-Manager about the HARDWARE CONFIGURATION at STEP 01, if you want to use Nsight toolkit for monitoring GPU usage, please select both "Host Machine" and "Target Hardware". The reason is in the later section [Measuring GPU utilization and performance](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/AD-EYE-on-PX2#measuring-gpu-utilisation-and-performance).
 
 Source: https://devtalk.nvidia.com/default/topic/1066116/gpu-driver-of-px2-autochauffeur-p2379-/ 
 
@@ -54,12 +54,12 @@ Solution: `sudo apt-get update`, `sudo apt-get install -y` + your missing packag
 ### 
 
 # Testing
-If the connection/communication between the prescan computer (host) and the PX2 is not working but no error messages are displayed on the host computer, it is most likely due to the argument of the command used to setup the connection. The command used is `rosinit('IP_OF_COMPUTER')` where IP_OF_COMPUTER can either be the network address or the set name associated with the IP. Due to a Prescan bug the command should always use the name which is, unless changed, "tegra-ubuntu". To associate the IP with a name add the IP address and name to the file `C:\Windows\System32\drivers\etc\hosts`.
+If the connection/communication between the prescan computer (host) and the PX2 is not working but no error messages are displayed on the host computer, it is most likely due to the argument of the command used to setup the connection. The command used is `rosinit('IP_OF_COMPUTER')` where IP_OF_COMPUTER can either be the network address or the set name associated with the IP. Due to a Prescan bug, the command should always use the name which is, unless changed, "tegra-ubuntu". To associate the IP with a name add the IP address and name to the file `C:\Windows\System32\drivers\etc\hosts`.
 
-## Measuring GPU utilisation and performance 
+## Measuring GPU utilization and performance 
 NVIDIA Nsight systems tools are performance tools provided by NVIDIA. They are part of the CUDA toolkit which should already be installed when the PX2 is flashed. 
 
-Note however, that the tools can only be used remotely to profile the PX2 via an SSH connection between the host and target hardware (PX2). If the PX2 is flashed using an SDK manger, on the host, the SDK manager will install the CUDA toolkit that matches the one installed on the target which is necessary. The CUDA toolkits and nsight systems performance tools that can be downloads directly from the website are not supported on the PX2.Please refer to the link below:
+Note however, that the tools can only be used remotely to profile the PX2 via an SSH connection between the host and target hardware (PX2). If the PX2 is flashed using an SDK manager, on the host, the SDK manager will install the CUDA toolkit that matches the one installed on the target which is necessary. The CUDA toolkits and nsight systems performance tools that can be downloaded directly from the website are not supported on the PX2. Please refer to the link below:
 https://devtalk.nvidia.com/default/topic/1052052/profiling-drive-targets/connection-error/
 
 ## Using nvprof and nsight visual profiler 
@@ -77,6 +77,16 @@ For more information on nvprof and visual profiler refer to the NVIDIA documenta
 Please also note that `tegrastats` does not provide correct dGPU statistics on the Drive PX2. 
 
 ## Checking GPU memory usage
+By compiling the code in the file _gpustats.cu_ and running the executable file information about all present GPUs will be printed in the terminal followed by the memory usage in percentage for the currently used GPU. To compile and run the code, execute the following command in the terminal.
+```
+nvcc /path to file/gpustats.cu -o gpustats
+```
+
+```
+./path to file/gpustats
+```
+
+
 
 # Precautions for embedded system
 ## Disk space
