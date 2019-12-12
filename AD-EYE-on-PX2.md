@@ -74,6 +74,7 @@ where `<timeline#.prof>` with correct filename and `/usr/local/cuda-9.2/libnvvp/
 For more information on nvprof and visual profiler refer to the NVIDIA documentation website.
 Please also note that `tegrastats` does not provide correct dGPU statistics on the Drive PX2. 
 
+## Checking GPU memory usage
 
 # Precautions for embedded system
 ## Disk space
