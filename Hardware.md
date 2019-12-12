@@ -20,7 +20,11 @@
 
 **Memory:**
 
+6.3 GB
+
 **Storage:**
+
+43.2 GB
 
 Other information regarding the Drive PX2 platform can be found [here](https://docs.nvidia.com/drive/nvvib_docs/index.html#page/NVIDIA%2520DRIVE%2520Linux%2520SDK%2520Development%2520Guide%2Fget_started_dpx.html%23).
 
@@ -32,4 +36,3 @@ On each SoC is also a GPU implemented which is built on NVIDIA's Pascal architec
 The SoCs also as other peripherals such as Audio Processing Engine (APE), Always-On Sensor Processing (AON/SPE), Video Decoder and Encoder, Boot and Power Management Processor (BPMP), Safty and Camera Engine (SCE) and more. A functional block diagram and more detailed information could be found in the [Technical Reference Manual](https://developer.nvidia.com/embedded/dlc/parker-series-trm) for the Parker series.
 
 # Graphical Processing Units
-
