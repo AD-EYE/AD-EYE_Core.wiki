@@ -26,6 +26,10 @@
 
 43.2 GB
 
+**Connectors**
+
+An overview of the available connectors together with information on how to connect utilities can be found [here](https://docs.nvidia.com/drive/nvvib_docs/index.html#page/NVIDIA%2520DRIVE%2520Linux%2520SDK%2520Development%2520Guide%2Fboard_hardware_dpx2.html%23).
+
 Other information regarding the Drive PX2 platform can be found [here](https://docs.nvidia.com/drive/nvvib_docs/index.html#page/NVIDIA%2520DRIVE%2520Linux%2520SDK%2520Development%2520Guide%2Fget_started_dpx.html%23).
 
 # Tegra X2 (Parker series)
