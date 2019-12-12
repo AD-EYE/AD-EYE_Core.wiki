@@ -76,17 +76,23 @@ where `<timeline#.prof>` with correct filename and `/usr/local/cuda-9.2/libnvvp/
 For more information on nvprof and visual profiler refer to the NVIDIA documentation website.
 Please also note that `tegrastats` does not provide correct dGPU statistics on the Drive PX2. 
 
-## Checking GPU memory usage
-By compiling the code in the file _gpustats.cu_ and running the executable file information about all present GPUs will be printed in the terminal followed by the memory usage in percentage for the currently used GPU. To compile and run the code, execute the following command in the terminal.
+## GPU memory usage
+By compiling the code in the file _gpustats.cu_ and running the executable file, information about all present GPUs will be printed in the terminal followed by the memory usage in percentage for the currently used GPU. To compile and run the code, execute the following commands in the terminal. **Note:** CUDA has to be installed before doing this step.
 ```
 nvcc /path to file/gpustats.cu -o gpustats
 ```
-
 ```
 ./path to file/gpustats
 ```
 
+As stated above, the program starts by retrieving and printing the info for the present GPUs. It does so by using a function from the CUDA Runtime API which returns a [cudaDeviceProp](https://docs.nvidia.com/cuda/archive/9.1/cuda-runtime-api/structcudaDeviceProp.html#structcudaDeviceProp) structure containing 69 data fields corresponding to the GPU. The function is executed on the host (CPU) and is stated as follows.
+```
+cudaGetDeviceProperties(cudaDeviceProp* prop, int  device)
+```
 
+where `*prop` is a pointer to a cudaDeviceProp structure and `device` is the id of the wanted device. More information on what data fields are available in the structure and more information about the function could be found [here](https://docs.nvidia.com/cuda/archive/9.1/cuda-runtime-api/group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g1bf9d625a931d657e08db2b4391170f0).
+
+After retrieving and printing the GPU info the program continues into a loop that retrieves the free and total device memory which is used to later calculate the used memory. Before calculating and printing the memory usage the program retrieves the device currently being used. All functions used can be found in the [CUDA Runtime API](https://docs.nvidia.com/cuda/archive/9.1/cuda-runtime-api/index.html). 
 
 # Precautions for embedded system
 ## Disk space
