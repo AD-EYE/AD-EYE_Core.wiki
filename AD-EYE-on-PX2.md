@@ -60,7 +60,7 @@ You should run `sudo apt-get install aptitude`
 adeye@tegra-ubuntu:/etc/apt/sources.list.d$ sudo aptitude install libssl-dev
 The following NEW packages will be installed:
   libssl-dev{b} libssl-doc{a} 
-0 packages upgraded, 2 newly installed, **0 to remove** and 30 not upgraded.
+0 packages upgraded, 2 newly installed, 0 to remove and 30 not upgraded.
 Need to get 1,077 kB/2,123 kB of archives. After unpacking 9,388 kB will be used.
 The following packages have unmet dependencies:
  libssl-dev : Depends: libssl1.0.0 (= 1.0.2g-1ubuntu4.2) but 1.0.2g-1ubuntu4.5 is installed.
