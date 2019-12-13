@@ -20,9 +20,13 @@ If the lower version of CUDA is needed, choose past versions of SDK to flash the
 Source: https://devtalk.nvidia.com/default/topic/1066757/zed-camera-working-on-drive-px-2/
 
 ## ROS Kinetic
+Follow the instruction below
+
 [Install ROS Kinetic](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-ROS-Kinetic)
 
-If broken ROS dependencies show up when installing ROS or when running the simulation they can be fixed by executing:
+Errors you might meet:
+
+1. If broken ROS dependencies show up when installing ROS or when running the simulation they can be fixed by executing:
 ```
 sudo apt install ros-kinetic-'name of package'
 ```
@@ -30,6 +34,81 @@ In our case we had a rviz package missing which got fixed by executing:
 ```
 sudo apt install ros-kinetic-jsk-rviz-plugins
 ```
+2. When you run `sudo apt-get install ros-kinetic-desktop-full`, you might get this error: 
+```
+Reading package lists... Done
+
+Building dependency tree
+
+Reading state information... Done
+
+Some packages could not be installed. This may mean that you have requested an impossible situation or if you are using the unstable distribution that some required packages have not yet been created or been moved out of Incoming. The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:  ros-kinetic-desktop-full :
+
+Depends: ros-kinetic-desktop but it is not going to be installed
+
+Depends: ros-kinetic-perception but it is not going to be installed
+
+Depends: ros-kinetic-simulators but it is not going to be installed E: Unable to correct problems, you have held broken packages.
+```
+You should run `sudo apt-get install aptitude` 
+`sudo aptitude install libssl-dev` to downgrade the version of libssl-dev
+
+(Tip: It's very important to notice "0 to remove", if it's not, rerun this command again)
+```
+adeye@tegra-ubuntu:/etc/apt/sources.list.d$ sudo aptitude install libssl-dev
+The following NEW packages will be installed:
+  libssl-dev{b} libssl-doc{a} 
+0 packages upgraded, 2 newly installed, 0 to remove and 30 not upgraded.
+Need to get 1,077 kB/2,123 kB of archives. After unpacking 9,388 kB will be used.
+The following packages have unmet dependencies:
+ libssl-dev : Depends: libssl1.0.0 (= 1.0.2g-1ubuntu4.2) but 1.0.2g-1ubuntu4.5 is installed.
+The following actions will resolve these dependencies:
+
+     Keep the following packages at their current version:
+1)     libssl-dev [Not Installed]                         
+
+Accept this solution? [Y/n/q/?] n
+The following actions will resolve these dependencies:
+
+     Install the following packages:                                            
+1)     libssl-dev [1.0.2g-1ubuntu4 (xenial)]                                    
+
+     Downgrade the following packages:                                          
+2)     libssl1.0.0 [1.0.2g-1ubuntu4.5 (<NULL>, now) -> 1.0.2g-1ubuntu4 (xenial)]
+
+Accept this solution? [Y/n/q/?] y
+The following packages will be DOWNGRADED:
+  libssl1.0.0 
+The following NEW packages will be installed:
+  libssl-dev libssl-doc{a} 
+0 packages upgraded, 2 newly installed, 1 downgraded, 0 to remove and 30 not upgraded.
+Need to get 2,849 kB of archives. After unpacking 9,457 kB will be used.
+Do you want to continue? [Y/n/?] y
+Get: 1 http://ports.ubuntu.com/ubuntu-ports xenial/main arm64 libssl1.0.0 arm64 1.0.2g-1ubuntu4 [726 kB]
+Get: 2 http://ports.ubuntu.com/ubuntu-ports xenial/main arm64 libssl-dev arm64 1.0.2g-1ubuntu4 [1,046 kB]
+Get: 3 http://ports.ubuntu.com/ubuntu-ports xenial-security/main arm64 libssl-doc all 1.0.2g-1ubuntu4.15 [1,077 kB]
+Fetched 2,849 kB in 0s (5,572 kB/s)   
+Preconfiguring packages ...
+dpkg: warning: downgrading libssl1.0.0:arm64 from 1.0.2g-1ubuntu4.5 to 1.0.2g-1ubuntu4
+(Reading database ... 166815 files and directories currently installed.)
+Preparing to unpack .../libssl1.0.0_1.0.2g-1ubuntu4_arm64.deb ...
+Unpacking libssl1.0.0:arm64 (1.0.2g-1ubuntu4) over (1.0.2g-1ubuntu4.5) ...
+Selecting previously unselected package libssl-dev:arm64.
+Preparing to unpack .../libssl-dev_1.0.2g-1ubuntu4_arm64.deb ...
+Unpacking libssl-dev:arm64 (1.0.2g-1ubuntu4) ...
+Selecting previously unselected package libssl-doc.
+Preparing to unpack .../libssl-doc_1.0.2g-1ubuntu4.15_all.deb ...
+Unpacking libssl-doc (1.0.2g-1ubuntu4.15) ...
+Processing triggers for libc-bin (2.23-0ubuntu11) ...
+Processing triggers for man-db (2.7.5-1) ...
+Setting up libssl1.0.0:arm64 (1.0.2g-1ubuntu4) ...
+Setting up libssl-dev:arm64 (1.0.2g-1ubuntu4) ...
+Setting up libssl-doc (1.0.2g-1ubuntu4.15) ...
+Processing triggers for libc-bin (2.23-0ubuntu11) ...
+```
+
 
 ## ssdCaffe
 Follow the steps here: [Install SSDCAFE](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#install-ssdcafe) and most of the errors met and their solutions can be found in the same website in [Note](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#notes) section. 
