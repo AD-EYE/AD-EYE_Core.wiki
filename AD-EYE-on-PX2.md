@@ -77,10 +77,12 @@ For more information on nvprof and visual profiler refer to the NVIDIA documenta
 Please also note that `tegrastats` does not provide correct dGPU statistics on the Drive PX2. 
 
 ## GPU memory usage
-By compiling the code in the file _gpustats.cu_ and running the executable file, information about all present GPUs will be printed in the terminal followed by the memory usage in percentage for the currently used GPU. To compile and run the code, execute the following commands in the terminal. **Note:** CUDA has to be installed before doing this step.
+By compiling the code in the file _gpustats.cu_ and running the executable file, information about all present GPUs will be printed in the terminal followed by the memory usage in percentage for the currently used GPU. To compile the code, execute the following command in the terminal. **Note:** CUDA has to be installed before doing this step.
 ```
 nvcc /path to file/gpustats.cu -o gpustats
 ```
+
+To execute the runnable file created, execute the following command.
 ```
 ./path to file/gpustats
 ```
