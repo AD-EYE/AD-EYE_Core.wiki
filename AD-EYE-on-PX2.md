@@ -55,12 +55,12 @@ Depends: ros-kinetic-simulators but it is not going to be installed E: Unable to
 You should run `sudo apt-get install aptitude` 
 `sudo aptitude install libssl-dev` to downgrade the version of libssl-dev
 
-(Tip: It's very important to notice "0 to remove", if it's not, rerun this command again)
+(Tip: It's very important to notice "0 to remove" of the provided solution, if it's not, rerun this command again)
 ```
 adeye@tegra-ubuntu:/etc/apt/sources.list.d$ sudo aptitude install libssl-dev
 The following NEW packages will be installed:
   libssl-dev{b} libssl-doc{a} 
-0 packages upgraded, 2 newly installed, 0 to remove and 30 not upgraded.
+0 packages upgraded, 2 newly installed, **0 to remove** and 30 not upgraded.
 Need to get 1,077 kB/2,123 kB of archives. After unpacking 9,388 kB will be used.
 The following packages have unmet dependencies:
  libssl-dev : Depends: libssl1.0.0 (= 1.0.2g-1ubuntu4.2) but 1.0.2g-1ubuntu4.5 is installed.
