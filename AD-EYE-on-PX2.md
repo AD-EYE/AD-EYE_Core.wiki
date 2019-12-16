@@ -119,7 +119,7 @@ Solution: the path to vision-ssd-detect is incorrect, it should be changed to th
 If the methods given [here](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#fix-vision_ssd_detect-18-process-has-died) doesn't work, another method can be tried: create a file `caffe.conf` in the folder `/etc/ld.so.conf.d`; add the path of `libcaffe.so.1.0.0-rc3` into the file `caffe.conf`; run `sudo ldconfig`.
 
 ### Note
-1. Besides [Modifications](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#modifications) recommended here; add `sm=61` and `sm=62` to Makefile.config may also needed for PX2 board. In our case, line`-gencode arch=compute_62,code=sm_62` had been added after line 41 in Makefile.config.(Might be one of the methods dealing with error "[vision_ssd_detect-18] process has died...")
+1. As a complement to this [Modifications](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#modifications); for PX2, `sm=61` and `sm=62`. 
 2. During the compilation process, `make runtest` will report several broken tests, but this won't cause a real error on PX2.
 
 Source: https://devtalk.nvidia.com/default/topic/1066619/errors-when-build-the-single-shot-detector-ssd-on-px2/
