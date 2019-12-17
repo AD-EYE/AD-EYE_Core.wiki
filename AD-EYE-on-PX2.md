@@ -13,6 +13,8 @@ For NVIDIA is continuously updating the software support for Drive PX2, methods 
 
 [Install DRIVE with SDK Manager](https://docs.nvidia.com/sdk-manager/install-with-sdkm-drive/index.html) provides the step-by-step installation guide for using the SDK Manager. Note that during the installation you will be asked in SDK-Manager about the HARDWARE CONFIGURATION at STEP 01, if you want to use Nsight toolkit for monitoring GPU usage, please select both "Host Machine" and "Target Hardware(PX2 AutoChauffeur)". The reason is in the later section [Measuring GPU utilization and performance](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/AD-EYE-on-PX2#measuring-gpu-utilisation-and-performance). During the flashing process: connecte the **USB 2.0 for Debug(PX2 interface)** and the host PC with USB A-A cable.(Source: [Hardware QuickStart Guides](https://docs.nvidia.com/drive/driveinstall_docs/#developertools/mobile/driveinstall/linux/5.0.5.0b/sdk/start_docs.htm%3FTocPath%3D_____4)-->DRIVE PX 2 AutoChauffeur)
 
+[[Images/target.png]]
+
 Source: https://devtalk.nvidia.com/default/topic/1066116/gpu-driver-of-px2-autochauffeur-p2379-/ 
 
 If the lower version of CUDA is needed, choose past versions of SDK to flash the board.
