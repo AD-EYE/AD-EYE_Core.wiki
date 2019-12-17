@@ -125,7 +125,7 @@ If the methods given [here](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/I
 Source: https://devtalk.nvidia.com/default/topic/1066619/errors-when-build-the-single-shot-detector-ssd-on-px2/
 
 ## Autoware and AD-EYE
-[Install Autoware and AD EYE](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-Autoware-and-AD-EYE#install-autoware)
+[Install Autoware and AD EYE](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-Autoware-and-AD-EYE)
 ### Fix error: Missing package while installing Autoware
 Error message: `cmake error at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.cmake:83  Could not find a package configuration file provided by "autoware_build_flags"`
 
