@@ -138,13 +138,15 @@ Solution: `sudo apt-get update`, `sudo apt-get install -y` + your missing packag
 If the connection/communication between the prescan computer (host) and the PX2 is not working but no error messages are displayed on the host computer, it is most likely due to the argument of the command used to setup the connection. The command used is `rosinit('IP_OF_COMPUTER')` where IP_OF_COMPUTER can either be the network address or the set name associated with the IP. Due to a Prescan bug, the command should always use the name which is, unless changed, "tegra-ubuntu". To associate the IP with a name add the IP address and name to the file `C:\Windows\System32\drivers\etc\hosts`.
 
 ## Measuring GPU utilization and performance 
-NVIDIA Nsight systems tools are performance tools provided by NVIDIA. They are part of the CUDA toolkit which should already be installed when the PX2 is flashed. 
+NVIDIA Nsight systems tools (including nvprof and nsight visual profiler) are performance tools provided by NVIDIA. They are part of the CUDA toolkit which should already be installed when the PX2 is flashed (the steps under Driver and CUDA, also given [here](https://docs.nvidia.com/sdk-manager/install-with-sdkm-drive/index.html))
 
-Note however, that the tools can only be used remotely to profile the PX2 via an SSH connection between the host and target hardware (PX2). If the PX2 is flashed using an SDK manager, on the host, the SDK manager will install the CUDA toolkit that matches the one installed on the target which is necessary. The CUDA toolkits and nsight systems performance tools that can be downloaded directly from the website are not supported on the PX2. Please refer to the link below:
+Note however, that the tools can only be used remotely to profile the PX2 via an SSH connection between the host and target hardware (PX2). If the PX2 is flashed using an SDK manager, on the host, the SDK manager will install the CUDA toolkit that matches the one installed on the target, it's important that they match. The CUDA toolkits and nsight systems performance tools that can be downloaded directly from the website are not supported on the PX2. Please refer to the link below:
 https://devtalk.nvidia.com/default/topic/1052052/profiling-drive-targets/connection-error/
 
+Nvidia Nsight systems via SSH connection was not used here because the profiling process needs to be able to terminate and restart the application multiple times. This is problematic since we would need to terminate and restart the prescan simulation as well but this is difficult because we have no control or knowledge of when the tool is doing this.
+
 ## Using nvprof and nsight visual profiler 
-You can generate a timeline using nvprof in the terminal, locally on the PX2. To visualise and get some statistics and recommendations of optimisations, on the host computer, import the timeline  into visual profiler to get some statistics on gpu utilisation of cuda applications(nodes).
+You can generate a timeline using nvprof in the terminal, locally on the PX2. However, to visualise and get some statistics and recommendations of optimisations, use the host computer, import the timeline  into visual profiler to get some statistics on gpu utilisation of cuda applications(nodes).
 
 on target run:
 `nvprof --export-profile <path/to/file/timeline%p.prof> --profile-child-processes roslaunch adeye manager.launch`
@@ -154,7 +156,7 @@ go to directory where the files are saved and run the following
 `/usr/local/cuda-9.2/libnvvp/nvvp <timeline#.prof>`
 where `<timeline#.prof>` with correct filename and `/usr/local/cuda-9.2/libnvvp/nvvp` is the path to the visual profiler in the CUDA toolkit installed by the SDK manager.
 
-For more information on nvprof and visual profiler refer to the NVIDIA documentation website.
+For more information on nvprof and visual profiler refer to the NVIDIA documentation website: https://docs.nvidia.com/cuda/profiler-users-guide/index.html
 Please also note that `tegrastats` does not provide correct dGPU statistics on the Drive PX2. 
 
 ## GPU memory usage
