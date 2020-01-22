@@ -59,6 +59,8 @@
 
 [Create map from real world data](Create-map-from-real-world-data)
 
+[Store static objects layer in a file](Store-static-grid-map-layer-in-file)
+
 # VectorMapper
 [General Description](General-Description-VM)
 
