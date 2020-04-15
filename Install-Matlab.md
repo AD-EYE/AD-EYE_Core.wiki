@@ -4,7 +4,9 @@
 * Computer vision toolbox
 * Image processing toolbox
 * Matlab coder
+* Navigation Toolbox
 * Robotic systems toolbox
+* ROS toolbox
 * Simulink coder
 
 ## List of Add-ons that can be installed from the Add-ons Explorer:
