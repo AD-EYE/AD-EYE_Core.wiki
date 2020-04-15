@@ -8,6 +8,7 @@
 * Navigation Toolbox
 * Robotic systems toolbox
 * ROS toolbox
+* Signal processing toolbox
 * Simulink coder
 
 ## List of Add-ons that can be installed from the Add-ons Explorer:
