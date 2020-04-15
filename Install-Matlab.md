@@ -2,6 +2,7 @@
 * Aerospace blockset
 * Aerospace toolbox
 * Computer vision toolbox
+* DSP System Toolbox
 * Image processing toolbox
 * Matlab coder
 * Navigation Toolbox
