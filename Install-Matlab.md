@@ -13,3 +13,9 @@
 
 ## List of Add-ons that can be installed from the Add-ons Explorer:
 * MinGW-w64
+
+## Create a symlink to the AD-EYE Simulnk library:
+Run the Command Prompt as administrator and execute the following command
+```
+mklink C:\Users\adeye\Documents\MATLAB\adeye_lib.slx C:\Users\adeye\AD-EYE_Core\AD-EYE\lib\adeye_lib.slx
+```
