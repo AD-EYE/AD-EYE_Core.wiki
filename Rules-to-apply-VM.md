@@ -9,21 +9,23 @@ The VectorMapper is coded in a way that brings flexibility to the maximum possib
 
 ### Available RoadType
 
-Every Road Type you can find on Prescan is supported by the VectorMapper, with only one expectation: The FlexRoad, which is for now not usable, and if used will leave a hole in your road network
+Every Road Type you can find on Prescan is supported by the VectorMapper, with only one expectation: The Flexible Road, which is for now not usable, and if used will leave a hole in your road network (two Curved roads can be used instead).
 
-### Adapter Road
+### Lane Adapter Road
 
-You can use the Adapter Road, but two rules should be kept in mind:
+You can use the Lane Adapter Road, but three rules should be kept in mind:
 
 1. You can only add/remove **one** lane at a time.
 
-2. You can only add/remove lanes going in the **x-direction**
+2. You can only add/remove lanes going in the **x-direction**.
 
-If those two rules are not respected, wrong results have to be expected.
+3. Lanes must be added or removed from the right side when going in the x-direction.
 
-### RoundAbout
+If those two rules are not respected, wrong results are to be expected.
 
-Just like the Adapter Road, two rules are to be taken into account in order to have roundabout in your Road Network: 
+### Roundabout
+
+Just like the Lane Adapter Road, two rules are to be taken into account in order to have roundabout in your Road Network: 
 
 1. **Every** crosssection **must** be connected to another road **(any road type expect X crossing, Y crossing, and Roundabout)**
 
