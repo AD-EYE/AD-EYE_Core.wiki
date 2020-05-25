@@ -13,4 +13,4 @@ Run the following commands to generate the documentation:
 
 `make html`
 
-The documentation is saved in ~/VectorMapper/doc/_build
+The documentation is saved in ~/Pex_Data_Extraction/doc/_build
