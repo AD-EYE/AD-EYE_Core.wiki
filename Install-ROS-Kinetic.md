@@ -6,6 +6,7 @@
 
 ## Installation
 `sudo apt-get update`
+
 `sudo apt-get install ros-kinetic-desktop-full`
 
 ## Initialize rosdep
