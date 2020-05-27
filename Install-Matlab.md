@@ -5,9 +5,9 @@
 * DSP System Toolbox
 * Image processing toolbox
 * Matlab coder
-* Navigation Toolbox
+* Navigation Toolbox (Only if you use Matlab 2019b or newer)
 * Robotic systems toolbox
-* ROS toolbox
+* ROS toolbox (Only if you use Matlab 2019b or newer)
 * Signal processing toolbox
 * Simulink coder
 
