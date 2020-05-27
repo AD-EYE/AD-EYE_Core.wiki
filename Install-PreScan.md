@@ -1,1 +1,5 @@
+The four installation files are in the box public folder. They must be placed on the desktop and the .exe one should be ran for the installation process.
+
+The experiment folder prompted by PreScan is AD-EYE_Core\AD-EYE\Experiments.
+
 License server: 26000@licensa.iip.kth.se
