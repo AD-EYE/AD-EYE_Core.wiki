@@ -92,8 +92,6 @@ Install SSDCAFE
 make && make distribute
 ```
 
-6. Download pre-trained models as provided at https://github.com/weiliu89/caffe/tree/ssd, or use your own.
-
 Once compiled, run from the terminal, or launch from RunTimeManager:
 
 ```
