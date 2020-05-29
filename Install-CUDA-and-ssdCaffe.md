@@ -159,7 +159,7 @@ Your machine may report the following error when compiling Caffe even though `li
 ```
 This is because of change of default path and name of `hdf5` head files and libraries in Ubuntu 15.10. To solve this problem, we can simply modify `Makefile` files.
 
-Append `/usr/include/hdf5/serial/` to `INCLUDE_DIRS` at line 85 in `Makefile.config`.
+Append `/usr/include/hdf5/serial/` to `INCLUDE_DIRS` at line 92 in `Makefile.config`.
 ```
 --- INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include
 +++ INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include /usr/include/hdf5/serial/
@@ -167,8 +167,8 @@ Append `/usr/include/hdf5/serial/` to `INCLUDE_DIRS` at line 85 in `Makefile.con
 
 Modify `hdf5_hl` and `hdf5` to `hdf5_serial_hl` and `hdf5_serial` at line 181 in `Makefile`
 ```
---- LIBRARIES += glog gflags protobuf boost_system boost_filesystem m hdf5_hl hdf5
-+++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem m hdf5_serial_hl hdf5_serial
+--- LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_hl hdf5
++++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial
 ```
 
 Source: https://gist.github.com/wangruohui/679b05fcd1466bb0937f#fix-hdf5-naming-problem
