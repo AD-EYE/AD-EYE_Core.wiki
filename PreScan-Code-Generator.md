@@ -4,7 +4,7 @@
 * 	.NET Framework 4.6.1 targeting pack
 
 Code tools
-* 	Static analysis tools
+* 	Static analysis tools (optional, outdated?)
 * 	Text Template Transformations
 
 Compilers, build tools, and runtimes
@@ -21,13 +21,13 @@ Debugging and testing
 * 	C++ profiling tools
 
 Development activities
-* 	Visual C++ for Linux Development
-* 	Visual C++ tools for CMake and Linux
-* 	Visual Studio C++ core features
+* 	C++ for Linux Development
+* 	Visual C++ tools for CMake and Linux (optional, outdated?)
+* 	C++ core features
 
 Games and Graphics
 * 	Graphics debugger and GPU profiler for DirectX
 
 SDKs, libraries, and frameworks
-* 	Graphics Tools Windows 8.1 SDK
+* 	Graphics Tools Windows 8.1 SDK (optional, outdated?)
 * 	Windows 10 SDK(10.0.177763.0)
