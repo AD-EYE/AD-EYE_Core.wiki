@@ -233,7 +233,9 @@ Error :
 ./include/caffe/common.hpp:_numberofline_:_numberofline_ fatal error: gflags/gflags.h **OR** glog/logging.h: No such file or directory compilation terminated
 recipe for target build_release/src/caffe/net.o failed`
 
-Fix : install libgflags-dev or libgoogle-glob-dev
+Fix : sudo apt-get install libgflags-dev 
+and
+sudo apt install libgoogle-glob-dev
 
 ### Fix opencv_imgcodecs opencv_videoio issues:
 
