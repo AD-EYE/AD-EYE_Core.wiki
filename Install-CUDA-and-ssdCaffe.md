@@ -177,8 +177,8 @@ Source: https://gist.github.com/wangruohui/679b05fcd1466bb0937f#fix-hdf5-naming-
 
 Just add `boost_regex` to the `LIBRARY` line (line 181) in `Makefile`.
 ```
---- LIBRARIES += glog gflags protobuf boost_system boost_filesystem m hdf5_serial_hl hdf5_serial
-+++ LIBRARIES += glog gflags protobuf boost_system boost_regex boost_filesystem m hdf5_serial_hl hdf5_serial
+--- LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial
++++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial
 ```
 
 Source: https://github.com/rbgirshick/fast-rcnn/issues/52
