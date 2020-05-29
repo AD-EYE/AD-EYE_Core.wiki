@@ -1,15 +1,12 @@
 ## Linux dependencies
 
     sudo apt install python3-pip
-    sudo add-apt-repository ppa:jonathonf/python-3.6
-    sudo apt-get update
-    sudo apt-get install python3.6
     python3 -m pip install numpy
-    python3 -m pip install bezier
+    python3 -m pip install bezier (if not not working try pip install bezier==0.9.0)
     python3 -m pip install matplotlib
     python3 -m pip install sphinx
     python3 -m pip install lxml
-    sudo apt-get install python3.6-tk
+    sudo apt-get install python3-tk
 
 ## Windows dependencies
 
