@@ -47,7 +47,7 @@ Install CUDA
    export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
    ```
 
-Some additional packages maybe required in order to fully compile CUDA samples:
+Some additional packages may be required in order to fully compile CUDA samples:
 `$sudo apt-get install freeglut3-dev build-essential libx11-dev libxmu-dev libxi-dev libgl1-mesa-glx libgl1-mesa-dev`
 
 If you receive a compiler error such as `/usr/bin/ld: cannot find -lGL`, this command may resolve it:
