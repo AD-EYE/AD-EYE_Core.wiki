@@ -4,11 +4,11 @@
     sudo add-apt-repository ppa:jonathonf/python-3.6
     sudo apt-get update
     sudo apt-get install python3.6
-    python3.6 -m pip install numpy
-    python3.6 -m pip install bezier
-    python3.6 -m pip install matplotlib
-    python3.6 -m pip install sphinx
-    python3.6 -m pip install lxml
+    python3 -m pip install numpy
+    python3 -m pip install bezier
+    python3 -m pip install matplotlib
+    python3 -m pip install sphinx
+    python3 -m pip install lxml
     sudo apt-get install python3.6-tk
 
 ## Windows dependencies
