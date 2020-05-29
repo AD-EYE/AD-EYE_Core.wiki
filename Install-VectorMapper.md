@@ -1,6 +1,7 @@
 ## Linux dependencies
 
     sudo apt install python3-pip
+    pip3 install --upgrade pip
     python3 -m pip install numpy
     python3 -m pip install bezier (if not not working try pip3 install bezier==0.9.0)
     python3 -m pip install matplotlib
