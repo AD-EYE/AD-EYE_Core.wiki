@@ -49,4 +49,4 @@ The result should be as follows:
 Sometimes, when the configuration of the point cloud sensor is modified, the block to output the intensity of the beans is generated in Simulink even if the output of the intensity was not selected in PreScan. In that case, the simulation will give an error. The way to solve this problem is to select again the intensity output in PreScan.
 
 ## Posible error 3: "addeye_lib" not found (will happen the first time a Simulink model from an experiment is opened)
-Open the library browser from the Simulink window and click add. Then open the library Simulink model from AD-EYE_Core\AD-EYE\lib\adeye_lib.slx
+Open the library browser from the Simulink window and  open the library Simulink model from AD-EYE_Core\AD-EYE\lib\adeye_lib.slx. Save and the ROS blocks from the library should now be found.
