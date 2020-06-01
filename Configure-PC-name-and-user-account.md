@@ -25,4 +25,8 @@ can be solved by the command ``xhost +``. Be aware that there might be an issue 
 
 Creating a new user can be achieved through the GUI. Press the super key and look for user accounts.
 
+[[Images/User_accounts.png]]
+
 Click unlock and add an administrator account. Put a password by clicking on _account disabled_. Ubuntu might want an elaborate password. It can later be changed using the command ``sudo passwd adeye``.
+
+[[Images/User_accounts2.png]]
