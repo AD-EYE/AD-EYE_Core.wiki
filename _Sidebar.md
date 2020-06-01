@@ -22,7 +22,7 @@
 [PreScan Code Generator](PreScan-Code-Generator)
 
 ### Linux
-[Configure PC name and user account](Configure-PC-name-and-user-account)
+[Configure PC name and user](Configure-PC-name-and-user-account)
 
 [Install ROS Kinetic](Install-ROS-Kinetic)
 
