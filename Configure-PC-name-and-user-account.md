@@ -6,7 +6,7 @@ First, edit the hostname in ``/etc/hosts``:
 ``sudo gedit /etc/hosts`` (the name to change should be on the second line)
 
 Then, edit the hostname in ``/etc/hostname ``:
- ``sudo gedit /etc/hosts``
+ ``sudo gedit /etc/hostname ``
 
 Finally change the computer name clicking in the top right  corner and on _About This Computer_.
 
