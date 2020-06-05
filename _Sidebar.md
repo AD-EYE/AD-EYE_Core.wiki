@@ -2,7 +2,7 @@
 [Home Page](home)
 
 # Info
-[Computers' remote access](Computers'-remote-access9
+[Computers' remote access](Computers'-remote-access)
 
 [Software](Software)
 
