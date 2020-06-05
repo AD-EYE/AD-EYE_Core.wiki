@@ -36,5 +36,9 @@ Login:
     naveenm@kth.se
     Mechatronics1!
 
+## Cities skylines: steam account
+
+    Username: naveenm123
+    Password:  Mechatronics1!
 
 
