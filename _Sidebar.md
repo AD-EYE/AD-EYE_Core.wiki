@@ -2,6 +2,8 @@
 [Home Page](home)
 
 # Info
+[Computers' remote access](Computers'-remote-access9
+
 [Software](Software)
 
 [Get Started](startup_tasks)
