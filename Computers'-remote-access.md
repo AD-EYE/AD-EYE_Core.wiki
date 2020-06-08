@@ -1,4 +1,13 @@
 
+### Booking rules
+
+##### If you need a single pc (Windows or Ubuntu):
+- avoid adeye05
+-take the smallest number (adeye05 excepted)
+
+##### If you need a double pc:
+-take preferably adeye05
+-take one of the pairs adeye07u-adeye07w or adeye08u-adeye08w.
 ### Using Teamviewer:
 
 |  Computer name | Operating system  | Teamviewer ID  |
