@@ -38,7 +38,15 @@ Changing one of the previous files allows to modify the test automation paramete
 To add test automation to a PreScan world or to add new variables test automation must first be activated by clicking on _Experiment_, _General Setting_ and _Test Automation_.
 This menu allows to enable test automation on different actors and on their sensors.
 
+<p align="center">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/test_automation1.png" width="650">
+</p>
+
 Once test automation has been activated a label must be added. Right click on an actor and click _Test Automation_.
+
+<p align="center">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/test_automation2.png" width="500">
+</p>
 
 # Running a test automation scenario
 
