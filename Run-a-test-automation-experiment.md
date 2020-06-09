@@ -35,6 +35,11 @@ The values used for the test automation are defined in csv files or Excel sheets
 
 Changing one of the previous files allows to modify the test automation parameters. TAOrder contains a general description of what the test automation will do while AutowareConfig, GoalConfig and SimulinkConfig contain the values of each parameter.
 
+To add test automation to a PreScan world or to add new variables test automation must first be activated by clicking on _Experiment_, _General Setting_ and _Test Automation_.
+This menu allows to enable test automation on different actors and on their sensors.
+
+Once test automation has been activated a label must be added. Right click on an actor and click _Test Automation_.
+
 # Running a test automation scenario
 
 SSH needs to be enabled on the Ubuntu computer. This can be done using the command `sudo service ssh start` (if this command does not work a package for SSH must be installed).
