@@ -6,7 +6,7 @@ The test automation related files are contained `AD-EYE_Core/AD-EYE/TA/`.
 
 The concept of the test automation is to run multiple simulations in a automated way. Prescan allows test automation with or without rebuilding the Prescan experiment.
 
-The test automation with rebuild offer more maneuverability in the parameters to tune. Therefore, it is the one used. This allows to modify the parameters related to Prescan (such as sensors parameters for examples). Through Matlab code the Prescan experiment is then rebuild and the compilation sheet of the corresponding Simulink model  is regenerated.
+The test automation with rebuild offer more maneuverability in the parameters to tune. Therefore, it is the one used. This allows to modify the parameters related to Prescan (such as sensors parameters for examples). Through Matlab code the Prescan experiment duplicated in another temporary folder. It is then rebuilt and the compilation sheet of the corresponding Simulink model  is regenerated. This process is done for each of the teat automation configuration (column in the TAOrder file).
 
 Simulink constants can be modified using Matlab code before running the Simulink experiment.
 
@@ -20,9 +20,30 @@ To modify the parameters on the ROS side a set of launch files templates is used
 
 The values used for the test automation are defined in csv files or Excel sheets. Those files are all located in the `AD-EYE_Core/AD-EYE/TA/` folder.
 
+|  File name | Description  | 
+|---|---|
+| TAOrder  |  Describes which map and which configuration files to load |
+| AutowareConfig | Describes the parameters that will be placed in the ROS launch files  |
+| GoalConfig  |  Goal message that will be sent to ROS |
+| SimulinkConfig  |  Simmulink parameters (contains the goal too) |
+| SSHConfig  |  Parameters to connect to the Ubunutu computer through SSH |
+
 
 
 
 # Editing a test automation scenario
 
+Changing one of the previous files allows to modify the test automation parameters. TAOrder contains a general description of what the test automation will do while AutowareConfig, GoalConfig and SimulinkConfig contain the values of each parameter.
+
 # Running a test automation scenario
+
+SSH needs to be enabled on the Ubuntu computer. This can be done using the command `sudo service ssh start` (if this command does not work a package for SSH must be installed).
+
+The test automation can then be ran by running the TA matlab code file located in `AD-EYE_Core/AD-EYE/TA/`.
+
+If the test automation bugs or is stopped the ros processes might still be running on the Ubuntu computer. To stop them run the following commands in an Ubuntu terminal:
+
+     rosnode kill -a
+     killall -9 roscore
+     killall -9 rosmaster
+
