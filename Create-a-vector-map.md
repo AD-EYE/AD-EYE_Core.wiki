@@ -6,6 +6,10 @@ Modify the variable **PEX_FILE_LOCATION** in the file **main.py** in AD-EYE_Core
 
 `python3 main.py`
 
+A window should pop up and show the generated map. Check that the map is coherent. If not, there might be some vector mapping rules that werre not respected (see this [page](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Rules-to-apply-VM)).
+
+If everything is good the vector maps files are in `AD-EYE_Core/Pex_Data_Extraction/pex2csv/csv` and should be moved to `/AD-EYE_Core/AD-EYE/Experiments/name_of_the_map/Vector_Map_Files`.
+
 # Documentation     
 Run the following commands to generate the documentation:
 
