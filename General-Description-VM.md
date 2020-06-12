@@ -5,11 +5,11 @@
 
 
 Welcome to the VectorMapper wiki! You'll find here plenty of useful (hopefully) information about the 
-vector mapping code as well as the Vector Map format itself
+vector mapping code as well as the Vector Map format itself.
 Note: At the time of writing, there is not a lot of public documentation available on the vector map format
-You'll have access here to every bit of knowledge the AD-Eye team discover on its own (in a grueling process,
-most of the time). But there still are some parts of the Vector Map format that's unknown. If you happen to have
-knowledge about the VM format that's not in this wiki, feel free to complete it!
+You'll have access here to every bit of knowledge the AD-Eye team discovered on its own (in a grueling process,
+most of the time). But there are still some parts of the Vector Map format that are unknown. If you happen to have
+knowledge about the VM format that is not in this wiki, feel free to complete it!
  
 ## The Format
 
@@ -40,7 +40,7 @@ To better understand the VectorMap format, you'll find here an example showcasin
 
 [[Images/VMapperGeneralView.PNG]]
 
-The VectorMapper was originally coded by a group of students from ESKH using Python. Since then two members of the Ad-Eye team
+The VectorMapper was originally coded by a group of students from ESKH using Python. Since then, two members of the Ad-Eye team
 work with the code to expand its functionality: Jose MGS and Nicolas H. 
 
 To generate the CSV file that defines your simulated road network, the first thing you need to do is to give the right path to the VectorMapper so that
