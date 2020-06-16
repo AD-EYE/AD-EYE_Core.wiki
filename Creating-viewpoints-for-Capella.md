@@ -10,7 +10,7 @@ Capella Studio : https://www.eclipse.org/capella/download.html (same link, but a
 
 This wiki page has been written using Capella version 1.4.0 and Capella Studio version 1.4.0. You can always migrate your Capella project if you are not using the right version as shown below :
 
-![](https://polarsys.org/forums/index.php/fa/344/0/)
+[[Images/migration_capella.png]]
 
 ## Creating a new viewpoint
 In Capella studio, create a new DSL viewpoint project, targeting the Capella platform. 3 writable files should have been created :
