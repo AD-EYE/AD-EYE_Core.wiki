@@ -13,7 +13,11 @@ This wiki page has been written using Capella version 1.4.0 and Capella Studio v
 [[Images/migration_capella.png]]
 
 ## Creating a new viewpoint
-In Capella studio, create a new DSL viewpoint project, targeting the Capella platform. 3 writable files should have been created :
+In Capella studio, create a new DSL viewpoint project, targeting the Capella platform :
+
+[[Images/new_DSL_project.png]]
+
+ 3 writable files should have been created :
    - **_myViewpoint_.spec.vtext** : which is your main file that will include the other files
    - **_myViewpoint_.conf.vtext** : (which should be generated entirely)
    - **_myViewpoint_.data.vtext** : which describes the global architecture of your viewpoint
@@ -33,8 +37,12 @@ I know that you can also add a **_myViewpoint_.services.vtext** to declare rules
 
  2) Select run configurations..., right click on eclipse>New configuration, and select the following settings to simulate the Capella environment.
 
+[[Images/run_configuration.png]]
+
  3) Run some tests, continue editing the package as long as you are not happy with it.
 
  4) Once you are done, right click on **_myViewpoint_.spec.vtext** and select "generate and package viewpoint". Copy and paste the generated folder in your Capella dropins folder.
 
  5) Launch Capella, make sure the viewpoint manager is open with Window>Show View>Others...>Kitalpha>Viewpoints Manager. Then double click on the wanted diagram to select it. Reference your viewpoint by right-clicking on it and selecting "Reference" in the viewpoint manager, then enable the view of your viewpoint with the following icon as shown below. The tools you created should now appear in the palette, and you can place your nodes in the diagram the way you implemented it.
+
+[[Images/viewpoint_layer_button.png]]
