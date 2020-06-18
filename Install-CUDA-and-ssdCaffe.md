@@ -96,7 +96,7 @@ make && make distribute
 
 5. Add the following line to the .bashrc file:
 ```
-export LD_LIBRARY_PATH=/usr/local/cuda/lib64:/home/adeye/ssdcaffe/build/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/home/adeye/ssdcaffe/build/lib:$LD_LIBRARY_PATH
 ```
 
 Once compiled, run from the terminal, or launch from RunTimeManager:
