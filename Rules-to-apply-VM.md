@@ -50,6 +50,10 @@ Each crosssection must have **as much or more** lanes going each way then the su
 
 In order to add a Stop line in your world, **use the Road marking called "BitmapRoadMarker"** which is a white STOP road marking. 
 
+<p>
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/vector_map_stop_line_bitmap.png" width="650">
+</p>
+
 Place that road marking where you want your stop line to be. If you want to put a stop line on a multi-lane road, **you'll have to manually put each road marking for each lane concerned by the stop line**.
 
 You **don't have/need to put the road marking for the X and Y crossing**, because stop lines are created when the road type is created. 
