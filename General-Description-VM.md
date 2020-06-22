@@ -59,3 +59,8 @@ So to sum up, you give the localization of the Pex File containing the RoadNetwo
 CSV files that define your RN in the Vector Map format, alongside a previsualization of the RN using the matplot library of Python.
 
 [[Images/ExempleOutputVMapper.PNG]]
+
+
+## Reliance on Prescan
+
+The vector mapper heavily relies on the way Prescan structures its pex file. Prescan updates are likely to modify the way elements of a Prescan world are defined in the pex file. As a result, the vector mapper can stop functionning properly due to a Prescan update so it is something to keep in mind while debugging the vector mapper.
