@@ -34,6 +34,7 @@ Finally, the Traffic Light is described using something called a Vector : 3 poin
 the stop line, a Traffic light need to be linked to a lane (which will always be the same as its own stop line)
 
 To better understand the VectorMap format, you'll find here an example showcasing our previous explanation more visually. 
+
 [[Images/ExampleVMFormat.PNG]]
 
 ## The Code
