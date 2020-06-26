@@ -78,6 +78,8 @@
 
 [Behavior selector](Behavior-selector)
 
+[ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)
+
 [Raw documents](Raw-documents)
 
 # Known bugs and possible workarounds
