@@ -71,4 +71,4 @@ CSV files that define your RN in the Vector Map format, alongside a previsualiza
 
 The vector mapper heavily relies on the way Prescan structures its pex file. Prescan updates are likely to modify the way elements of a Prescan world are defined in the pex file. As a result, the vector mapper can stop functionning properly due to a Prescan update so it is something to keep in mind while debugging the vector mapper.
 
-If that happens the modifications to fix the vector mapper are to be done in `parse.py` since it is the module reading the pex file.
+If that happens, the modifications to fix the vector mapper are to be done in `parse.py` since it is the module reading the pex file.
