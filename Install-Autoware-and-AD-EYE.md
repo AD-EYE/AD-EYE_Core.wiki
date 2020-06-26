@@ -27,6 +27,8 @@ Get all the Autoware repositories
 
 #### Compile the workspace
 
+The compilation must be done in `AD-EYE_Core/autoware.ai`.
+
 With CUDA support
 
     AUTOWARE_COMPILE_WITH_CUDA=1 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
