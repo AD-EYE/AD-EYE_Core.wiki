@@ -5,15 +5,15 @@
 * Open the game
 * Make sure ModTools is installed and enabled
 
-[[Images/cs_modtools.PNG]
+
 
 * Then load the map, click on a building (or a vehicule) and click on **Dump Assets**
 
-[[Images/cs_dumpasset.PNG]]
+
 
 The 3D object will be dumped in this directory, the object's format is Wavefront (.obj)
 
-[[Images/cs_dumpasset_window.PNG]]
+
 
 Notes:
 
