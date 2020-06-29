@@ -71,7 +71,7 @@ You can skip the UV editing, in our case the mesh will always be correctly appli
 # Importing on PreScan
 
 * Open the “Model Preparation Tool”
-[[Images/prescan_open.PNG]] 
+
 * Go to File → New
 
 * Import the file (the file must be in COLLADA (.dae) format)
