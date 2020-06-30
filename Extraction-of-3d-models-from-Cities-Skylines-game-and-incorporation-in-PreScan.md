@@ -3,7 +3,7 @@
 ## Directly from Cities: Skylines game
 
 * Open the game
-* About **ModTools**: For all information and for installation you can visit here → https://steamcommunity.com/sharedfiles/filedetails/?id=450877484. It is an in-game tool t
+* About **ModTools**: For all information and for installation you can visit here → https://steamcommunity.com/sharedfiles/filedetails/?id=450877484. It is an in-game tool that we use here to extract 3D models and textures.
 * Make sure ModTools is installed and enabled
 
 [[Images/cs_modtools.PNG]]
