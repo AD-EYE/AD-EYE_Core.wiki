@@ -2,16 +2,16 @@
 
 ## Directly from Cities: Skylines game
 
-* Open the game
+* Open the game.
 * About **ModTools**: For all information and for installation you can visit here → https://steamcommunity.com/sharedfiles/filedetails/?id=450877484. It is an in-game tool that we use here to extract 3D models and textures.
-* Make sure ModTools is installed and enabled
+* Make sure ModTools is installed and enabled.
 
 [[Images/cs_modtools.PNG]]
 
-* Then load the map, click on a building (or a vehicule) and click on **Dump Assets**
+* Then load the map, click on a building (or a vehicule) and click on **Dump Assets**.
 [[Images/cs_dumpasset.PNG]]
 
-The 3D object will be dumped in this directory. The object's format is Wavefront (.obj)
+The 3D object will be dumped in this directory. The object's format is Wavefront (.obj).
 
 Notes:
 
@@ -24,15 +24,15 @@ https://github.com/Perfare/AssetStudio/releases
 
 * Once downloaded, go to File → Load Folder →  Go to this directory : 
 C:\Program Files (x86)\Steam\steamapps\common\Cities_Skylines
-And then load the folder called Cities_Data
+And then load the folder called Cities_Data.
 
-* The file downloaded, go to assets, you can vizualize the 3D objects (In “mesh” category), choose one, _right click_ on it and choose **“Go to scene hierarchy “**
+* The file downloaded, go to assets, you can vizualize the 3D objects (In “mesh” category), choose one, _right click_ on it and choose **“Go to scene hierarchy “**.
 [[Images/as_go_to_scene.PNG]]
 
-* Now you can tick all the cases related with this object, they have almost the same name (in order to import also the textures, but often there will be only one to tick)
+* Now you can tick all the cases related with this object, they have almost the same name (in order to import also the textures, but often there will be only one to tick).
 
 
-* And then Model → Export selected objects (split)
+* And then Model → Export selected objects (split).
 
 The export format is .fbx and the textures are already applied so the 3D model is ready to be imported in PreScan. If it is not the case, you will have to put the textures manually.
 
