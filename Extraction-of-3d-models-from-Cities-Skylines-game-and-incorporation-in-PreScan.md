@@ -38,7 +38,7 @@ The export format is .fbx and the textures are already applied so the 3D model i
 
 If you extracted the 3D model from the game directly (or it didn't work from AssetStudio), you have to put the textures manually
 
-* Go to File → Import → Select the format you want, with Modtools the file will be a Wavefront (.obj), with AssetStudio it will be FBX (.fbx)
+* Go to File → Import → Select the format you want. With Modtools, the file will be a Wavefront (.obj). With AssetStudio, it will be FBX (.fbx)
 
 [[Images/blender_import.PNG]]
 
