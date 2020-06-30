@@ -1,8 +1,9 @@
 # Extracting 3D models
 
-## Directly from Cities Skylines game
+## Directly from Cities: Skylines game
 
 * Open the game
+* About **ModTools**: For all information and for installation you can visit here → https://steamcommunity.com/sharedfiles/filedetails/?id=450877484. It is an in-game tool t
 * Make sure ModTools is installed and enabled
 
 [[Images/cs_modtools.PNG]]
@@ -15,7 +16,7 @@ The 3D object will be dumped in this directory. The object's format is Wavefront
 Notes:
 
 * Sometimes the texture's colors you see in-game won't be the same as the dumped one.
-* Sometimes the .obj is broken and can not be imported in Blender (even though the .obj can be opened in 3D viewer of windows).
+* Sometimes the .obj is broken and can not be imported in Blender (even though the .obj can be opened in 3D viewer of Windows).
 
 ## With Asset Studio
 This solution works for every Unity games. You have to download Asset Studio.
@@ -28,24 +29,24 @@ And then load the folder called Cities_Data
 * The file downloaded, go to assets, you can vizualize the 3D objects (In “mesh” category), choose one, _right click_ on it and choose **“Go to scene hierarchy “**
 [[Images/as_go_to_scene.PNG]]
 
-* Now you can tick all the cases related with this object, they have almost the same name (in order to import also the textures, but often there will be only on to tick)
+* Now you can tick all the cases related with this object, they have almost the same name (in order to import also the textures, but often there will be only one to tick)
 
 
 * And then Model → Export selected objects (split)
 
-The export format is .fbx and the textures are already applied so the 3D model is ready to be imported in PreScan. If it is not the case, you can have to put the textures manually
+The export format is .fbx and the textures are already applied so the 3D model is ready to be imported in PreScan. If it is not the case, you will have to put the textures manually.
 
 # Adding textures in Blender
 
-If you extracted the 3D model from the game directly (or it didn't work from AssetStudio), you have to put the textures manually
+If you extracted the 3D model from the game directly (or it didn't work from Asset Studio), you have to put the textures manually.
 
-* Go to File → Import → Select the format you want. With Modtools, the file will be a Wavefront (.obj). With AssetStudio, it will be FBX (.fbx)
+* Go to File → Import → Select the format you want. With Modtools, the file will be a Wavefront (.obj). With AssetStudio, it will be FBX (.fbx).
 
 [[Images/blender_import.PNG]]
 
 * You will often have the choice between 2 files, select the one where there is not “LOD” in its name.
 
-* Then, go to UV Editing menu, your screen will look like this 
+* Then, go to UV Editing menu, your screen will look like this:
 
 [[Images/blender_uv.PNG]]
 
@@ -54,9 +55,9 @@ If you extracted the 3D model from the game directly (or it didn't work from Ass
 * Select the image (like here, you will have a lot of images, it will be generally the heaviest one, in this example it is 1.3 MiB)
 [[Images/blender_uv_open.PNG]]
 
-* **Select** the 3D model (click on it) and then push **TAB** (these step is for visualizing if the meshes is applied correctly to the texture)
+* **Select** the 3D model (click on it) and then push **TAB** (these step is for visualizing if the meshes is applied correctly to the image)
 [[Images/blender_TAB.PNG]]
-* Now you can go to the Shading menu
+* Now you can go to the Shading menu.
 
 * On the bottom screen click on **Add → Texture → Image Texture**, it will create a new node that you will have to connect like this:
 [[Images/blender_shadingnode.PNG]] 
@@ -71,11 +72,11 @@ You can skip the UV editing, in our case the mesh will always be correctly appli
 
 # Importing on PreScan
 
-* Open the “Model Preparation Tool”
+* Open the “Model Preparation Tool”.
 
-* Go to File → New
+* Go to File → New.
 
-* Import the file (the file must be in COLLADA (.dae) format)
+* Import the file (the file must be in COLLADA (.dae) format).
 [[Images/prescan_file.PNG]] 
 
 * On the right, click on “Canvas Data”, you have to fill the editor data : 
