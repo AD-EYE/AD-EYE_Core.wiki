@@ -10,11 +10,12 @@
 * Then load the map, click on a building (or a vehicule) and click on **Dump Assets**
 [[Images/cs_dumpasset.PNG]]
 
-The 3D object will be dumped in this directory, the object's format is Wavefront (.obj)
+The 3D object will be dumped in this directory. The object's format is Wavefront (.obj)
+
 Notes:
 
 * Sometimes the texture's colors you see in-game won't be the same as the dumped one.
-* Sometimes the .obj is broken and can not be imported in Blender (even though the .obj can be opened in 3D viewer of windows) 
+* Sometimes the .obj is broken and can not be imported in Blender (even though the .obj can be opened in 3D viewer of windows).
 
 ## With Asset Studio
 This solution works for every Unity games. You have to download Asset Studio.
