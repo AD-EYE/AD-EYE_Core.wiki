@@ -11,7 +11,9 @@
 * Then load the map, click on a building (or a vehicule) and click on **Dump Assets**.
 [[Images/cs_dumpasset.PNG]]
 
-The 3D object will be dumped in this directory. The object's format is Wavefront (.obj).
+The 3D object will be dumped in this directory. The object's format is **Wavefront (.obj)**.
+
+[[Images/cs_dumpasset_window.PNG]]
 
 Notes:
 
@@ -40,17 +42,20 @@ The export format is .fbx and the textures are already applied so the 3D model i
 
 If you extracted the 3D model from the game directly (or it didn't work from Asset Studio), you have to put the textures manually.
 
-* Go to File → Import → Select the format you want. With Modtools, the file will be a Wavefront (.obj). With AssetStudio, it will be FBX (.fbx).
+* Go to File → Import → Select the format you want. With Modtools, the file will be a Wavefront (.obj). With AssetStudio, it will be **FBX (.fbx)**.
 
 [[Images/blender_import.PNG]]
 
 * You will often have the choice between 2 files, select the one where there is not “LOD” in its name.
+
 
 * Then, go to UV Editing menu, your screen will look like this:
 
 [[Images/blender_uv.PNG]]
 
 * On the left screen, click on “Open”, then go to the directory where your 3D object was, the textures are also at the same directory, I recommand to do a folder for each 3D model in order to not get lost.
+
+[[Images/blender_open.PNG]] 
 
 * Select the image (like here, you will have a lot of images, it will be generally the heaviest one, in this example it is 1.3 MiB)
 [[Images/blender_uv_open.PNG]]
@@ -73,7 +78,7 @@ You can skip the UV editing, in our case the mesh will always be correctly appli
 # Importing on PreScan
 
 * Open the “Model Preparation Tool”.
-
+[[Images/prescan_open.png]] 
 * Go to File → New.
 
 * Import the file (the file must be in COLLADA (.dae) format).
