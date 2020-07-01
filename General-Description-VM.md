@@ -15,10 +15,10 @@ knowledge about the VM format that is not in this wiki, feel free to complete it
 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/csvFiles_Diagram.PNG" width="500">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/csvFiles_Diagram.PNG" width="700">
 </p>
 
-[//]: #[[Images/svFiles_Diagram.PNG]]
+[//]: #[[Images/csvFiles_Diagram.PNG]]
 
 The VectorMap format defines the road network by breaking down lanes and road edges with Points, which are basically x,y,z coordinate.
 In our case, those points are never more than 1 meter apart. The VectorMap format links a Node to each point. Those Nodes are then used to define what a Lane is: A Lane in the VectorMap format, is mainly defined by two Nodes, the starting Node of the Lane and the ending Node of
