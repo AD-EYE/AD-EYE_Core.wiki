@@ -15,7 +15,7 @@ knowledge about the VM format that is not in this wiki, feel free to complete it
 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/csvFiles_Diagram.PNG" width="700">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/csvFiles_Diagram.PNG" width="500">
 </p>
 
 [//]: #[[Images/svFiles_Diagram.PNG]]
