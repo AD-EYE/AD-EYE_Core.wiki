@@ -93,6 +93,8 @@ It is recommanded to do the following structure folder.
 
 [[Images/prescan_structure.PNG]] 
 
+Note: Once the model saved, PreScan has to be launched again to take into account the new models.
+
 
 
 
