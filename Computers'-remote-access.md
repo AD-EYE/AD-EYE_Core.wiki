@@ -20,6 +20,8 @@
 | adeye08w  | Windows  | 1695888624  |
 | adeye09u  | Ubuntu  | 1618186084  |
 | adeye09w  | Windows  | 960126879  |
+| adeye06u  | Ubuntu  | 1582648652 |
+| adeye06w  | Windows  | 1798595751 |
 
 password: adeyeTeam
 
