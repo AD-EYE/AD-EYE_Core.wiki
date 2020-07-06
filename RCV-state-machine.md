@@ -10,6 +10,8 @@ Features lists define which features are activated for each state as shown in th
 
 The change of state can be done by publishing a Boolean on a certain topic according to the following diagram. 
 
+[[Images/rcv_state_machine.png]]
+
 ### Rosbags
 
 Rosbags are saved in the path defined in the variable `ROSBAG_PATH` (not this path is from home as later ~ is added as a prefix)
