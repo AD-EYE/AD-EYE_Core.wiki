@@ -1,5 +1,5 @@
-[[Diagrams/General_diagram.jpg]]
+[[files/1.General_Diagram.jpg]]
 
-[[General_diagram.vsdx|Diagrams/General_diagram.vsdx]]
+[[General_diagram.vsdx|files/1.General_Diagram.vsdx]]
 
-[[General_diagram.pdf|Diagrams/General_diagram.pdf]]
+[[General_diagram.pdf|files/1.General_Diagram.pdf]]
