@@ -20,6 +20,8 @@ Make sure to set the end of the simulation in Simulink according to the time req
 
 The pcd files will be saved in the experiment directory.
 
+Make sure that the pcd files are not containing only zero. This issue can happen sometimes because the point cloud sensors of Prescan output only zeros. The easy fix is to take a working ego vehicle (from the base map mapping for example) and copy-paste it.
+
 # Merge all the PCD files (Not yet completed)
 
     list = dir('*pcd*.pcd');
