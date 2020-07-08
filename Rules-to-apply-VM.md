@@ -42,7 +42,7 @@ Crosssections that in front of each other **must have the same number of lanes g
 
 * Y Crossing
 
-Each crosssection must have **as much or more** lanes going each way then the sum of the two other crosssections
+You can do anything you want.
 
 ## Rules relating to Stop Lines and Traffic Lights
 
