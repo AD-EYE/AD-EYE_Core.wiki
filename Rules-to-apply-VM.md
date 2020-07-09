@@ -35,13 +35,6 @@ Just like the Lane Adapter Road, two rules are to be taken into account in order
 
 ### X and Y Crossing
 
-* X Crossing
-
-Crosssections that in front of each other **must have the same number of lanes going each way**
-
-
-* Y Crossing
-
 You can do anything you want.
 
 ## Rules relating to Stop Lines and Traffic Lights
