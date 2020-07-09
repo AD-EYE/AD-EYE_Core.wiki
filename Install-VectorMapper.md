@@ -1,3 +1,9 @@
+## Cloning the repository
+
+Open a terminal in the `AD-EYE_Core` folder. Make sure you are in the `dev` branch and type the following command:
+
+` git submodule update --init --recursive`.
+
 ## Linux dependencies
 
     sudo apt install python3-pip
