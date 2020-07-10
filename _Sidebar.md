@@ -8,8 +8,6 @@
 
 [Get Started](startup_tasks)
 
-[Meeting dependencies](Install_dependencies)
-
 # Version Control
 [Version control conventions](Version-Control)
 
