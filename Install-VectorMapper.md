@@ -4,7 +4,7 @@ Open a terminal in the `AD-EYE_Core` folder. Make sure you are in the `dev` bran
 
 ` git submodule update --init --recursive`.
 
-This will clone the `Pex_Data_Extraction` repository which is a submodule of AD-EYE_Core.
+This will clone the `Pex_Data_Extraction` (vector mapper) repository which is a submodule of AD-EYE_Core.
 
 ## Linux dependencies
 
