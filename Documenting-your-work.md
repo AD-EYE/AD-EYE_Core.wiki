@@ -18,6 +18,8 @@ The offcial documentation tool that is used is doxygen, with the addition of dox
   -
   -
 
+The variable `SOURCE_BROWSER` allows to show the line number and file where the elements are define if set to `YES`.
+
 ## Doxygen Special Commands
 #### Used in the Ad-Eye project (To be refined later)
 
