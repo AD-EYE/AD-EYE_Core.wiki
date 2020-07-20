@@ -6,10 +6,11 @@
 The VectorMapper is coded in a way that brings flexibility to the maximum possible during the creation of the world/ road network. But there are some rules that need to be applied in order to have a decent representation of your simulated world under the Vector Map format. You'll find all of those rules right here.
  
 ## Rules relating to Road Network
+If your network is closed (if there are no road section not connected on one of their side), you need to have at least one crossroad in your map. If not, for some reason, autoware doesn't work.
 
 ### Available RoadType
 
-Every Road Type you can find on Prescan is supported by the VectorMapper, with only one expectation: The Flexible Road, which is for now not usable, and if used will leave a hole in your road network (two Curved roads can be used instead).
+Every Road Type you can find on Prescan is supported by the VectorMapper, with only one expectation: The Spiral Road, which is for now not usable, and if used will leave a hole in your road network (a Curved road can be used instead).
 
 ### Roundabout
 
