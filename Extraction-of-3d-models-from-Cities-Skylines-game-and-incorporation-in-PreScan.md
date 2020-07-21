@@ -88,7 +88,7 @@ You can skip the UV editing, in our case the mesh will always be correctly appli
 Enter a category, the main tab, the subtab, the model name (very important, it is the name that will appear on PreScan) and a description.
 [[Images/prescan_canvas.PNG]] 
 
-* Finally, you **have to** save your work here **C:\Users\Public\Documents\Prescan\GenericModels**
+* Finally, you **have to** save your work here **C:\Users\Public\Documents\Prescan\GenericModels** or here **C:\Users\adeye\AD-EYE_Core\Prescan_models** (If PreScan path was modified)
 It is recommanded to do the following structure folder.
 
 [[Images/prescan_structure.PNG]] 
