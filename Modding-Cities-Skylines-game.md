@@ -31,6 +31,8 @@ C:\Program Files (x86)\Steam\steamapps\common\Cities_Skylines\Cities_Data\Manage
 
 * Replace all you code with: 
 
+[[Images/CSLmod11.png]]
+
 * Right click on the .csproj (here it is called Wiki) go to properties then Build Events copy and paste the following for the post build event: 
 
 _mkdir "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)"
@@ -39,6 +41,12 @@ del "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionNam
 
 xcopy /y "$(TargetPath)" "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)"_
 
-** NOTE: ** Unfortunatly, the post build event sometimes won't work. In that case, copy (From C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\bin\Debug)  and paste (here C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\) the .dll (with the name of the project, here it is Wiki.dll)
+** IMPORTANT NOTE: ** Unfortunatly, the post build event sometimes won't work. In that case, copy (From C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\bin\Debug)  and paste (here C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\) the .dll (with the name of the project, here it is Wiki.dll)
 
 [[Images/CSLmod9.png]]
+
+* Open the game -> Content manager -> Mod (or Camera Script) 
+
+[[Images/CSLmod10.png]]
+
+* You can toggle the button On/Off to activate or desactivate the mod.
