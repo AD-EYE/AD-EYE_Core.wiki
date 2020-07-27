@@ -10,17 +10,25 @@ If your network is closed (if there are no road section not connected on one of 
 
 ### Available RoadType
 
-Every Road Type you can find on Prescan is supported by the VectorMapper, with only one expectation: The Spiral Road, which is for now not usable, and if used will leave a hole in your road network (a Curved road can be used instead).
+Every Road Type you can find on Prescan is supported by the VectorMapper.
 
 ### Roundabout
 
-Just like the Lane Adapter Road, two rules are to be taken into account in order to have roundabout in your Road Network: 
+Two rules are to be taken into account in order to have roundabout in your Road Network: 
 
 1. **Every** crosssection **must** be connected to another road **(any road type expect X crossing, Y crossing, and Roundabout)**
 
 2. The connection between a crosssection and another road must be done so that the origin point of the connecting road is **"shared"** by the crosssection and the connecting road (see below for a visual) 
 
 [[Images/ExempleRoundabout.PNG]]
+
+### Spiral Road
+
+The rules are almost the same as the ones about roundabout:
+
+1. **The end** of every spiral road **must** be connected to another road **(any road type expect X crossing, Y crossing, and Roundabout)**
+
+2. The end of the spiral road must be connected to the **origin point** of the next road (same idea as roundabouts).
 
 ### X and Y Crossing
 
