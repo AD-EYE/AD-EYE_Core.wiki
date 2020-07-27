@@ -13,7 +13,7 @@ Simulink constants can be modified using Matlab code before running the Simulink
 
 ### Linux side
 
-To modify the parameters on the ROS side a set of launch files templates is used. In thoss templates each parameter points to a path on the ROS parameter server. From the Matlab side the wanted values are loaded on the ROS parameter server on the corresponding paths and then, the template files are modified to replace the path by the value pointed by that path.
+To modify the parameters on the ROS side a set of launch files templates is used. In those templates each parameter points to a path on the ROS parameter server. From the Matlab side the wanted values are loaded on the ROS parameter server on the corresponding paths and, then, the template files are modified to replace the path by the value pointed by that path.
 
 
 ### Test automation parameters values
