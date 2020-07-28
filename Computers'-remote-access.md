@@ -16,8 +16,8 @@
 |   | Windows (virtual machine)  | 1677962260  |
 | adeye07u  | Ubuntu  | 1698181336  |
 | adeye07w  | Windows  | 1915876285  |
-| adeye08u  | Ubuntu  | 1698166972  |
-| adeye08w  | Windows  | 1695888624  |
+| adeye08u  | Windows  | 185660965  |<!-- | adeye08u  | Ubuntu  | 1698166972  | -->
+| adeye08w  | Windows  | ask Maxime for set up  |
 | adeye09u  | Ubuntu  | 1618186084  |
 | adeye09w  | Windows  | 960126879  |
 | adeye06  | Ubuntu  | 1582648652 |
