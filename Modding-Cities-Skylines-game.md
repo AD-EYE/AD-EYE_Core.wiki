@@ -1,4 +1,10 @@
 # Get started
+## Useful links
+* [CSL Modding page ](https://cslmodding.info/)
+* [Modding API - Cities: Skylines](https://skylines.paradoxwikis.com/Modding_API#Official_Modding_API)
+* [For Mod Setup](https://skylines.paradoxwikis.com/Advanced_Mod_Setup)
+* [Modding Basic](https://skylines.paradoxwikis.com/Modding_Basics)
+* [ILSpy C# Decompiler](https://github.com/icsharpcode/ILSpy)
 ## Visual Studio setup
 
 * Download Visual Studio 2019, choosing "Community". 
