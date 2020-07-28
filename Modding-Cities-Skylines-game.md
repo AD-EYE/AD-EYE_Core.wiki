@@ -10,7 +10,7 @@
 
 [[Images/CSLmod2.png]]
 
-* Give the project a name, the location should be here C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods. There should be a way to use the location of your choice but so far this method works. Do not forget to tick "Place solution and project in the same directory"
+* Give the project a name, the location should be here `C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods`. There should be a way to use the location of your choice but so far this method works. Do not forget to tick "Place solution and project in the same directory"
 
 [[Images/CSLmod3.png]]
 
@@ -18,9 +18,13 @@
 * First, you will a have to add reference to the project. Go to References --> Add Reference --> Browse
 
 [[Images/CSLmod4.png]]
-C:\Program Files (x86)\Steam\steamapps\workshop\content\255710\530771650 (for PrefabHoo - it is a game mod that you have to subscribe for if you want to use it for your mods)
+
+`C:\Program Files (x86)\Steam\steamapps\workshop\content\255710\530771650` (for PrefabHook - it is a game mod that you have to subscribe for if you want to use it for your mods)
+
 [[Images/CSLmod5.png]]
-C:\Program Files (x86)\Steam\steamapps\common\Cities_Skylines\Cities_Data\Managed (for all the important assemblies)
+
+`C:\Program Files (x86)\Steam\steamapps\common\Cities_Skylines\Cities_Data\Managed` (for all the important assemblies)
+
 [[Images/CSLmod6.png]]
 
 * After selecting the assemblies you want (in the picture above I have highlighted the most important ones) you can add them and tick them
@@ -31,17 +35,32 @@ C:\Program Files (x86)\Steam\steamapps\common\Cities_Skylines\Cities_Data\Manage
 
 * Replace all you code with: 
 
+***
+`using System;                                                                                                                                      
+using ICities;
+namespace Wiki
+{
+	public class MyFirstMod : IUserMod
+	{
+		public string Name => "First Mod";
+		public string Description => "My First Mod";
+	}
+}`
+
 [[Images/CSLmod11.png]]
+***
+
 
 * Right click on the .csproj (here it is called Wiki) go to properties then Build Events copy and paste the following for the post build event: 
 
-_mkdir "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)"
+    `_mkdir "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)"
+     del "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)\$(TargetFileName)"
+     xcopy /y "$(TargetPath)" "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)"_`
 
-del "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)\$(TargetFileName)"
-
-xcopy /y "$(TargetPath)" "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)"_
-
-** IMPORTANT NOTE: ** Unfortunatly, the post build event sometimes won't work. In that case, copy (From C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\bin\Debug)  and paste (here C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\) the .dll (with the name of the project, here it is Wiki.dll)
+* **IMPORTANT NOTE**: Unfortunatly, the post build event sometimes won't work. In that case, **copy** 
+(From `C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\bin\Debug`)  
+and **paste** 
+(here `C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\`) the .dll (with the name of the project, here it is Wiki.dll)
 
 [[Images/CSLmod9.png]]
 
@@ -49,4 +68,4 @@ xcopy /y "$(TargetPath)" "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addo
 
 [[Images/CSLmod10.png]]
 
-* You can toggle the button On/Off to activate or desactivate the mod.
+* You can toggle the button On/Off to activate or desactivate the mod (our little mod does nothing yet).
