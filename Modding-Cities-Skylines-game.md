@@ -64,7 +64,7 @@ and **paste**
 
 [[Images/CSLmod9.png]]
 
-* **Open the game → Content manager → Mod (or Camera Script)**. If your mod does not appear, make sure you have copied the .dll to the good place, and restart the game. Your mod is likely to appear in "Camera Script" but when you will improve you mod it might change its location to "Mod".
+* **Open the game → Content manager → Mod (or Camera Script)**. If your mod does not appear, make sure you have copied the .dll to the good place, and restart the game. Your mod is likely to appear in "Camera Script" but when you will improve your mod it might change its location to "Mod".
 
 [[Images/CSLmod10.png]]
 
