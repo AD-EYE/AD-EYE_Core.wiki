@@ -10,12 +10,12 @@
 
 [[Images/CSLmod2.png]]
 
-* Give the project a name, the location should be here `C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods`. There should be a way to use the location of your choice but so far this method works. Do not forget to tick "Place solution and project in the same directory"
+* Give the project a name, the location should be here →`C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods`. There should be a way to use the location of your choice but so far this method works. Do not forget to tick "**Place solution and project in the same directory**"
 
 [[Images/CSLmod3.png]]
 
 ## Write a simple mod
-* First, you will a have to add reference to the project. Go to References --> Add Reference --> Browse
+* First, you will a have to add reference to the project. Go to **References → Add Reference → Browse**
 
 [[Images/CSLmod4.png]]
 
@@ -27,11 +27,11 @@
 
 [[Images/CSLmod6.png]]
 
-* After selecting the assemblies you want (in the picture above I have highlighted the most important ones) you can add them and tick them
+* After selecting the assemblies you want (in the picture above I have highlighted the most important ones) you can add them and tick them.
 
 [[Images/CSLmod7.png]]
 
-* We can now write a litte first mod: now you have a class called class1.cs, you can delete it. Right click on the .csproj -> Add -> New Item -> Class -> Give your class a name -> Click on Add.
+* We can now write a litte first mod: now you have a class called class1.cs, you can delete it. **Right click on the .csproj → Add → New Item → Class → Give your class a name (I have chosen MyFirstMod) → Click on Add**. 
 
 * Replace all you code with: 
 
@@ -58,13 +58,13 @@ namespace Wiki
      xcopy /y "$(TargetPath)" "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)"_`
 
 * **IMPORTANT NOTE**: Unfortunatly, the post build event sometimes won't work. In that case, **copy** 
-(From `C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\bin\Debug`)  
+(From →`C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\bin\Debug`)  
 and **paste** 
-(here `C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\`) the .dll (with the name of the project, here it is Wiki.dll)
+(here →`C:\Users\adeye\AppData\Local\Colossal Order\Cities_Skylines\Addons\Mods\Wiki\`) the .dll (with the name of the project, here it is Wiki.dll)
 
 [[Images/CSLmod9.png]]
 
-* Open the game -> Content manager -> Mod (or Camera Script) 
+* **Open the game → Content manager → Mod (or Camera Script)**. If your mod does not appear, make sure you have copied the .dll to the good place, and restart the game. Your mod is likely to appear in "Camera Script" but when you will improve you mod it might change its location to "Mod".
 
 [[Images/CSLmod10.png]]
 
