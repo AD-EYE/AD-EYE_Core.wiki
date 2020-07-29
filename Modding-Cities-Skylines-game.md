@@ -5,6 +5,7 @@
 * [For Mod Setup](https://skylines.paradoxwikis.com/Advanced_Mod_Setup)
 * [Modding Basic](https://skylines.paradoxwikis.com/Modding_Basics)
 * [ILSpy C# Decompiler](https://github.com/icsharpcode/ILSpy)
+* [Boformer's tutorials](https://community.simtropolis.com/forums/topic/73404-modding-tutorial-0-your-first-mod/) Very useful
 ## Visual Studio setup
 
 * Download Visual Studio 2019, choosing "Community". 
