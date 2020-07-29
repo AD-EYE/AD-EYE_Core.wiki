@@ -50,6 +50,7 @@ The parameters that need to be changed are
 
 | Message type | Array property | Maximum length |
 | :-: | :-: | :-: |
+| sensor_msgs/Image | Data | 2073600 |
 | sensor_msgs/Image | Encoding | 4 |
 | std_msgs/Float32MultiArray | Data | 57600 |
 
