@@ -25,7 +25,7 @@
 
 [Create a vector map](Create-a-vector-map)
 
-[Create map from real world data](Create-map-from-real-world-data)
+[Create map from OpenStreetMap](Create-map-from-OpenStreetMap)
 
 [Store static objects layer in a file](Store-static-grid-map-layer-in-file)
 
