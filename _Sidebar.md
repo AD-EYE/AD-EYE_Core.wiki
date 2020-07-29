@@ -53,7 +53,7 @@
 # Practical matters
 [Video creation](Video-creation)
 
-# OpenSCENARIO implementation with AD-EYE
+# OpenSCENARIO
 [Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)
 
 [Creating an OpenSCENARIO file](Creating-an-OpenSCENARIO-file-with-Variations)
