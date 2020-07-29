@@ -1,6 +1,4 @@
 
-# Installation
-
 ___
 ### Dual computer setup
 
