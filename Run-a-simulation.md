@@ -45,6 +45,14 @@ The result should be as follows:
 
 [[Images/Message_length_3.png]]
 
+
+The parameters that need to be changed are
+
+| Message type | Array property | Maximum length |
+| :-: | :-: | :-: |
+| sensor_msgs/Image | Encoding | 4 |
+| std_msgs/Float32MultiArray | Data | 57600 |
+
 ## Posible error 2: Error in the intensity block from the point cloud
 Sometimes, when the configuration of the point cloud sensor is modified, the block to output the intensity of the beans is generated in Simulink even if the output of the intensity was not selected in PreScan. In that case, the simulation will give an error. The way to solve this problem is to select again the intensity output in PreScan.
 
