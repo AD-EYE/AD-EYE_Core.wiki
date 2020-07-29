@@ -6,43 +6,10 @@
 
 [Software](Software)
 
-[Get Started](startup_tasks)
-
-# Version Control
 [Version control conventions](Version-Control)
 
-# Installation
+[Installation](Installation)
 
-### Windows
-
-[Install Matlab](Install-Matlab)
-
-[Install PreScan](Install-PreScan)
-
-[PreScan Code Generator](PreScan-Code-Generator)
-
-### Linux
-[Configure PC name and user](Configure-PC-name-and-user-account)
-
-[Install ROS Kinetic](Install-ROS-Kinetic)
-
-[Install CUDA and ssdCaffe](Install-CUDA-and-ssdCaffe)
-
-[Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)
-
-[Install VectorMapper](Install-VectorMapper)
-
-### One Computer Setup
-
-[One Computer Setup](One-Computer-Setup)
-
-### PX2
-
-[Install Autoware PX2](Install-Autoware-PX2)
-
-[AD-EYE on PX2](AD-EYE-on-PX2)
-
-[Hardware](Hardware)
 
 # Execution
 [Run a simulation](Run-a-simulation)
