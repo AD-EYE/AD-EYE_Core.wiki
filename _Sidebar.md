@@ -43,3 +43,6 @@
 ## Practical matters
 * [Video creation](Video-creation)
 * [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe)
+
+* [Extraction of 3d models from Cities Skylines](Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan)
+* [Modding Cities Skylines game](Modding-Cities-Skylines-game)
