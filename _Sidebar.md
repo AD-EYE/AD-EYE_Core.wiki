@@ -11,7 +11,12 @@
 ## Execution
 * [Run a simulation](Run-a-simulation)  
 * [Run a test automation experiment](Run-a-test-automation-experiment)  
-* [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe)
+* [Running the multiple experiments](Running-the-multiple-experiments-using-the-TA)  
+
+## OpenSCENARIO
+* [Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)  
+* [Creating an OpenSCENARIO file](Creating-an-OpenSCENARIO-file-with-Variations)  
+* [Function description](Function-Walkthrough)  
 
 ## Modifying the map
 * [Create a point cloud map](Create-a-point-cloud-map)  
@@ -37,9 +42,4 @@
 
 ## Practical matters
 * [Video creation](Video-creation)
-
-## OpenSCENARIO
-* [Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)  
-* [Creating an OpenSCENARIO file](Creating-an-OpenSCENARIO-file-with-Variations)  
-* [Running the multiple experiments](Running-the-multiple-experiments-using-the-TA)  
-* [Function description](Function-Walkthrough)  
+* [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe)
