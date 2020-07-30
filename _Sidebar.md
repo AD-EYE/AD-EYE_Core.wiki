@@ -1,19 +1,19 @@
-### Home
+## Home
 * [Home Page](home)
 
-### Info
+## Info
 * [Computers' remote access](Computers'-remote-access)  
 * [Software](Software)  
 * [Version control conventions](Version-Control)  
 * [Installation](Installation)
 
 
-### Execution
+## Execution
 * [Run a simulation](Run-a-simulation)  
 * [Run a test automation experiment](Run-a-test-automation-experiment)  
 * [Run OpenSCENARIO](Running-the-multiple-experiments-using-the-TA)  
 
-### OpenSCENARIO
+## OpenSCENARIO
 * [Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)  
 * [Creating an OpenSCENARIO file](Creating-an-OpenSCENARIO-file-with-Variations)  
 * [Function description](Function-Walkthrough)  
