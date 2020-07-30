@@ -20,10 +20,7 @@
 
 ## Modifying the map
 * [Create a point cloud map](Create-a-point-cloud-map)  
-* [Create a point cloud map from a rosbag](pointcloud_map_from_rosbag)  
 * [Create a vector map](Create-a-vector-map)  
-* [Create map from OpenStreetMap](Create-map-from-OpenStreetMap)  
-* [Store static objects layer in a file](Store-static-grid-map-layer-in-file)
 
 ## VectorMapper
 * [General Description](General-Description-VM)  
@@ -42,7 +39,10 @@
 
 ## Practical matters
 * [Video creation](Video-creation)
-* [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe)
+* [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe)  
+* [Create a point cloud map from a rosbag](pointcloud_map_from_rosbag)  
+* [Create map from OpenStreetMap](Create-map-from-OpenStreetMap)  
+* [Store static objects layer in a file](Store-static-grid-map-layer-in-file)
 * [Extraction of 3d models from Cities Skylines](Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan)  
 * [Modding Cities Skylines game](Modding-Cities-Skylines-game)  
 * [Add road to Pex file](Add-road-to-Pex-file)  
