@@ -11,7 +11,7 @@
 ## Execution
 * [Run a simulation](Run-a-simulation)  
 * [Run a test automation experiment](Run-a-test-automation-experiment)  
-* [Running the multiple experiments](Running-the-multiple-experiments-using-the-TA)  
+* [Running OpenSCENARIO](Running-the-multiple-experiments-using-the-TA)  
 
 ## OpenSCENARIO
 * [Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)  
