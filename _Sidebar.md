@@ -1,4 +1,4 @@
-## Home
+### Home
 * [Home Page](home)
 
 ## Info
@@ -11,7 +11,7 @@
 ## Execution
 * [Run a simulation](Run-a-simulation)  
 * [Run a test automation experiment](Run-a-test-automation-experiment)  
-* [Running OpenSCENARIO](Running-the-multiple-experiments-using-the-TA)  
+* [Run OpenSCENARIO](Running-the-multiple-experiments-using-the-TA)  
 
 ## OpenSCENARIO
 * [Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)  
@@ -30,7 +30,7 @@
 * [File by File Walkthrough](Files-Walkthrough)  
 * [How to use](Rules-to-apply-VM)
 
-# Deeper descriptions
+## Deeper descriptions
 * [General diagram](General-diagram)  
 * [Detection](Detection)  
 * [Behavior selector](Behavior-selector)  
