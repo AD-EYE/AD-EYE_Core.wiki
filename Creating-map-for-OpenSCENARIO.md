@@ -7,7 +7,7 @@ let them be visible in Simulink (see Wiki -> Execution-> Run a simulation ).
 
 * Open the simulink (.slx) file. Make sure that the name of the cameras of the ego vehicle are called CameraSensor_1_CM_Demux and CameraSensor_2_CM_Demux.
 
-* Change the ROS Message length accordingly  (see Wiki -> Execution-> Run a simulation).
+* Change the ROS Message length accordingly  (see Wiki -> Execution-> Run a simulation). To do this ROS blocks need to be in the Simulink model and active. They can be commented out afterwards.
 
 * Change the maximum simulation time to your preference.
 
