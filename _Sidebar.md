@@ -1,11 +1,11 @@
 ## Home
-[Home Page](home)
+* [Home Page](home)
 
 ## Info
-[Computers' remote access](Computers'-remote-access)  
-[Software](Software)  
-[Version control conventions](Version-Control)  
-[Installation](Installation)
+* [Computers' remote access](Computers'-remote-access)  
+* [Software](Software)  
+* [Version control conventions](Version-Control)  
+* [Installation](Installation)
 
 
 ## Execution
