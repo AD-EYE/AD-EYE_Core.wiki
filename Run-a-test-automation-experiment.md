@@ -17,7 +17,8 @@ To modify the parameters on the ROS side a set of launch files templates is used
 
 The templates are in `AD-EYE_Core/AD-EYE/ROS_Packages/src/AD-EYE/template_launch_files` while the modified templates are in `AD-EYE_Core/AD-EYE/ROS_Packages/src/AD-EYE/modified_launch_files`.
 
-managerFileLaunch
+The ROS side is launched using `AD-EYE_Core/AD-EYE/ROS_Packages/src/AD-EYE/sh/managerFileLaunch.sh` which starts the usual manager while setting the parameter `/test_automation` to true.
+
 
 ### Test automation parameters values
 
