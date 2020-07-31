@@ -45,4 +45,4 @@
 * [Store static objects layer in a file](Store-static-grid-map-layer-in-file)
 * [Extraction of 3d models from Cities Skylines](Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan)  
 * [Modding Cities Skylines game](Modding-Cities-Skylines-game)  
-* [Add road to Pex file](Add-road-to-Pex-file)  
+* [Add roads and actors to Pex file](Add-road-and-actors-to-Pex-file)  
