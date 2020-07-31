@@ -26,7 +26,7 @@ Current version on included sub-repo
 2019a
 
 ## PreScan
-2019.2
+2020.1
 
 ## SketchUp
 2019
