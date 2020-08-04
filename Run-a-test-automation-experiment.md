@@ -6,14 +6,18 @@ The test automation related files are contained `AD-EYE_Core/AD-EYE/TA/`.
 
 The concept of the test automation is to run multiple simulations in a automated way. Prescan allows test automation with or without rebuilding the Prescan experiment.
 
-The test automation with rebuild offer more maneuverability in the parameters to tune. Therefore, it is the one used. This allows to modify the parameters related to Prescan (such as sensors parameters for examples). Through Matlab code the Prescan experiment duplicated in another temporary folder. It is then rebuilt and the compilation sheet of the corresponding Simulink model  is regenerated. This process is done for each of the teat automation configuration (column in the TAOrder file).
+The test automation with rebuild offer more maneuverability in the parameters to tune and is therefore the one used. This allows to modify the parameters related to Prescan (such as sensors parameters for examples). Through Matlab code the Prescan experiment duplicated in another temporary folder. It is then rebuilt and the compilation sheet of the corresponding Simulink model  is regenerated. This process is done for each of the teat automation configuration (column in the TAOrder file).
 
 Simulink constants can be modified using Matlab code before running the Simulink experiment.
 
 
 ### Linux side
 
-To modify the parameters on the ROS side a set of launch files templates is used. In thoss templates each parameter points to a path on the ROS parameter server. From the Matlab side the wanted values are loaded on the ROS parameter server on the corresponding paths and then, the template files are modified to replace the path by the value pointed by that path.
+To modify the parameters on the ROS side a set of launch files templates is used. In those templates each parameter points to a path on the ROS parameter server. From the Matlab side (`TA.m`) the wanted values are loaded on the ROS parameter server on the corresponding paths and, then, the template files are modified to replace the path by the value pointed by that path (through `AD-EYE_Core/AD-EYE/ROS_Packages/src/AD-EYE/sh/launchTemplateModifier.sh`).
+
+The templates are in `AD-EYE_Core/AD-EYE/ROS_Packages/src/AD-EYE/template_launch_files` while the modified templates are in `AD-EYE_Core/AD-EYE/ROS_Packages/src/AD-EYE/modified_launch_files`.
+
+The ROS side is launched using `AD-EYE_Core/AD-EYE/ROS_Packages/src/AD-EYE/sh/managerFileLaunch.sh` which starts the usual manager while setting the parameter `/test_automation` to true.
 
 
 ### Test automation parameters values

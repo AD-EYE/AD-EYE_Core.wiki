@@ -14,10 +14,8 @@ Switch to dev branch
 Create a new branch for your needs   
 2. git checkout -b <new-branch-name>
 Work on the branch
-3.
-push branch upstream when ready  
-4.
-merge changes to dev by setting a pull request  
+3. push branch upstream when ready  
+4. merge changes to dev by setting a pull request  
 
 
 ### Branch protection

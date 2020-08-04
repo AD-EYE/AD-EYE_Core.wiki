@@ -1,6 +1,7 @@
 # Execution
 
 Modify the variable **PEX_FILE_LOCATION** in the file **main.py** in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the pex file that should be transformed into a vector map.
+Set the variable **OnlyVisualisation** on **False**.
 
 `cd ~/AD-EYE_Core/Pex_Data_Extraction/pex2csv` (if AD-EYE_Core is in the home directory)
 
@@ -9,6 +10,15 @@ Modify the variable **PEX_FILE_LOCATION** in the file **main.py** in `AD-EYE_Cor
 A window should pop up and show the generated map. Check that the map is coherent. If not, there might be some vector mapping rules that werre not respected (see this [page](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Rules-to-apply-VM)).
 
 If everything is good the vector maps files are in `AD-EYE_Core/Pex_Data_Extraction/pex2csv/csv` and should be moved to `/AD-EYE_Core/AD-EYE/Experiments/name_of_the_map/Vector_Map_Files`.
+
+# Visualisation of an existing vector map 
+
+Modify the variable **VECTORMAP_FILES_FOLDER** in the file **main.py** in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the folder where the vector map you want to visualized is stored.
+Set the variable **OnlyVisualisation** on **True**.
+
+`cd ~/AD-EYE_Core/Pex_Data_Extraction/pex2csv` (if AD-EYE_Core is in the home directory)
+
+`python3 main.py`
 
 # Documentation     
 Run the following commands to generate the documentation:
