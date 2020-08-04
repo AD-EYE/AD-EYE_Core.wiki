@@ -75,4 +75,35 @@ and **paste**
 
 [[Images/CSLmod10.png]]
 
+
+
 * You can toggle the button On/Off to activate or desactivate the mod (our little mod does nothing yet).
+
+# Using ModTools for reverse engineering 
+* ModTools is a Mod for Cities: Skylines [Steam ModTools: For more info](https://steamcommunity.com/sharedfiles/filedetails/?id=450877484)
+
+* By clicking the arrow on top right corner, the objects explorer will be enabled. By hoovering with your mouse on an object you can see its ID and the asset name. It can be for cars, buildings, roads, pedestrians...
+
+[[Images/CSLmodtool1.png]]
+
+[[Images/CSLmodtool2.png]]
+
+* When hoovering on a car, you can open the scene explorer by clicking on the left mouse button. It will open you all information related to the selected car for instance: his ID, his location, his velocity, the current path ID and many more.You can also see the "path" of the selected vehicle at the top of the window, it is important when coding because it shows you from where you can access to selected objects. 
+
+[[Images/CSLmodtool3.png]]
+
+* Clicking on the road will also open the scene explorer. From there you can have access to the "path",  you can see that it is the class "NetManager" that deals with the roads. This road is surrounded by nodes, you can then have access to the IDs of those nodes. In addition, you will also have access to the left and right roads (if its exists).
+
+[[Images/CSLmodtool4.png]]
+
+[[Images/CSLmodtool5.png]]
+
+* By clicking on the nodes, you will also have access to the node's information:
+
+[[Images/CSLmodtool6.png]]
+
+* If we go back to the vehicles scene explorer, you can find something called Path. At the right there is a button called "Show path unit" and if you click on it this will appear (see below). A path is composed of 12 positions (road segments). When we are at the end of the path, an other path is attributed to the vehicle.
+
+[[Images/CSLmodtool7.png]]
+
+
