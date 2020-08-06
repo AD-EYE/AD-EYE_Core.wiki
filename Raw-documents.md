@@ -10,7 +10,6 @@
 |[Cost_Calculation_Flowchart.vsdx](files/4.Cost_Calculation_Flowchart.vsdx)|
 |[Git_diagram.vsdx](files/5.Git_diagram.vsdx)|
 |[Camera_matrix.xlsx](files/Camera_matrix.xlsx)|
-|[Colors.docx](files/Colors.docx)|
 |[EntryLane.pptx](files/EntryLane.pptx)|
 |[List_of_monitoring_topics.xlsx](files/List_of_monitoring_topics.xlsx)|
 |[List_of_parameters_from_matlab.xlsx](files/List_of_parameters_from_matlab.xlsx)|
