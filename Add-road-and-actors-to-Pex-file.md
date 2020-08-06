@@ -12,7 +12,7 @@ On the Matlab file `add_nameoftheroad` change information of the road like you w
 # Information neceessary to put correctly on Pex file
 ## Bezier road
 
-[[Images/Bezier_Road.PNG]]
+[[Images/BezierRoad.PNG]]
 
  To add bezier road you need: 
 * position of the road (coordinate x1 y1 z1 on the picture) [meter]
