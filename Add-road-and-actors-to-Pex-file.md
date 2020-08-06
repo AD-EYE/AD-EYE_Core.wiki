@@ -12,22 +12,32 @@ On the Matlab file `add_nameoftheroad` change information of the road like you w
 # Information neceessary to put correctly on Pex file
 ## Bezier road
 
-[[Images/Bezier_road.PNG]]
+[[Images/Bezier_Road.PNG]]
+
  To add bezier road you need: 
 * position of the road (coordinate x1 y1 z1 on the picture) [meter]
 * orientation of the road (angle between x axis of the road and x axis of the map) [radian]
 * relative heading of the road (correspond to the angle α on the picture) [degree]
-* difference between end and start coordinate of the raod (corresponding to ΔX, Δy and Δz on the picture)
+* difference between end and start coordinate of the raod (corresponding to ΔX, Δy and Δz on the picture) [meter]
+
+## Flex road
+
+To add flex road you need:
+* position of the road (coordinate x1 y1 z1 on the picture) [meter]
+* orientation of the road (angle between x axis of the road and x axis of the map) [radian]
+* relative heading of the road (correspond to the angle α on the picture) [degree]
+* characteristics of turns: position [meter], entry tension [meter], exit tension [meter], heading [degree]. 
 
 ## X and Y crossing
 
-[[Images/X_Y_crossing.PNG]]
+[[Images/X_crossing.PNG]]  [[Images/Y_crossing.PNG]]
 
 to add X or Y crossing you need:
 
 * position of the road (coordinates x1 y1 z1 on the picture) [meter]
 * orientation of the road (angle between x axis of the road and x axis of the map) [radian]
 * type of the road i.e. 'Y' or 'X'
+* angle between x axis of the road and the branch for all branches. (a, b, c, d on the picture) [degree]
 
 ## Roundabout
 
@@ -36,6 +46,7 @@ to add X or Y crossing you need:
 To add roundabout you need:
 * position of the road (coordinates x1 y1 z1 on the picture) [meter]
 * orientation of the road (angle between x axis of the road and x axis of the map) [radian]
+* angle between x axis of the road and the branch for all branches. (a,b,c,d on the picture) [degree]
 
 ## actors
 
@@ -43,3 +54,15 @@ to add actors you need:
 * type of actor. For exemple, 'car' or 'tree'
 * position of the actor [meter]
 * orientation of the actor if it is not a tree
+
+# possible errors and important information
+
+## Prescan visualisation
+
+Matlab codes don't permit to update the visualisation in Prescan. If you has open the experiment before run the script, you need to close it and open again. After, build the map. 
+
+## possible errors
+
+[[Images/2_same_id.PNG]]
+
+When you build the map, it is possible an index error appear, like in the picture. To fix that, you need to click on autofix numerical id's. Then build again. 
