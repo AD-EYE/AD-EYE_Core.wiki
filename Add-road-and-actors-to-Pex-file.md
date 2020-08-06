@@ -8,7 +8,38 @@ You also need to have Matlab files `xml2struct` and `strcut2xml` on this folder.
 You need to have a template experiment. The variable `pathToTemplatePex = ['C:\Users\adeye\Desktop\real_world_data\TemplatePexFile\TemplatePexFile.pex'];` at the end of the Matlab file `add_nameoftheroad`need to have the good path to the template experiment. The template pex file must contain the road or the actor, you would like to add on your experiment.
 
 On the Matlab file `add_nameoftheroad` change information of the road like you would. For example, you can change orientation and position of the road.
-# Information neceessary to put correctly
+
+# Information neceessary to put correctly on Pex file
 ## Bezier road
 
+[[Images/Bezier_road.PNG]]
+ To add bezier road you need: 
+* position of the road (coordinate x1 y1 z1 on the picture) [meter]
+* orientation of the road (angle between x axis of the road and x axis of the map) [radian]
+* relative heading of the road (correspond to the angle α on the picture) [degree]
+* difference between end and start coordinate of the raod (corresponding to ΔX, Δy and Δz on the picture)
 
+## X and Y crossing
+
+[[Images/X_Y_crossing.PNG]]
+
+to add X or Y crossing you need:
+
+* position of the road (coordinates x1 y1 z1 on the picture) [meter]
+* orientation of the road (angle between x axis of the road and x axis of the map) [radian]
+* type of the road i.e. 'Y' or 'X'
+
+## Roundabout
+
+[[Images/roundabout.PNG]]
+
+To add roundabout you need:
+* position of the road (coordinates x1 y1 z1 on the picture) [meter]
+* orientation of the road (angle between x axis of the road and x axis of the map) [radian]
+
+## actors
+
+to add actors you need:
+* type of actor. For exemple, 'car' or 'tree'
+* position of the actor [meter]
+* orientation of the actor if it is not a tree
