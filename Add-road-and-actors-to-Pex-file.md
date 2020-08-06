@@ -22,10 +22,13 @@ On the Matlab file `add_nameoftheroad` change information of the road like you w
 
 ## Flex road
 
+[[Images/FlexRoad.PNG]]
+
 To add flex road you need:
 * position of the road (coordinate x1 y1 z1 on the picture) [meter]
 * orientation of the road (angle between x axis of the road and x axis of the map) [radian]
 * relative heading of the road (correspond to the angle α on the picture) [degree]
+* difference between end and start coordinate of the raod (corresponding to ΔX, Δy and Δz on the picture) [meter]
 * characteristics of turns: position [meter], entry tension [meter], exit tension [meter], heading [degree]. 
 
 ## X and Y crossing
