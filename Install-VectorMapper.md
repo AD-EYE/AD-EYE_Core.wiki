@@ -38,8 +38,9 @@ If the folder is not there and the execution of main.py end with an error then t
 
 Support for traffic lights is not visible in the vector map plot that follows its creation. However, the file signaldata.csv should not be empty as W01_base_map contains traffic lights. If it is, it might be that a Prescan update changed how traffic lights are defined in the pex files. In that case, the vector mapper's code needs to be updated accordingly.
 
----
 
+<!---
+---
 ## Linux dependencies OLD
 
     sudo apt install python3-pip
@@ -53,7 +54,7 @@ Support for traffic lights is not visible in the vector map plot that follows it
     python3.6 -m pip install matplotlib
     python3.6 -m pip install sphinx
     sudo apt-get install python3.6-tk
-
+-->
 
 ***
 ##### Back to the overview: [Installation](Installation)
