@@ -5,5 +5,5 @@ The experiment folder prompted by PreScan is AD-EYE_Core\AD-EYE\Experiments.
 License server: 26000@licensa.iip.kth.se
 
 
-___
-##### Next step: [PreScan Code Generator](PreScan-Code-Generator)
+***
+##### Next step: [PreScan Code Generator](PreScan-Code-Generator)<br/>Back to the overview: [Installation](Installation)
