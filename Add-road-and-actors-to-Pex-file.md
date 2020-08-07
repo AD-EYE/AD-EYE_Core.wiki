@@ -1,6 +1,6 @@
-# process to add road or actor on the Pex file
+# Process to add road or actor on the Pex file
 
-create a new experiment with Prescan or use existing one.
+Create a new experiment with Prescan or use existing one.
 
 Copy Matlab files `add_nametoadd` and `writenametoaddToPexFile` where nametoadd is the name of the road or actor you would like to add, like BezierRoad. Paste in on the same folder than your experiment. 
 You also need to have Matlab files `xml2struct` and `strcut2xml` on this folder. 
@@ -19,6 +19,7 @@ On the Matlab file `add_nameoftheroad` change information of the road like you w
 * orientation of the road (angle between x axis of the road and x axis of the map) [radian]
 * relative heading of the road (correspond to the angle α on the picture) [degree]
 * difference between end and start coordinate of the raod (corresponding to ΔX, Δy and Δz on the picture) [meter]
+* Entry tension and exit tension [meter]
 
 ## Flex road
 
@@ -35,7 +36,7 @@ To add flex road you need:
 
 [[Images/X_crossing.PNG]]  [[Images/Y_crossing.PNG]]
 
-to add X or Y crossing you need:
+To add X or Y crossing you need:
 
 * position of the road (coordinates x1 y1 z1 on the picture) [meter]
 * orientation of the road (angle between x axis of the road and x axis of the map) [radian]
@@ -51,20 +52,20 @@ To add roundabout you need:
 * orientation of the road (angle between x axis of the road and x axis of the map) [radian]
 * angle between x axis of the road and the branch for all branches. (a,b,c,d on the picture) [degree]
 
-## actors
+## Actors
 
-to add actors you need:
+To add actors you need:
 * type of actor. For exemple, 'car' or 'tree'
 * position of the actor [meter]
 * orientation of the actor if it is not a tree
 
-# possible errors and important information
+# Possible errors and important information
 
 ## Prescan visualisation
 
 Matlab codes don't permit to update the visualisation in Prescan. If you has open the experiment before run the script, you need to close it and open again. After, build the map. 
 
-## possible errors
+## Possible errors
 
 [[Images/2_same_id.PNG]]
 
