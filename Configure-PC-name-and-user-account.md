@@ -30,3 +30,6 @@ Creating a new user can be achieved through the GUI. Press the super key and loo
 Click unlock and add an administrator account. Put a password by clicking on _account disabled_. Ubuntu might want an elaborate password. It can later be changed using the command ``sudo passwd adeye``.
 
 [[Images/User_accounts2.png]]
+
+***
+##### Next step: [Install ROS Kinetic](Install-ROS-Kinetic)<br/>Back to the overview: [Installation](Installation)
