@@ -23,5 +23,4 @@ mklink C:\Users\adeye\Documents\MATLAB\adeye_lib.slx C:\Users\adeye\AD-EYE_Core\
 ```
 
 ***
-**Next step: [Install PreScan](Install-PreScan)**  
-**Back to the overview: [Installation](Installation)**
+##### Next step: [Install PreScan](Install-PreScan)<br/>Back to the overview: [Installation](Installation)
