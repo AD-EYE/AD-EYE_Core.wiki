@@ -31,3 +31,6 @@ Games and Graphics
 SDKs, libraries, and frameworks
 * 	Graphics Tools Windows 8.1 SDK (optional, outdated?)
 * 	Windows 10 SDK(10.0.177763.0)
+
+***
+##### Back to the overview: [Installation](Installation)
