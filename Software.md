@@ -20,10 +20,8 @@ The latest combination of versions that have been tested together.
 ## SketchUp
 
 
-Login:
-
-    naveenm@kth.se
-    Mechatronics1!
+    Username: naveenm@kth.se
+    Password:  Mechatronics1!
 
 ## Cities skylines: steam account
 
