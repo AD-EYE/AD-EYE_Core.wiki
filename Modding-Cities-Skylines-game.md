@@ -16,7 +16,7 @@
 ## Visual Studio setup
 
 * Download Visual Studio 2019, choosing "Community". 
-* You will have to open the "Visual Studio Installer" then. Select **.NET desktop development** and then select the **.NET Framework** of your choice.
+* Open the "Visual Studio Installer" then. Select **.NET desktop development** and then select the **.NET Framework** of your choice.
 
 [[Images/CSLmod1.png]]
 
@@ -29,11 +29,11 @@
 [[Images/CSLmod3.png]]
 
 ## Write a simple mod
-* First, you will a have to add reference to the project. Go to **References → Add Reference → Browse**
+* First, the reference have to be added to the project. Go to **References → Add Reference → Browse**
 
 [[Images/CSLmod4.png]]
 
-`C:\Program Files (x86)\Steam\steamapps\workshop\content\255710\530771650` (for PrefabHook - it is a game mod that you have to subscribe for if you want to use it for your mods)
+`C:\Program Files (x86)\Steam\steamapps\workshop\content\255710\530771650` (for PrefabHook - it is a game mod needed to make the mod working)
 
 [[Images/CSLmod5.png]]
 
@@ -41,13 +41,13 @@
 
 [[Images/CSLmod6.png]]
 
-* After selecting the assemblies you want (in the picture above I have highlighted the most important ones) you can add them and tick them.
+* After selecting the assemblies (in the picture above the most important ones are highlighted ) add them and tick them.
 
 [[Images/CSLmod7.png]]
 
-* We can now write a litte first mod: now you have a class called class1.cs, you can delete it. **Right click on the .csproj → Add → New Item → Class → Give your class a name (I have chosen MyFirstMod) → Click on Add**. 
+* We can now write a litte first mod: There is a class called class1.cs, delete it (or rename it). **Right click on the .csproj → Add → New Item → Class → Give your class a name (for instance "MyFirstMod") → Click on Add**. 
 
-* Replace all you code with: 
+* Replace all the code with: 
 
 ***
 `using System;                                                                                                                                      
@@ -78,28 +78,28 @@ and **paste**
 
 [[Images/CSLmod9.png]]
 
-* **Open the game → Content manager → Mod (or Camera Script)**. If your mod does not appear, make sure you have copied the .dll to the good place, and restart the game. Your mod is likely to appear in "Camera Script" but when you will improve your mod it might change its location to "Mod".
+* **Open the game → Content manager → Mod (or Camera Script)**. If the mod does not appear, make sure you have copied the .dll to the good place, and restart the game. The mod is likely to appear in "Camera Script" but when some improvement will be made, the mod might change its location to "Mod".
 
 [[Images/CSLmod10.png]]
 
 
 
-* You can toggle the button On/Off to activate or desactivate the mod (our little mod does nothing yet).
+* Toggle the button On/Off to activate or desactivate the mod (the mod does nothing yet).
 
 # Using ModTools for reverse engineering 
 * ModTools is a Mod for Cities: Skylines [Steam ModTools: For more info](https://steamcommunity.com/sharedfiles/filedetails/?id=450877484)
 
-* By clicking the arrow on top right corner, the objects explorer will be enabled. By hoovering with your mouse on an object you can see its ID and the asset name. It can be for cars, buildings, roads, pedestrians...
+* By clicking the arrow on top right corner, the objects explorer will be enabled. By hoovering with the mouse on an object, its ID and asset name can be seen. It works for cars, buildings, roads, pedestrians...
 
 [[Images/CSLmodtool1.png]]
 
 [[Images/CSLmodtool2.png]]
 
-* When hoovering on a car, you can open the scene explorer by clicking on the left mouse button. It will open you all information related to the selected car for instance: his ID, his location, his velocity, the current path ID and many more.You can also see the "path" of the selected vehicle at the top of the window, it is important when coding because it shows you from where you can access to selected objects. 
+* When hoovering on a car, open the scene explorer by clicking on the left mouse button. It will open all information related to the selected car for instance: his ID, his location, his velocity, the current path ID and many more.The "path" of the selected vehicle appears at the top of the window, it is important when coding because it shows from where the selected objects can be accessed (the class name for instance, for vehicles it will be VehicleManager). 
 
 [[Images/CSLmodtool3.png]]
 
-* Clicking on the road will also open the scene explorer. From there you can have access to the "path",  you can see that it is the class "NetManager" that deals with the roads. This road is surrounded by nodes, you can then have access to the IDs of those nodes. In addition, you will also have access to the left and right roads (if its exists).
+* Clicking on the road will also open the scene explorer. From there it is possible to have access to the "path",  the class is called "NetManager",it deals with the roads. This road is surrounded by nodes, it is possible to have access to the IDs of those nodes. In addition, the left and right roads can be accessible (if they are existing).
 
 [[Images/CSLmodtool4.png]]
 
@@ -109,7 +109,7 @@ and **paste**
 
 [[Images/CSLmodtool6.png]]
 
-* If we go back to the vehicles scene explorer, you can find something called Path. At the right there is a button called "Show path unit" and if you click on it this will appear (see below). A path is composed of 12 positions (road segments). When we are at the end of the path, an other path is attributed to the vehicle.
+* If we go back to the vehicles scene explorer, one can find something called Path. At the right there is a button called "Show path unit" and clicking on it will show you the following (see below). A path is composed of 12 positions (road segments). When we are at the end of the path, an other path is attributed to the vehicle.
 
 [[Images/CSLmodtool7.png]]
 
