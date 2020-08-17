@@ -17,7 +17,7 @@ On the Matlab file `add_nameoftheroad` change information of the road like you w
  To add bezier road you need: 
 * position of the road (coordinate x1 y1 z1 on the picture) [meter]
 * orientation of the road (angle between x axis of the road and x axis of the map) [radian]
-* relative heading of the road (correspond to the angle α on the picture) [degree]
+* relative heading of the road (correspond to the angle α on the picture) [radian]
 * difference between end and start coordinate of the raod (corresponding to ΔX, Δy and Δz on the picture) [meter]
 * Entry tension and exit tension [meter]
 
@@ -30,7 +30,7 @@ To add flex road you need:
 * orientation of the road (angle between x axis of the road and x axis of the map) [radian]
 * relative heading of the road (correspond to the angle α on the picture) [degree]
 * difference between end and start coordinate of the raod (corresponding to ΔX, Δy and Δz on the picture) [meter]
-* characteristics of turns: position [meter], entry tension [meter], exit tension [meter], heading [degree]. 
+* characteristics of turns: position [meter], entry tension [meter], exit tension [meter], heading [radian]. 
 
 ## X and Y crossing
 
@@ -41,7 +41,7 @@ To add X or Y crossing you need:
 * position of the road (coordinates x1 y1 z1 on the picture) [meter]
 * orientation of the road (angle between x axis of the road and x axis of the map) [radian]
 * type of the road i.e. 'Y' or 'X'
-* angle between x axis of the road and the branch for all branches. (a, b, c, d on the picture) [degree]
+* angle between x axis of the road and the branch for all branches. (a, b, c, d on the picture) [radian]
 
 ## Roundabout
 
@@ -50,7 +50,7 @@ To add X or Y crossing you need:
 To add roundabout you need:
 * position of the road (coordinates x1 y1 z1 on the picture) [meter]
 * orientation of the road (angle between x axis of the road and x axis of the map) [radian]
-* angle between x axis of the road and the branch for all branches. (a,b,c,d on the picture) [degree]
+* angle between x axis of the road and the branch for all branches. (a,b,c,d on the picture) [radian]
 
 ## Actors
 
