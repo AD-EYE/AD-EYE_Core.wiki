@@ -270,9 +270,9 @@ If the computer does not start after but hangs with an underscore in the top lef
 
 To solve this issue restart the computer and choose the advanced Ubuntu options on the Grub menu and select the first recovery mode option. In the recovery menu select root. Having now access to the command line, remove all nvidia packages using:
 
-`# apt-get get remove --purge nvidia*`.
+`apt-get remove --purge nvidia*`.
 
-Rebooting should now work. Type  `# reboot`.
+Rebooting should now work. Type  `reboot`.
 No graphics driver are installed anymore so install the driver corresponding to the Kernel version (see next part to find the Kernel version).
 
 #### Finding nvidia versions after solving the unable to boot issue
