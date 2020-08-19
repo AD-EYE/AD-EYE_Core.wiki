@@ -20,3 +20,13 @@
 
 You can get additional information about how to change a scenario here : https://www.asam.net/index.php?eID=dumpFile&t=f&f=3496&token=df4fdaf41a8463e585495001cc3db3298b57d426#_scenario_creation 
 
+
+## Values impacting the test automation parameters
+
+Some parameters can be specified in the OpenScenario file but will only generate Excel table that are configuration of the test automation (stored in `AD-EYE/TA/Configurations`). Refer to KTH_pedestrian_autowareRain.xosc for an example.
+
+| Parameter | Representation |
+| -- | -- |
+| speed | {start,step,end} |
+| rain intensity | {value,value,...} |
+| reflectivity | {start,step,end} |
