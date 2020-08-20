@@ -32,4 +32,34 @@ gui.js - Connection with ros, subscribing and publishing to ros topics for ros m
 gui.html - Displaying card with various topics.  
 gui.css - Styling the buttons and webpage.  
 
- 
+**Subscribe to a topic :** 
+
+```
+var vel_listener = new ROSLIB.Topic({
+                      ros : ros,
+                      name : '/vehicle_cmd',
+                      messageType : 'autoware_msgs/VehicleCmd'
+                    });
+                    //subscribing to the topic
+                    vel_listener.subscribe(function(message) {
+                      --------------------
+                      ---------------------
+                      ---------------------
+                     });
+```
+
+**Publish a topic :** 
+
+```
+var faultToggleOn = new ROSLIB.Topic({
+                         ros : ros,
+                         name : '/fault',
+                         messageType : 'std_msgs/Int32'
+                       });
+
+                      var fautOn = new ROSLIB.Message({
+                         data : 1
+                       });
+                    faultToggleOn.publish(faultOn);
+```
+
