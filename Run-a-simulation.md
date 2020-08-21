@@ -1,10 +1,10 @@
-# Linux computer
+## Linux computer
 
 Execute the manager launcher:
 
 `roslaunch adeye manager_simulation.launch`
 
-# Simulation computer
+## Simulation computer
 After finishing the scenario in PreScan, the model has to be built:
 
 [[Images/PreScan_Build.png]]
