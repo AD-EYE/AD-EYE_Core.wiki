@@ -5,7 +5,7 @@ In a new terminal
 ```
 rosbridge_websocket node will start on the terminal:  
 ```
-[INFO] [1561100304.196110]: Rosbridge WebSocket server started on port 9090 
+[INFO] [15611647574.1365610]: Rosbridge WebSocket server started on port 9090 
 ```
 
 **Launch the web video server:**  
