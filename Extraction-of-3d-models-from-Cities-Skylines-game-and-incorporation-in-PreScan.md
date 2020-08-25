@@ -1,3 +1,14 @@
+# Summary
+
+* [Extraction 3D models](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan#extracting-3d-models)
+  * [Directly from Cities: Skylines game](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan#directly-from-cities-skylines-game)
+  * [With Asset Studio](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan#with-asset-studio)
+  * [Adding texture in Blender](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan#adding-textures-in-blender)
+* [Importing in PreScan ](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan#importing-on-prescan)
+  * [Model Preparation Tool](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan#with-the-model-preparation-tool)
+  * [With User Library Elements Wizards (recommended)](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan#with-user-library-elements-wizards)
+
+
 # Extracting 3D models
 
 ## Directly from Cities: Skylines game
