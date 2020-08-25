@@ -76,7 +76,7 @@ You can skip the UV editing, in our case the mesh will always be correctly appli
 * Once done you can export **the COLLADA (.dae)** format in order to import it on Prescan
 
 # Importing on PreScan
-
+## With the Model Preparation Tool
 * Open the “Model Preparation Tool”.
 [[Images/prescan_open.png]] 
 * Go to File → New.
@@ -95,8 +95,15 @@ It is recommanded to do the following structure folder.
 
 Note: Once the model saved, PreScan has to be launched again to take into account the new models.
 
+## With User Library Elements Wizards
+* This is a most straightforward method to add 3D models.
+* Open PreScan → Tools → User Library Elements Wizards a window will open. From there, folders can be added or removed. When a a folder is selected, an element can be added to it.
+ 
+[[Images/PreScan_UserLibrary1.PNG]] 
 
+* Then, browse to the 3D model and click next to every step, unless some modifications is needed.
 
+[[Images/PreScan_UserLibrary2.PNG]]
 
 
 
