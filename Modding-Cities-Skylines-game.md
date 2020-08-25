@@ -113,4 +113,20 @@ and **paste**
 
 [[Images/CSLmodtool7.png]]
 
+# Parameters for data collection
+* There are four parameters displayed here:
 
+
+[[Images/CSLangle.png]]
+
+* The opening angle will ignore everything that is not in front of the vehicle, see the angle below:
+
+[[Images/CSLAngle1.png]]
+
+* The "Angle moving forward" will ignore the vehicles going the same way that the vehicle collecting data. 
+
+[[Images/CSLAngle2.png]]
+
+The "Angle moving backward" will ignore the vehicles going the same way but in the other direction that the vehicle collecting data. 
+
+[[Images/CSLAngle3b.png]]
