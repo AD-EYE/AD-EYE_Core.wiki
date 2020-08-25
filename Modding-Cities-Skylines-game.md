@@ -4,6 +4,7 @@
   * [Visual Studio Setup](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Modding-Cities-Skylines-game#visual-studio-setup)
   * [Write a simple Mod](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Modding-Cities-Skylines-game#write-a-simple-mod)
 * [Using ModTools for reverse engineering](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Modding-Cities-Skylines-game#using-modtools-for-reverse-engineering)
+* [Parameters for data collection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Modding-Cities-Skylines-game#parameters-for-data-collection)
 
 # Get started
 ## Useful links
