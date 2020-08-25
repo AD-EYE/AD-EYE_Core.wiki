@@ -127,6 +127,8 @@ and **paste**
 
 [[Images/CSLAngle2.png]]
 
-The "Angle moving backward" will ignore the vehicles going the same way but in the other direction that the vehicle collecting data. 
+* The "Angle moving backward" will ignore the vehicles going the same way but in the other direction that the vehicle collecting data. 
 
 [[Images/CSLAngle3b.png]]
+
+* And the distance from the vehicle.
