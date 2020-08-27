@@ -21,7 +21,7 @@ ___
 * [One Computer Setup](One-Computer-Setup)
 
 ___
-### PX2
+### Nvidia Drive PX2
 
 * [Install Autoware PX2](Install-Autoware-PX2)  
 * [AD-EYE on PX2](AD-EYE-on-PX2)  
