@@ -1,6 +1,6 @@
 
 ___
-### Dual computer setup
+## Dual computer setup
 
 #### Windows
 
@@ -16,12 +16,12 @@ ___
 * [Install VectorMapper](Install-VectorMapper)
 
 ___
-### One Computer Setup
+## One Computer Setup
 
 * [One Computer Setup](One-Computer-Setup)
 
 ___
-### Nvidia Drive PX2
+## Nvidia Drive PX2
 
 * [Install Autoware PX2](Install-Autoware-PX2)  
 * [AD-EYE on PX2](AD-EYE-on-PX2)  
