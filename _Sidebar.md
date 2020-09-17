@@ -4,6 +4,7 @@
 ## Info
 * [Computers' remote access](Computers'-remote-access)  
 * [Software](Software)  
+* [Conventions](Conventions)  
 * [Version control conventions](Version-Control)  
 * [Installation](Installation)
 
