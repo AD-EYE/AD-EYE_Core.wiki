@@ -13,7 +13,7 @@ Matlab version should be **2019a or lower** to be compatible with Prescan 2020.1
 * Signal processing toolbox
 * Simulink coder
 
-## List of Add-ons that can be installed from the Add-ons Explorer:
+## List of Add-ons that can be installed from the Add-ons Explorer (after installation):
 * MinGW-w64
 
 ## Create a symlink to the AD-EYE Simulnk library:
