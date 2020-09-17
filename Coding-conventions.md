@@ -2,7 +2,36 @@ In order to have a coherent codebase despite a large number of people working on
 
 ## Folder conventions
 
-For experiments everything should be in `AD-EYE_Core/AD-EYE/Experiments`
+For experiments everything should be in `AD-EYE_Core/AD-EYE/Experiments` as in the following example.
+The two important points are the **folder naming and structure** and the **Prescan experiment names**.
+
+```bash
+W01_Base_Map
+├── Mapping
+│   ├── W01_Base_Map_cs_hws.mat
+│   ├── W01_Base_Map_cs.slx
+│   ├── W01_Base_Map_cs.slxc
+│   └── W01_Base_Map.pex
+├── Pointcloud_Files
+│   ├── pcd10220632.pcd
+│   ├── pcd10225742.pcd
+├── Simulation
+│   ├── W01_Base_Map_cs_hws.mat
+│   ├── W01_Base_Map_cs.slx
+│   ├── W01_Base_Map_cs.slxc
+│   └── W01_Base_Map.pex
+└── Vector_Map_Files
+    ├── dtlane.csv
+    ├── lane.csv
+    ├── line.csv
+    ├── node.csv
+    ├── point.csv
+    ├── roadedge.csv
+    ├── signaldata.csv
+    ├── stopline.csv
+    ├── vector.csv
+    └── whiteline.csv
+```
 
 ## Coding conventions
 
