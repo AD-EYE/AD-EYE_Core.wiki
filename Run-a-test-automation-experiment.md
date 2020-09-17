@@ -54,7 +54,7 @@ Once test automation has been activated a label must be added. Right click on an
 
 # Running a test automation scenario
 
-SSH needs to be enabled on the Ubuntu computer. This can be done using the command `sudo service ssh start` (if this command does not work a package for SSH must be installed).
+SSH needs to be enabled on the Ubuntu computer. This can be done using the command `sudo service ssh start` (if this command does not work a package for SSH must be installed: `sudo apt-get install openssh-server`).
 
 The test automation can then be ran by running the TA matlab code file located in `AD-EYE_Core/AD-EYE/TA/`.
 
