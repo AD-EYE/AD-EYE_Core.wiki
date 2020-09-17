@@ -1,5 +1,5 @@
 
-### Booking rules
+## Booking rules
 
 Prior to any usage please book the computer on: https://www.clustermarket.com/
 
@@ -9,7 +9,7 @@ Prior to any usage please book the computer on: https://www.clustermarket.com/
 ##### If you need a double pc:
 - take preferably adeye05 or adeye06
 
-### Using Teamviewer:
+## Using Teamviewer:
 
 |  Computer name | Operating system  | Teamviewer ID  |
 |---|---|---|
@@ -19,6 +19,5 @@ Prior to any usage please book the computer on: https://www.clustermarket.com/
 | adeye06  | Ubuntu  | 1582648652 |
 |   | Windows (virtual machine)  | 1798595751 |
 
-password: adeyeTeam
-
-user password: adeye
+- password: adeyeTeam
+- user password: adeye
