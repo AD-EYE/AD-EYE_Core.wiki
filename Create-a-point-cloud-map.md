@@ -8,7 +8,7 @@ It only contains the ego vehicle mounting the point cloud sensors that have **th
 
 [[Images/Point_cloud_1.png]]
 
-The path should be cover as much of the map as possible. Overlaps are not an issue but unnecessarily make the point cloud map bigger. The frequency of the simulation and the speed of the ego vehicle should be set so that there is roughly one measurement per 2/3m.
+The path should be cover as much of the map as possible. Overlaps are not an issue but unnecessarily make the point cloud map bigger. The frequency of the simulation and the speed of the ego vehicle should be set so that there is roughly one measurement each 2 or 3 meters.
 
 
 # Simulink
