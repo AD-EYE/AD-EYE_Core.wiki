@@ -2,6 +2,7 @@ In order to have a coherent codebase despite a large number of people working on
 
 ## Folder conventions
 
+### Experiments folders
 For experiments everything should be in `AD-EYE_Core/AD-EYE/Experiments` as in the following example.
 The two important points are the **folder naming and structure** and the **Prescan experiment names**.
 
