@@ -1,7 +1,7 @@
 **Launch the rosbridge server:**  
 In a new terminal  
 ```
-  ~roslaunch adeye_gui websocket.launch   
+  roslaunch adeye_gui websocket.launch   
 ```
 rosbridge_websocket node will start on the terminal:  
 ```
@@ -11,7 +11,7 @@ rosbridge_websocket node will start on the terminal:
 **Launch the web video server:**  
 In a new terminal  
 ```
-  ~rosrun web_video_server web_video_server    
+  rosrun web_video_server web_video_server    
 ```
 web video server node will start on the terminal: 
 ```
