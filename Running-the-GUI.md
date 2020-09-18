@@ -1,7 +1,7 @@
 **Launch the rosbridge server:**  
 In a new terminal  
 ```
-  ~roslaunch robot_gui_bridge websocket.launch   
+  ~roslaunch adeye_gui websocket.launch   
 ```
 rosbridge_websocket node will start on the terminal:  
 ```
