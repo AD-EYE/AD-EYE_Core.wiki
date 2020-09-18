@@ -23,7 +23,7 @@ In order to launch webpage, get in the directory where the html page is and then
 Once the simulation starts running, refresh the page to see the output.  
 HTML file:
 ```
- ~/AD-EYE_Core/AD-EYE/ROS_Packages/src/GUI_server/robot_gui_bridge/gui/gui.html  
+ ~/AD-EYE_Core/AD-EYE/ROS_Packages/src/GUI_server/adeye_gui/gui/gui.html  
 ```
 
 **About the Webpage:** 
