@@ -1,27 +1,20 @@
-#todo
-Add info about relative vs hardcoded paths  
-sudo ufw allow from 192.168.122.0/24  
-ssd caffe
-
-
-
 ## Branching conventions
 
 ### Contribute/Edit code
 
 Switch to dev branch  
-1. git checkout dev  
+1. `git checkout dev`  
 Create a new branch for your needs   
-2. git checkout -b <new-branch-name>
+2. `git checkout -b <new-branch-name>`
 Work on the branch
 3. push branch upstream when ready  
 4. merge changes to dev by setting a pull request  
 
 
 ### Branch protection
-Pushes to the master and dev branch are discouraged (and usually disabled).  
+Pushes to the master and dev branch are disabled.  
 All integration to 'master' via pull requests assigned to Naveen.  
-All integration to 'dev' via pull requests assigned to José.  
+All integration to 'dev' via pull requests assigned to Maxime.  
 
 ## Common git commands/cheatsheet
 The most common git commands are represented in the next diagram:
