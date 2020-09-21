@@ -1,4 +1,4 @@
-AD-EYE is a co-simulation platform for Automated Driving Simulations, primarily for the purposes of functional safety.
+AD-EYE is a platform for Automated Driving, primarily for the purposes of functional safety.
 
 [[Images/AD-EYE_Overview.jpg]]
 
