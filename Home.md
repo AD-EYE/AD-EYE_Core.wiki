@@ -16,24 +16,15 @@ Trello: [https://trello.com/b/kBRz7fwb/ad-eye](https://trello.com/b/kBRz7fwb/ad-
 
 * Test automation
 * Reusable scenario database
-* Code reusability
+* Code re-usability
 * Safety checks
 * Easy configuration
 * Fault Injection
 
-**Contributors:**
+**Contact persons:**
 
+* Maxime Sainte Catherine: maximesc@kth.se
 * Naveen Mohan: naveenm@kth.se
-* José Manuel Gaspar Sánchez: jmgs@kth.se
-
-**Previous Contributors:**
-
-* Nicolas Dubois: Internship 2018
-* Kevin Jebbink: Internship 2018
-* Students of ESHK group NVIDIA: 2018
-* Radhika Tekade: Internship 2019
-* Nicolas Helleboid: Internship 2019
-* Paul Thomas: Internship 2019
 
 
 
