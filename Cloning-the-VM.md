@@ -8,6 +8,9 @@ The xml definition of the machine can then be imported using `virsh`.
 Once virsh started use `define VM.xml` which will create a new VM as sefined in `VM.xml`.
 
 
+Make sure that the CPU configuration is good and that the connection with the host and with the internet is working properly.
+
+
 ## Connection issues
 
 Cleaning the iptables rules of the host that can cause issue for communicating between host and guest:
