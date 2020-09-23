@@ -18,8 +18,8 @@ ___
 ___
 ## One Computer Setup
 
-*[Cloning the VM](Cloning-the-VM)
-* [One Computer Setup](One-Computer-Setup)
+* [Cloning the VM](Cloning-the-VM)
+* [One Computer Full Setup](One-Computer-Setup)
 
 ___
 ## Nvidia Drive PX2
