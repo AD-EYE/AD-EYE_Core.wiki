@@ -9,7 +9,7 @@ Clone the AD-EYE repository and check the dev branch
 Get all the Autoware repositories
 
     cd autoware.ai
-    ./autoware.ai.repos.run
+    autoware.ai.repos.run
 
 ## Install Autoware
 
