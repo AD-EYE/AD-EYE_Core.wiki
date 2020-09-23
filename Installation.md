@@ -18,6 +18,7 @@ ___
 ___
 ## One Computer Setup
 
+*[Cloning the VM](Cloning-the-VM)
 * [One Computer Setup](One-Computer-Setup)
 
 ___
