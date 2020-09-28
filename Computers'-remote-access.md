@@ -3,11 +3,6 @@
 
 Prior to any usage please book the computer on: https://www.clustermarket.com/
 
-##### If you need a single pc (Windows or Ubuntu):
-- take prefereably adeye09w if windows is needed
-
-##### If you need a double pc:
-- take preferably adeye05 or adeye06
 
 ## Using Teamviewer:
 
