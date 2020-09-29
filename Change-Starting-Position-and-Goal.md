@@ -1,9 +1,3 @@
-## On Linux Computer
-
-Execute the manager launcher:
-
-'roslaunch adeye manager_simulation.launch'
-
 ## On Simulation Computer (Windows)
 
 Open PreScan GUI.
