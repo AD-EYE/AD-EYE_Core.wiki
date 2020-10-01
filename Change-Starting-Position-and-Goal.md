@@ -31,7 +31,7 @@ Change Coordinates of the inputs to the ROS send goal.
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_changeCordinates.png" width="500">
 </p>
 
-To get the quaternions, check the following [website](https://quaternions.online/).
+To get the quaternions, check the following [website](https://quaternions.online/). On PreScan GUI, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car's orientation only the Euler angle around z has to be non zero.
 
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_quaternions.png" width="500">
