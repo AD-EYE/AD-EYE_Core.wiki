@@ -5,6 +5,7 @@ Clone the AD-EYE repository and check the dev branch
     git clone https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core.git
     cd AD-EYE_Core
     git checkout dev
+    git submodule update --init --recursive
 
 Get all the Autoware repositories
 
