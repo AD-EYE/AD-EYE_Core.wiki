@@ -20,6 +20,7 @@
 * [Function description](Function-Walkthrough)  
 
 ## Modifying the map
+* [Change Starting Position and Goal](Change-Starting-Position-and-Goal)
 * [Create a point cloud map](Create-a-point-cloud-map)  
 * [Create a vector map](Create-a-vector-map)  
 
