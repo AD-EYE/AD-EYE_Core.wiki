@@ -2,9 +2,7 @@
 
 ### To change starting point:
 
-Open PreScan GUI.
-
-Then open a PreScan simulation world (for example: W01_BASE_Map --> Simulation --> W01_BASE_Map.pex)
+Open PreScan GUI and open a PreScan simulation world (for example: W01_BASE_Map --> Simulation --> W01_BASE_Map.pex)
 
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_changePosition.png" width="500">
@@ -19,19 +17,19 @@ To change starting point, drag and drop the main car at the desired position.
 
 ### To change the goal
 
-Open the simulink model and double click on the ego vehicle.
+Open the Simulink model and double click on the ego vehicle.
 
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_mainCar.png" width="500">
 </p>
 
-Change Coordinates of the inputs to the ROS send goal.
+Change Coordinates of the inputs to the `ROS Send Goal` block.
 
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_changeCordinates.png" width="500">
 </p>
 
-To get the quaternions, check the following [website](https://quaternions.online/). On PreScan GUI, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car's orientation only the Euler angle around z has to be non zero.
+To get the quaternions, check the following [website](https://quaternions.online/). On PreScan GUI, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car's orientation only the Euler angle around z has should be non zero.
 
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_quaternions.png" width="500">
