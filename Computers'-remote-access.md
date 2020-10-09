@@ -4,7 +4,7 @@
 Prior to any usage please book the computer on: https://www.clustermarket.com/
 
 
-## Using Teamviewer:
+## Loging IDs:
 
 |  Computer name | Operating system  | Teamviewer ID  |
 |---|---|---|
@@ -16,3 +16,7 @@ Prior to any usage please book the computer on: https://www.clustermarket.com/
 
 - password: adeyeTeam
 - user password: adeye
+
+## Setup
+
+To use VNC or Windows Remote desktop you need to be connected to the KTH network. This can be done using KTH's VPN.
