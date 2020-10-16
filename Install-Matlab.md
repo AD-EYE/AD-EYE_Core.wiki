@@ -1,4 +1,5 @@
 Matlab version should be **2019a or lower** to be compatible with Prescan 2020.1.
+Instructions to download Matlab can be found [here](https://intra.kth.se/it/programvara-o-system/programvara/installera/download/matlab-sso/mathworks-sign-in-and-activate-1.998290).
 
 ## List of Add-ons to be included during Matlab installation:
 * Aerospace blockset
