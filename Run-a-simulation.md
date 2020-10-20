@@ -15,7 +15,7 @@ Then, Simulink has to be launched from the PreScan Gui:
 [[Images/PreScan_Simulink.png]]
 
 
-Once Simulink finishes loading, the folder containing the experiment has to be added to the path:
+Once Simulink finishes loading, the path needs to be the folder containing the experiment:
 
 [[Images/Simulink_Folder.png]]
 
