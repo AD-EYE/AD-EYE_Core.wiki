@@ -2,11 +2,13 @@
 
 To avoid having issues with loosing sudo access to display respect the following step to modify the computer name in Ubuntu 16.04.
 
-First, edit the hostname in ``/etc/hosts``:
-``sudo gedit /etc/hosts`` (the name to change should be on the second line)
+First, edit the hostname by typing the following command in the terminal:
+``sudo gedit /etc/hosts``. It will prompt you to enter the password.
+(The name to be change should be on the second line)
 
-Then, edit the hostname in ``/etc/hostname ``:
+Then, edit the hostname by typing the following command in the terminal :
  ``sudo gedit /etc/hostname ``
+
 
 Finally change the computer name clicking in the top right  corner and on _About This Computer_.
 
