@@ -45,9 +45,9 @@ Be careful when copying the token, it might give an error because of the line en
 
 ### Git LFS
 1. Download the Git command line extension [here](https://git-lfs.github.com/)
-2. Install it
-   git lfs install
-3. Select the file that LFS will manage
-   git lfs track "W10_KTH_overhaul.zip"
+Install it
+2. git lfs install
+Select the file that LFS will manage
+3. git lfs track "W10_KTH_overhaul.zip"
 4. git add .gitattributes
 5. Now add, commit and push normally
