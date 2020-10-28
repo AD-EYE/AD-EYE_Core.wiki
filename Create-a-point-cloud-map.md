@@ -1,8 +1,20 @@
 # PreScan GUI
-The process of creating a point cloud map is done in Simulink, without using ROS.
+The process of creating a point cloud map is done in Simulink on windows computer, without using ROS on ubuntu.
 
+To create a point cloud map open the respective world pex file from the simulink( eg:C:\Users\adeye\AD-EYE_Core\AD-EYE\Experiments\W01_Base_Map\Simulation\W00_Tiny_Town) select the option save experiment as and leave the otions for name and location as it is and click ok.
 
-To do so, a folder named mapping containing a copy of the simulation environment is created. The mapping world is identical to its simulation counterpart without the mobile actor (cars, truck, humans...).
+A folder will be created in the respective world folder (eg: In C:\Users\adeye\AD-EYE_Core\AD-EYE\Experiments\W06_Tiny_Town) with the same name as W06_Tiny_Town 
+
+Then remove the existing mapping folder and rename the newly created folder(W06_Tiny_Town) as mapping folder.
+
+The mapping world is identical to its simulation counterpart without the mobile actor (cars, truck, humans...).
+
+Open the respective world in the simulink which is in the mapping folder. Remove all the actors like cars, truck, humans...
+
+We can remove the actors by right clicking on the experiment. on the top right we can see the experiment components under the actors you can remove the actors.
+
+Under the actors search for the ego vehicle (Eg: In this case BMW_X5_SUV_1) under the sensors tab remove the rest except the point cloud sensors. 
+
 
 It only contains the ego vehicle mounting the point cloud sensors that have **their output mode set in in WorldPosition**. The vehicles to follows a certain path along which it will save measurements as shown in the following picture:
 
