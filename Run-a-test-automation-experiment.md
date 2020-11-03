@@ -31,6 +31,7 @@ The values used for the test automation are defined in csv files or Excel sheets
 | GoalConfig  |  Goal message that will be sent to ROS |
 | SimulinkConfig  |  Simmulink parameters (contains the goal too) |
 | SSHConfig  |  Parameters to connect to the Ubunutu computer through SSH |
+| TagsConfig|  Text file containing the tags for the command line call to PreScan |
 
 
 
