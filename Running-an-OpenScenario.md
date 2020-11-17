@@ -1,0 +1,27 @@
+* Go to `AD-EYE/OpenScenario` and open TA_OpenSCENARIO_interface.
+
+| Variable name | Description |
+| :-: | :-: |
+| EgoNameArray | Contains the name of the ego vehicle in the PreScan experiment (usually BMW_X5_SUV_1) |
+| ScenarioExpNameArray | Contains the name of the OpenScenario that should be ran |
+| PrescanExpNameArray | Contains the name Prescan experiment that will be used as a template |
+| AutowareConfigArray | Contains the name of the ROS parameters configuration template file |
+| SimulinkConfigArray | Contains the name of the Simulink parameters configuration template file |
+| TagsConfigArray | Contains tags that will be added to the PreScan commands to change the weather condition, for example |
+| SSHConfig | Contains the name of the file that defines the SSH parameters needed for TA (path relative to `AD-EYE/TA`) |
+
+
+
+## Details
+
+* In Matlab go AD-EYE/OpenSCENARIO/Code, Run only OpenScenarioMod.m and only API_main.m.
+
+[[Images/Running_api.PNG]]
+
+The number of experiments created is accordingly to the size of the array in the main .xosc file. 
+
+* In Matlab go AD-EYE/TA, Run only TACombinations.m and only TA.m. The length of EgoNameArray, ExpNameArray and AutowareExpNameArray should be equal. TACombinations.m will create a TAOrder.csv with all the combinations of experiments given in the input. In the picture belong 16 combinations are created in TAOrder.csv for example.
+
+[[Images/Running_multiple_experiments.PNG]]
+
+TA.m will run all the experiments.
