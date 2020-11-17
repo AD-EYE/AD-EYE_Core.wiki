@@ -27,6 +27,6 @@ Some parameters can be specified in the OpenScenario file but will only generate
 
 | Parameter | Representation |
 | -- | -- |
-| speed | {start;step;end} |
+| speed | {start,step,end} |
 | rain intensity | {value;value,...} |
-| reflectivity | {start;step;end} |
+| reflectivity | {start,step,end} |
