@@ -1,4 +1,4 @@
-* In `AD-EYE/OpenScenario`, open TA_OpenSCENARIO_interface.
+* In `AD-EYE/OpenScenario`, open `TA_OpenSCENARIO_interface.m`.
 * The OpenScenario file should be placed in `AD-EYE/OpenSCENARIO/OpenSCENARIO_experiments`
 * The parameters listed in the following table should be modified to run the experiments are intended.
 
@@ -19,16 +19,15 @@
 `TA_OpenSCENARIO_interface.m` will create multiple Prescan experiments in the Results folder of the OpenScenario version of the template PreScan experiment (for W01_Base_Map the path would be `AD-EYE/Experiments/W01_Base_Map/OpenScenario/Results`).
 Then test automation will be called on all the OpenScenraio variants and will generate runs in their `Results` folders (with our previous example, calling the Openscenario variant variant_1, the path would be `AD-EYE/Experiments/W01_Base_Map/OpenScenario/Results/Variant_1/OpenScenario/Results`).
 
-### Other
+### Running only the OpenScenario part
 
-* In Matlab go AD-EYE/OpenSCENARIO/Code, Run only OpenScenarioMod.m and only API_main.m.
+* In `AD-EYE/OpenSCENARIO/Code`, run `OpenScenarioMod.m` and `API_main.m`.
 
 [[Images/Running_api.PNG]]
 
 The number of experiments created is accordingly to the size of the array in the main .xosc file. 
 
-* In Matlab go AD-EYE/TA, Run only TACombinations.m and only TA.m. The length of EgoNameArray, ExpNameArray and AutowareExpNameArray should be equal. TACombinations.m will create a TAOrder.csv with all the combinations of experiments given in the input. In the picture belong 16 combinations are created in TAOrder.csv for example.
+### Running only the  TA part
 
-[[Images/Running_multiple_experiments.PNG]]
-
-TA.m will run all the experiments.
+* In `AD-EYE/TA` run `TACombinations.m` and `TA.m`. The length of EgoNameArray, PrescanExpNameArray and FolderExpNameArray should be equal. TACombinations.m will create a TAOrder.csv with all the combinations of experiments given in the input.
+How those functions can be used can be found in the `TA_OpenSCENARIO_interface.m` file.
