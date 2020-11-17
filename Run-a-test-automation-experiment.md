@@ -20,7 +20,7 @@ If the test automation is interrupted, the ROS processes might still be running 
 
 The concept of the test automation is to run multiple simulations in a automated way. Prescan allows test automation with or without rebuilding the Prescan experiment.
 
-The test automation with rebuild offer more maneuverability in the parameters to tune and is therefore the one used. This allows to modify the parameters related to Prescan (such as sensors parameters for examples). Through Matlab code the Prescan experiment duplicated in another temporary folder. It is then rebuilt and the compilation sheet of the corresponding Simulink model  is regenerated. This process is done for each of the teat automation configuration (column in the TAOrder file).
+The test automation with rebuild offer more maneuverability in the parameters to tune and is therefore the one used. This allows to modify the parameters related to Prescan (such as sensors parameters for examples). Through Matlab code, the Prescan experiment is duplicated in the `Results` folder of the template experiment. It is rebuilt, its Simulink compilation sheet is regenerated and its Simulink model is modified according to the parameters. This process is done for each of the teat automation configuration (column in the TAOrder file).
 
 Simulink constants can be modified using Matlab code before running the Simulink experiment.
 
