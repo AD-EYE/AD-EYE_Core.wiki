@@ -23,8 +23,7 @@ You can get additional information about how to change a scenario here : https:/
 
 ## Values impacting the test automation parameters
 
-Some parameters can be specified in the OpenScenario file but will only generate Excel table that are configuration of the test automation (stored in `AD-EYE/TA/Configurations`). Refer to `ExperimentA.xosc` in `AD-EYE/OpenSCENARIO/OpenSCENARIO_experiments
-` for an example.
+Some parameters can be specified in the OpenScenario file but will only generate Excel table that are configuration of the test automation (stored in `AD-EYE/TA/Configurations`). Refer to `ExperimentA.xosc` in `AD-EYE/OpenSCENARIO/OpenSCENARIO_experiments` for an example.
 
 | Parameter | Representation |
 | -- | -- |
