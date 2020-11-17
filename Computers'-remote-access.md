@@ -12,7 +12,7 @@ Prior to any usage please book the computer on: https://www.clustermarket.com/
 | adeye05  |  Ubuntu |  VNC IP: 130.237.59.134 |
 |   | Windows (virtual machine)  | windows remote desktop IP: 130.237.59.134 |
 | adeye06  | Ubuntu  | Teamviewer ID: 1582648652 |
-|   | Windows (virtual machine)  | 1798595751 |
+|   | Windows (virtual machine)  | Teamviewer ID: 1798595751 |
 
 - password: adeyeTeam
 - user password: adeye
