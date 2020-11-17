@@ -60,7 +60,7 @@ This menu allows to enable test automation on different actors and on their sens
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/test_automation1.png" width="650">
 </p>
 
-Once test automation has been activated a label must be added. Right click on an actor and click _Test Automation_.
+Once test automation has been activated, a label must be added. Right click on an actor and click on *Test Automation*.
 
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/test_automation2.png" width="500">
