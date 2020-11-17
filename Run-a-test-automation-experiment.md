@@ -1,5 +1,19 @@
 The test automation related files are contained `AD-EYE_Core/AD-EYE/TA/`.
 
+# Running a test automation scenario
+
+SSH needs to be enabled on the Ubuntu computer. This can be done using the command `sudo service ssh start` (if this command does not work a package for SSH must be installed: `sudo apt-get install openssh-server`).
+The windows computer needs to have a file containing the parameters for the SSH connection. See `AD-EYE_Core/AD-EYE/TA/Configurations/SSHConfigTemplate.csv` to have an example.
+
+The test automation can then be ran by using the function TA defined in `AD-EYE_Core/AD-EYE/TA/TA.m`. This function requires a TAOrder file that describes what should be ran (an example can be found in `AD-EYE_Core/AD-EYE/TA/Configurations`). It can also take two optional arguments that describe the index of the first and last experiments from the TAOrdeer file that should be ran.
+
+If the test automation is interrupted, the ROS processes might still be running on the Ubuntu computer. The following commands can be run in an Ubuntu terminal:
+
+     rosnode kill -a
+     killall -9 roscore
+     killall -9 rosmaster
+
+
 # General process overview
 
 ### Windows side
@@ -52,15 +66,4 @@ Once test automation has been activated a label must be added. Right click on an
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/test_automation2.png" width="500">
 </p>
 
-# Running a test automation scenario
-
-SSH needs to be enabled on the Ubuntu computer. This can be done using the command `sudo service ssh start` (if this command does not work a package for SSH must be installed: `sudo apt-get install openssh-server`).
-
-The test automation can then be ran by running the TA matlab code file located in `AD-EYE_Core/AD-EYE/TA/`.
-
-If the test automation bugs or is stopped the ros processes might still be running on the Ubuntu computer. To stop them run the following commands in an Ubuntu terminal:
-
-     rosnode kill -a
-     killall -9 roscore
-     killall -9 rosmaster
 
