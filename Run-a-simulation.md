@@ -47,12 +47,12 @@ The message length can be modified in _tools > Robotic Operating Sistem > Manage
 
 [[Images/Message_length_2.png]]
 
-The result should be as follows:
+To modify the parameters, untick *use default limits for this message types*:
 
 [[Images/Message_length_3.png]]
 
 
-The parameters that need to be changed are
+The parameters that need to be changed are:
 
 | Message type | Array property | Maximum length |
 | :-: | :-: | :-: |
