@@ -26,7 +26,7 @@ In that folder, a Simulink file with the same name as the experiment can be foun
 After opening the Simulink model, the model has to be rebuilt to reflect the changes made:
 [[Images/Simulink_Compilation.png]]
 
-Before starting the simulation, the connection with the roscore must be established using the following command in Matlab:
+Before starting the simulation, the connection with the ROS master must be established using the following command in Matlab:
 
 `rosinit('Name_of_the_host_computer')`
 
