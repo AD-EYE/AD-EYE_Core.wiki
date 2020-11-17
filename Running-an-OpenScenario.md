@@ -16,6 +16,11 @@
 
 ## Details
 
+`TA_OpenSCENARIO_interface.m` will create multiple Prescan experiments in the Results folder of the OpenScenario version of the template PreScan experiment (for W01_Base_Map the path would be `AD-EYE/Experiments/W01_Base_Map/OpenScenario/Results`).
+Then test automation will be called on all the OpenScenraio variants and will generate runs in their `Results` folders (with our previous example, calling the Openscenario variant variant_1, the path would be `AD-EYE/Experiments/W01_Base_Map/OpenScenario/Results/Variant_1/OpenScenario/Results`).
+
+### Other
+
 * In Matlab go AD-EYE/OpenSCENARIO/Code, Run only OpenScenarioMod.m and only API_main.m.
 
 [[Images/Running_api.PNG]]
