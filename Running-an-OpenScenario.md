@@ -12,7 +12,7 @@
 | TagsConfigArray | Contains tags that will be added to the PreScan commands to change the weather condition, for example |
 | SSHConfig | Contains the name of the file that defines the SSH parameters needed for TA (path relative to `AD-EYE/TA`) |
 
-* Running TA_OpenSCENARIO_interface will generates the OpenScenario xosc files for all the variations and the related PreScan experiments. It will configure Test Automation and then call it to run what was specified in the original .xosc file.
+* Running `TA_OpenSCENARIO_interface.m` will generates the OpenScenario .xosc files for all the variations and the related PreScan experiments. It will configure Test Automation and then call it to run what was specified in the original .xosc file.
 
 ## Details
 
