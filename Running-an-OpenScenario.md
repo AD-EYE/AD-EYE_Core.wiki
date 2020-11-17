@@ -1,16 +1,18 @@
-* Go to `AD-EYE/OpenScenario` and open TA_OpenSCENARIO_interface.
+* In `AD-EYE/OpenScenario`, open TA_OpenSCENARIO_interface.
+* The OpenScenario file should be placed in `AD-EYE/OpenSCENARIO/OpenSCENARIO_experiments`
+* The parameters listed in the following table should be modified to run the experiments are intended.
 
 | Variable name | Description |
 | :-: | :-: |
 | EgoNameArray | Contains the name of the ego vehicle in the PreScan experiment (usually BMW_X5_SUV_1) |
-| ScenarioExpNameArray | Contains the name of the OpenScenario that should be ran |
+| ScenarioExpNameArray | Contains the name of the OpenScenario that should be ran (without .xosc or path) |
 | PrescanExpNameArray | Contains the name Prescan experiment that will be used as a template |
 | AutowareConfigArray | Contains the name of the ROS parameters configuration template file |
 | SimulinkConfigArray | Contains the name of the Simulink parameters configuration template file |
 | TagsConfigArray | Contains tags that will be added to the PreScan commands to change the weather condition, for example |
 | SSHConfig | Contains the name of the file that defines the SSH parameters needed for TA (path relative to `AD-EYE/TA`) |
 
-
+* Running TA_OpenSCENARIO_interface will generates the OpenScenario xosc files for all the variations and the related PreScan experiments. It will configure Test Automation and then call it to run what was specified in the original .xosc file.
 
 ## Details
 
