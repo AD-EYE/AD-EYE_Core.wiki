@@ -1,6 +1,6 @@
 ## Linux computer
 
-Execute the manager launcher:
+Start the manager node:
 
 `roslaunch adeye manager_simulation.launch`
 
