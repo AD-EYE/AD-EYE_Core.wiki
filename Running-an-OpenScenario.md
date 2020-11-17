@@ -4,7 +4,7 @@
 
 | Variable name | Description |
 | :-: | :-: |
-| EgoNameArray | Contains the name of the ego vehicle in the PreScan experiment (usually BMW_X5_SUV_1) |
+| EgoNameArray | Contains the name of the ego vehicle in the PreScan experiment (usually *BMW_X5_SUV_1*) |
 | ScenarioExpNameArray | Contains the name of the OpenScenario that should be ran (without .xosc or path) |
 | PrescanExpNameArray | Contains the name Prescan experiment that will be used as a template |
 | AutowareConfigArray | Contains the name of the ROS parameters configuration template file |
