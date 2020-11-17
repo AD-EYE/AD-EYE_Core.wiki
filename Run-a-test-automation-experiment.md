@@ -28,8 +28,7 @@ The values used for the test automation are defined in csv files or Excel sheets
 |---|---|
 | TAOrder  |  Describes which map and which configuration files to load |
 | AutowareConfig | Describes the parameters that will be placed in the ROS launch files  |
-| GoalConfig  |  Goal message that will be sent to ROS |
-| SimulinkConfig  |  Simmulink parameters (contains the goal too) |
+| SimulinkConfig  |  Simmulink parameters (contains the goal) |
 | SSHConfig  |  Parameters to connect to the Ubunutu computer through SSH |
 | TagsConfig|  Text file containing the tags for the command line call to PreScan |
 
@@ -38,7 +37,7 @@ The values used for the test automation are defined in csv files or Excel sheets
 
 # Editing a test automation scenario
 
-Changing one of the previous files allows to modify the test automation parameters. TAOrder contains a general description of what the test automation will do while AutowareConfig, GoalConfig and SimulinkConfig contain the values of each parameter.
+Changing one of the previous files allows to modify the test automation parameters. TAOrder contains a general description of what the test automation will do while AutowareConfig and SimulinkConfig contain the values of each parameter.
 
 To add test automation to a PreScan world or to add new variables test automation must first be activated by clicking on _Experiment_, _General Setting_ and _Test Automation_.
 This menu allows to enable test automation on different actors and on their sensors.
