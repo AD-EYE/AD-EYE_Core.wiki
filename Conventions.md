@@ -1,4 +1,4 @@
-In order to have a coherent codebase despite a large number of people working on the project the conventions presented on this page are to be followed.
+In order to have a coherent codebase despite a large number of people working on the project, the conventions presented on this page need to be followed.
 
 ## Folder conventions
 
