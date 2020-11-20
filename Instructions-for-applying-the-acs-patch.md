@@ -1,22 +1,22 @@
 
-Download the kernel patch Image and Headers from here: https://queuecumber.gitlab.io/linux-acs-override/ 
+To Download the kernel patch Image and Headers [Click here](https://queuecumber.gitlab.io/linux-acs-override/)
+
+run the following commands by navigating to the respective folders where we have installed them
+
+`sudo dpkg -i linux-headers-***-acso_***_amd64.deb`
+
+`sudo dpkg -i linux-image-***-acso_***_amd64.deb`
 
 After installing the acs patch we need to reboot the system and select the installed acs patch in GRUB.
 
 ## Install the network connectivity drivers and GPU drivers.
 
-|  Name of the driver | Link to download the driver  |
-|---|---|---|
-| 2.5G Ethernet LINUX driver r8125  | [Download from here](https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-
-
-
 |  Name of the driver | Link to download the driver |
 |---|---|
 | 2.5G Ethernet LINUX driver r8125 | [Download Here](https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software) | 
 | Ethernet, Killer E3000 realtek-r8125  |  [Download Here](https://github.com/awesometic/realtek-r8125-dkms/releases/tag/9.004.01-1) | 
-|   | Windows (virtual machine)  | windows remote desktop IP: 130.237.59.134 |
-| adeye06  | Ubuntu  | Teamviewer ID: 1582648652 |
-|   | Windows (virtual machine)  | Teamviewer ID: 1798595751 |
+| dkms_2.2.0.3-2ubuntu11_all.deb  | Ubuntu  | Teamviewer ID: 1582648652 |
+
 Download the drivers from the following links:
 
 From the following link download 2.5G Ethernet LINUX driver r8125 for kernel up to 5.6 
