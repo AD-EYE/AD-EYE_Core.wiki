@@ -12,8 +12,8 @@ After installing the acs patch we need to reboot the system and select the insta
 
 |  Name of the driver | Link to download the driver |
 |---|---|
-| adeye02w  | Windows  | Teamviewer ID: 417498483 |
-| adeye05  |  Ubuntu |  VNC IP: 130.237.59.134 |
+| 2.5G Ethernet LINUX driver r8125 | [Download Here](https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software) | 
+| Ethernet, Killer E3000 realtek-r8125  |  [Download Here](https://github.com/awesometic/realtek-r8125-dkms/releases/tag/9.004.01-1) | 
 |   | Windows (virtual machine)  | windows remote desktop IP: 130.237.59.134 |
 | adeye06  | Ubuntu  | Teamviewer ID: 1582648652 |
 |   | Windows (virtual machine)  | Teamviewer ID: 1798595751 |
