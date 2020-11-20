@@ -3,8 +3,7 @@ Download the kernel patch Image and Headers from here: https://queuecumber.gitla
 
 After installing the acs patch we need to reboot the system and select the installed acs patch in GRUB.
 
-
-We need to install the drivers for network connectivity.
+## Install the drivers for network connectivity and GPU Drivers.
 
 Download the drivers from the following links:
 
