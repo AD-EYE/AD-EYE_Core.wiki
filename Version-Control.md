@@ -38,17 +38,10 @@ A tutorial about git can be found [Here](https://marklodato.github.io/visual-git
 ### Error when using the git token
 Be careful when copying the token, it might give an error because of the line endings. There is a button next to it to directly copy it.
 
-### Git LFS
-1. Download the Git command line extension [here](https://git-lfs.github.com/).
+### Stting up and using Git LFS
 
-Install it.
-
-2. git lfs install
-
-Select the file that LFS will manage.
-
-3. git lfs track "W10_KTH_overhaul.zip"
-
-4. git add .gitattributes
-
+1. Download the Git LFS command line extension [here](https://git-lfs.github.com/).
+2. `git lfs install`
+3. `git lfs track "W10_KTH_overhaul.zip"` selects the file that LFS will manage
+4. `git add .gitattributes`
 5. Now add, commit and push normally
