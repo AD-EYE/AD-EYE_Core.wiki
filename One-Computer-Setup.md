@@ -51,7 +51,7 @@ afterwards use: `sudo update-grub` and reboot your system.
 
 Command to check the iommu groups  find /sys/kernel/iommu_groups -type l
 
-If the iommu grouping is not successful we need to apply acs patch instructions for apply acs patch are at the bottom of this page
+If the iommu grouping is not successful we need to apply acs patch. Instructions for apply acs patch are provided below.
 
 Afterwards one can verify if iommu is enabled: `dmesg |grep AMD-Vi`
 
