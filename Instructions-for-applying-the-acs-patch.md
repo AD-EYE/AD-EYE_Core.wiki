@@ -10,6 +10,13 @@ After installing the acs patch we need to reboot the system and select the insta
 | 2.5G Ethernet LINUX driver r8125  | [Download from here](https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-
 
 
+|  Computer name | Operating system  | Teamviewer ID  |
+|---|---|---|
+| adeye02w  | Windows  | Teamviewer ID: 417498483 |
+| adeye05  |  Ubuntu |  VNC IP: 130.237.59.134 |
+|   | Windows (virtual machine)  | windows remote desktop IP: 130.237.59.134 |
+| adeye06  | Ubuntu  | Teamviewer ID: 1582648652 |
+|   | Windows (virtual machine)  | Teamviewer ID: 1798595751 |
 Download the drivers from the following links:
 
 From the following link download 2.5G Ethernet LINUX driver r8125 for kernel up to 5.6 
