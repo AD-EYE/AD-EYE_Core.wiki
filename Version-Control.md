@@ -1,14 +1,11 @@
 ## Branching conventions
 
 ### Contribute/Edit code
-
-Switch to dev branch  
-1. `git checkout dev`  
-Create a new branch for your needs   
-2. `git checkout -b <new-branch-name>`
-Work on the branch
-3. push branch upstream when ready  
-4. merge changes to dev by setting a pull request  
+ 
+1. `git checkout dev` switches to dev branch 
+2. `git checkout -b <new-branch-name>` creates a new branch for your needs   
+3. Work on the branch and push branch upstream when ready  
+4. Create a pull request for the branch to be merged into dev
 
 
 ### Branch protection
