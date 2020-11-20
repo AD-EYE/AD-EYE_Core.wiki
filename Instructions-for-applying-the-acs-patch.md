@@ -19,13 +19,13 @@ After installing the acs patch we need to reboot the system and select the insta
 
 Run the following commands by navigating to the respective folders where we have installed them
 
-`sudo sh autorun.sh`
+1.`sudo sh autorun.sh`
 
-`sudo dpkg -i dkms_***-***_all.deb`
+2.`sudo dpkg -i dkms_***-***_all.deb`
 
-`sudo dpkg -i realtek-r8125-***_amd64.deb`
+3.`sudo dpkg -i realtek-r8125-***_amd64.deb`
 
-Reboot the system.
+4. Reboot the system.
 
 [click here to Download the Wifi, Killer AX1650 drivers without internet access]( https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubuntu-16-04-without-internet-access/)
 
