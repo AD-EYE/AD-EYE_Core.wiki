@@ -9,7 +9,8 @@ Run the following commands by navigating to the respective folders where we have
 
 After installing the acs patch we need to reboot the system and select the installed acs patch in GRUB.
 
-## Install the network connectivity drivers.
+Install Network Connectivity Drivers
+------------------------------------
 
 |  Name of the driver | Link to download the driver |
 |---|---|
