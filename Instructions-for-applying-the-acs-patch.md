@@ -29,7 +29,6 @@ Reboot the system.
 
 [click here to Download the Wifi, Killer AX1650 drivers without internet access]( https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubuntu-16-04-without-internet-access/)
 
-
 After installing the network drivers we need to install the graphics drivers.
 
 Install NVIDIA GPU Driver
