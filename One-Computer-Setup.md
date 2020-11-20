@@ -112,8 +112,10 @@ IOMMU Group 34 42:00.3 Serial bus controller [0c80]: NVIDIA Corporation Device [
 _**Every device group must be passed through together. A passthrough of only one of the devices will not work.**_
 Each GPU typically also has an audio device associated with it that must also "passed through". In the latest NVidia GPUs, like the RTX2000 series, you will also see a USB bus manager. That is due to the USB-c port on the GPU.
 
-***
 If the iommu grouping is not successful we need to apply acs patch. Instructions for apply acs patch are provided below.
+
+***
+
 
 ### Isolation of the selected GPU
 
