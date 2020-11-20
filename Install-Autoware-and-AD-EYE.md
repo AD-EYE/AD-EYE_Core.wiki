@@ -1,6 +1,23 @@
-## Getting the repository
+## Install script
 
-Clone the AD-EYE repository and check the dev branch
+Clone the AD-EYE repository and checkout to the dev branch
+
+    git clone https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core.git
+    cd AD-EYE_Core
+    git checkout dev
+    git submodule update --init --recursive
+
+Then run 
+
+    bash Helper_Scripts/Install_AD-EYE.bash
+
+You will be prompted git username and token as the different required repositories will be cloned.
+
+## Manual install
+
+### Getting the repository
+
+Clone the AD-EYE repository and checkout to the dev branch
 
     git clone https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core.git
     cd AD-EYE_Core
@@ -12,9 +29,9 @@ Get all the Autoware repositories
     cd autoware.ai
     ./ autoware.ai.repos.run
 
-## Install Autoware
+### Install Autoware
 
-#### System dependencies for Ubuntu 16.04 / Kinetic
+##### System dependencies for Ubuntu 16.04 / Kinetic
 
     sudo apt-get update
     sudo apt-get install -y python-catkin-pkg python-rosdep ros-$ROS_DISTRO-catkin gksu
@@ -22,12 +39,12 @@ Get all the Autoware repositories
     sudo apt-get install openni2-doc openni2-utils openni-doc openni-utils libopenni0 libopenni-sensor-pointclouds0 libopenni2-0 libopenni-sensor-pointclouds-dev libopenni2-dev libopenni-dev
     pip3 install -U setuptools
 
-#### Install dependencies using rosdep
+##### Install dependencies using rosdep
 
     rosdep update
     rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 
-#### Compile the workspace
+##### Compile the workspace
 
 The compilation must be done in `AD-EYE_Core/autoware.ai`.
 
@@ -39,34 +56,36 @@ Without CUDA Support
 
     colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 
-#### Update the bashrc
+##### Update the bashrc
 
     echo "source $HOME/AD-EYE_Core/autoware.ai/install/setup.bash --extend" >> ~/.bashrc
     exec bash
 
-#### Return to AD-EYE_Core folder
+##### Return to AD-EYE_Core folder
 
     cd ..
 
-## Install AD-EYE
+### Install AD-EYE
 
-#### Install AD-EYE dependencies
+##### Install AD-EYE dependencies
 
     sudo apt-get install ros-kinetic-costmap-2d
     sudo apt-get install ros-kinetic-navigation
     sudo apt-get install ros-kinetic-grid-map
 
-#### Compile the workspace
+##### Compile the workspace
 
     cd AD-EYE/ROS_Packages
     catkin_make
 
-#### Update the bashrc
+##### Update the bashrc
 
     echo "source $HOME/AD-EYE_Core/AD-EYE/ROS_Packages/devel/setup.bash --extend" >> ~/.bashrc
     exec bash
 
 ## Install OpenSSH
+OpenSSH is required for Test Automation and OpenScenario.
+
     sudo apt install openssh-client
     sudo apt install openssh-server
 
