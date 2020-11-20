@@ -49,6 +49,8 @@ and edit it to match:
 
 afterwards use: `sudo update-grub` and reboot your system.
 
+Command to check the iommu groups  find /sys/kernel/iommu_groups -type l
+
 Afterwards one can verify if iommu is enabled: `dmesg |grep AMD-Vi`
 
 ***
