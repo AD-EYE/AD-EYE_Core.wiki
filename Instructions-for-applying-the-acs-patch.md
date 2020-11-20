@@ -19,11 +19,11 @@ After installing the acs patch we need to reboot the system and select the insta
 
 Run the following commands by navigating to the respective folders where we have installed them
 
-1.`sudo sh autorun.sh`
+1. `sudo sh autorun.sh`
 
-2.`sudo dpkg -i dkms_***-***_all.deb`
+2. `sudo dpkg -i dkms_***-***_all.deb`
 
-3.`sudo dpkg -i realtek-r8125-***_amd64.deb`
+3. `sudo dpkg -i realtek-r8125-***_amd64.deb`
 
 4. Reboot the system.
 
