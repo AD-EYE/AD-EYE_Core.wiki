@@ -16,7 +16,7 @@ Download the drivers from the following links:
 From the following link download 2.5G Ethernet LINUX driver r8125 for kernel up to 5.6 
 https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software
 
-**Ethernet, Killer E3000** realtek-r8125:
+**Ethernet, Killer E3000 realtek-r8125**:
  https://github.com/awesometic/realtek-r8125-dkms/releases/tag/9.004.01-1
 
 After downloading the drivers navigate to the folder where we have drivers 
@@ -43,6 +43,7 @@ https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubun
 After installing the network drivers we need to install the graphics drivers.
 
 On adeye08 used NVIDIA-Linux-x86_64-430.50.run
+
 On adeye07 used NVIDIA-Linux-x86_64-450.80.02.run
 
 
