@@ -31,9 +31,7 @@ A tutorial about git can be found [Here](https://marklodato.github.io/visual-git
 
 ### Submodules or embedded repos
 
-### Autoware
 
-### Pex_Data_Extraction
 
 ## Known possible problems
 
