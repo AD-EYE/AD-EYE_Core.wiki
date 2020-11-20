@@ -1,5 +1,5 @@
 
-Download the kernel patch from here: https://queuecumber.gitlab.io/linux-acs-override/ (Download Image and Headers)
+Download the kernel patch Image and Headers from here: https://queuecumber.gitlab.io/linux-acs-override/ 
 
 After installing the acs patch we need to reboot the system and select the installed acs patch in GRUB.
 
