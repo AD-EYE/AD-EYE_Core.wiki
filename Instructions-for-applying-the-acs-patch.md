@@ -42,11 +42,31 @@ https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubun
 
 After installing the network drivers we need to install the graphics drivers.
 
+Install NVIDIA GPU Driver
+-------------------------
+(You can download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Download/index.aspx>)
+
+1. If graphical login-screen appears, press `[Alt] + [Ctrl] + [F1]` and login by virtual console (CUI environment).
+
+2. Execute `$sudo service lightdm stop` to kill X server temporarily.
+
+3. Remove all nvidia packages: `$sudo apt-get remove --purge nvidia*`.
+
+4. Execute `$sudo sh NVIDIA-*.run`  or `$sudo sh NVIDIA-*.run --no-opengl-files` (on laptops that have both integrated graphic card and NVIDIA-GPU).
+
+    _NOTE:_
+    **DO NOT run the NVIDIA configuration for X windowing system at the end of the installation of the GPU driver on laptop**,
+    since your integrated graphic card will be used to display the desktop.
+    The NVIDIA card will run whenever needed automatically.
+
+5. Reboot system
+
+
 On adeye08 used NVIDIA-Linux-x86_64-430.50.run
 
 On adeye07 used NVIDIA-Linux-x86_64-450.80.02.run
 
-Reboot the system.
+
 
 
 Tutorial: https://www.youtube.com/watch?v=JBEzshbGPhQ (guide for ACS Kernel patch)
