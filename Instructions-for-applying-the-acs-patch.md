@@ -5,9 +5,9 @@ After installing the acs patch we need to reboot the system.
 
 While rebooting the system select the installed acs patch.
 
-Used the acs patch 4.15.5-acso on adeye08 with NVIDIA-Linux-x86_64-430.50.run
+Used the acs patch 4.15.5-acso on adeye08 
 
-Used the acs patch 5.7.5-acso on adeye07 with NVIDIA-Linux-x86_64-450.80.02.run
+Used the acs patch 5.7.5-acso on adeye07 
 
 We need to install the drivers for network connectivity.
 
@@ -45,6 +45,8 @@ After installing the network drivers we need to install the graphics drivers.
 On adeye08 used NVIDIA-Linux-x86_64-430.50.run
 
 On adeye07 used NVIDIA-Linux-x86_64-450.80.02.run
+
+Reboot the system.
 
 
 Tutorial: https://www.youtube.com/watch?v=JBEzshbGPhQ (guide for ACS Kernel patch)
