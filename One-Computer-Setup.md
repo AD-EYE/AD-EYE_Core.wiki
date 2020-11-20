@@ -55,7 +55,7 @@ Afterwards one can verify if iommu is enabled: `dmesg |grep AMD-Vi`
 
 ### Identification of the guest GPU
 
-To list all the IOMMU Groups and devices, run one of the following command:
+To list all the IOMMU Groups and devices, run the following command:
 
 `find /sys/kernel/iommu_groups -type l`
 
@@ -91,6 +91,7 @@ You should get an output of this type:
 /sys/kernel/iommu_groups/0/devices/0000:00:00.0
 /sys/kernel/iommu_groups/9/devices/0000:00:17.0
 ```
+OR 
 
 `(for d in /sys/kernel/iommu_groups/*/devices/*; do n=${d#*/iommu_groups/*}; n=${n%%/*}; printf 'IOMMU Group %s ' "$n"; lspci -nns "${d##*/}"; done;) | grep NVIDIA`
 
