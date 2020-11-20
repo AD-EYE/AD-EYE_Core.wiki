@@ -1,7 +1,7 @@
 
 To Download the kernel patch Image and Headers [Click here](https://queuecumber.gitlab.io/linux-acs-override/)
 
-run the following commands by navigating to the respective folders where we have installed them
+Run the following commands by navigating to the respective folders where we have installed them
 
 `sudo dpkg -i linux-headers-***-acso_***_amd64.deb`
 
@@ -9,42 +9,26 @@ run the following commands by navigating to the respective folders where we have
 
 After installing the acs patch we need to reboot the system and select the installed acs patch in GRUB.
 
-## Install the network connectivity drivers and GPU drivers.
+## Install the network connectivity drivers.
 
 |  Name of the driver | Link to download the driver |
 |---|---|
 | 2.5G Ethernet LINUX driver r8125 | [Download Here](https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software) | 
 | Ethernet, Killer E3000 realtek-r8125  |  [Download Here](https://github.com/awesometic/realtek-r8125-dkms/releases/tag/9.004.01-1) | 
-| dkms_2.2.0.3-2ubuntu11_all.deb  | Ubuntu  | Teamviewer ID: 1582648652 |
+| dkms_2.2.0.3-2  |  [Download Here]() | 
 
-Download the drivers from the following links:
-
-From the following link download 2.5G Ethernet LINUX driver r8125 for kernel up to 5.6 
-https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software
-
-**Ethernet, Killer E3000 realtek-r8125**:
- https://github.com/awesometic/realtek-r8125-dkms/releases/tag/9.004.01-1
-
-After downloading the drivers navigate to the folder where we have drivers 
-
-Run the commands
-
-(for eg:/home/adeye/Downloads/r8125-9.004.01)
+Run the following commands by navigating to the respective folders where we have installed them
 
 `sudo sh autorun.sh`
 
-(for eg:/home/adeye/Downloads)
+`sudo dpkg -i dkms_***-***_all.deb`
 
-`sudo dpkg -i dkms_2.2.0.3-2ubuntu11_all.deb`
-
-`sudo dpkg -i realtek-r8125-dkms_9.004.01-1_amd64.deb`
+`sudo dpkg -i realtek-r8125-***_amd64.deb`
 
 Reboot the system.
 
-**We can download the drivers without the internet access using the following link** 
+[click here to Download the Wifi, Killer AX1650 drivers without internet access]( https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubuntu-16-04-without-internet-access/)
 
--**Wifi, Killer AX1650** 
-https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubuntu-16-04-without-internet-access/
 
 After installing the network drivers we need to install the graphics drivers.
 
@@ -79,3 +63,15 @@ Used the acs patch 5.7.5-acso on adeye07
 
 
 Tutorial: https://www.youtube.com/watch?v=JBEzshbGPhQ (guide for ACS Kernel patch)
+
+Download the drivers from the following links:
+
+From the following link download 2.5G Ethernet LINUX driver r8125 for kernel up to 5.6 
+https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software
+
+**Ethernet, Killer E3000 realtek-r8125**:
+ https://github.com/awesometic/realtek-r8125-dkms/releases/tag/9.004.01-1
+
+-**Wifi, Killer AX1650** 
+https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubuntu-16-04-without-internet-access/
+
