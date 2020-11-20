@@ -49,10 +49,6 @@ and edit it to match:
 
 afterwards use: `sudo update-grub` and reboot your system.
 
-Command to check the iommu groups  find /sys/kernel/iommu_groups -type l
-
-If the iommu grouping is not successful we need to apply acs patch. Instructions for apply acs patch are provided below.
-
 Afterwards one can verify if iommu is enabled: `dmesg |grep AMD-Vi`
 
 ***
@@ -117,6 +113,7 @@ _**Every device group must be passed through together. A passthrough of only one
 Each GPU typically also has an audio device associated with it that must also "passed through". In the latest NVidia GPUs, like the RTX2000 series, you will also see a USB bus manager. That is due to the USB-c port on the GPU.
 
 ***
+If the iommu grouping is not successful we need to apply acs patch. Instructions for apply acs patch are provided below.
 
 ### Isolation of the selected GPU
 
