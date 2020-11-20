@@ -7,7 +7,8 @@ Clone the AD-EYE repository and checkout to the dev branch
     git checkout dev
     git submodule update --init --recursive
 
-Then run 
+Modify the boolean `WITH_CUDA` in the file `Helper_Scripts/Install_AD-EYE.bash` to suit your setup.
+Then run: 
 
     bash Helper_Scripts/Install_AD-EYE.bash
 
