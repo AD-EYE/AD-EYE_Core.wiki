@@ -1,13 +1,8 @@
 
 Download the kernel patch from here: https://queuecumber.gitlab.io/linux-acs-override/ (Download Image and Headers)
 
-After installing the acs patch we need to reboot the system. 
+After installing the acs patch we need to reboot the system and select the installed acs patch in GRUB.
 
-While rebooting the system select the installed acs patch.
-
-Used the acs patch 4.15.5-acso on adeye08 
-
-Used the acs patch 5.7.5-acso on adeye07 
 
 We need to install the drivers for network connectivity.
 
@@ -66,6 +61,9 @@ On adeye08 used NVIDIA-Linux-x86_64-430.50.run
 
 On adeye07 used NVIDIA-Linux-x86_64-450.80.02.run
 
+Used the acs patch 4.15.5-acso on adeye08 
+
+Used the acs patch 5.7.5-acso on adeye07 
 
 
 
