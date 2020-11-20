@@ -53,7 +53,7 @@ Install NVIDIA GPU Driver
 Computer Specifications
 -------------------------
 
-|  Computer name | ACS patch  | GPU Driver
+|  Computer name | ACS patch  | GPU Driver |
 |---|---|---|
 
 | adeye07u | 5.7.5-acso | NVIDIA-Linux-x86_64-450.80.02.run |
