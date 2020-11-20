@@ -48,16 +48,17 @@ Install NVIDIA GPU Driver
     since your integrated graphic card will be used to display the desktop.
     The NVIDIA card will run whenever needed automatically.
 
-5. Reboot system
+5. Reboot system.
 
+Computer Specifications
+-------------------------
 
-On adeye08 used NVIDIA-Linux-x86_64-430.50.run
+|  Computer name | ACS patch  | GPU Driver
+|---|---|---|
 
-On adeye07 used NVIDIA-Linux-x86_64-450.80.02.run
+| adeye07u | 5.7.5-acso | NVIDIA-Linux-x86_64-450.80.02.run |
 
-Used the acs patch 4.15.5-acso on adeye08 
-
-Used the acs patch 5.7.5-acso on adeye07 
+| adeye08u | 4.15.5-acso | NVIDIA-Linux-x86_64-430.50.run |
 
 
 
@@ -73,4 +74,14 @@ https://www.realtek.com/en/component/zoo/category/network-interface-controllers-
 
 -**Wifi, Killer AX1650** 
 https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubuntu-16-04-without-internet-access/
+
+On adeye08 used NVIDIA-Linux-x86_64-430.50.run
+
+On adeye07 used NVIDIA-Linux-x86_64-450.80.02.run
+
+Used the acs patch 4.15.5-acso on adeye08 
+
+Used the acs patch 5.7.5-acso on adeye07 
+
+
 
