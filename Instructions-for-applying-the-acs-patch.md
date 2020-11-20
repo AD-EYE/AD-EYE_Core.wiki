@@ -55,9 +55,7 @@ Computer Specifications
 
 |  Computer name | ACS patch  | GPU Driver |
 |---|---|---|
-
 | adeye07u | 5.7.5-acso | NVIDIA-Linux-x86_64-450.80.02.run |
-
 | adeye08u | 4.15.5-acso | NVIDIA-Linux-x86_64-430.50.run |
 
 
