@@ -1,11 +1,11 @@
 
-To Download the kernel patch Image and Headers [Click here](https://queuecumber.gitlab.io/linux-acs-override/)
+To Download the kernel patch Image and Headers [click here](https://queuecumber.gitlab.io/linux-acs-override/)
 
 Run the following commands by navigating to the respective folders where we have installed them
 
-`sudo dpkg -i linux-headers-***-acso_***_amd64.deb`
+`sudo dpkg -i linux-headers-*-acso_*_amd64.deb`
 
-`sudo dpkg -i linux-image-***-acso_***_amd64.deb`
+`sudo dpkg -i linux-image-*-acso_*_amd64.deb`
 
 After installing the acs patch we need to reboot the system and select the installed acs patch in GRUB.
 
@@ -18,7 +18,7 @@ Install Network Connectivity Drivers
 | 2.5G Ethernet LINUX driver r8125 (Source) | [Download from web](https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software) or [Download from box](https://kth.app.box.com/file/744717276830) | 
 | Ethernet, Killer E3000 realtek-r8125 (Compiled)  |  [Download from web](https://github.com/awesometic/realtek-r8125-dkms/releases/tag/9.004.01-1) or [Download from box](https://kth.app.box.com/file/744734148672)| 
 | dkms_2.2.0.3-2  |  [Download from box](https://kth.app.box.com/file/744717077500) | 
-| Installing dkms drivers without internet|  [Instructions Here](https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubuntu-16-04-without-internet-access/) | 
+| Installing dkms drivers without internet|  [Instructions here](https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubuntu-16-04-without-internet-access/) | 
 
 Run the following commands by navigating to the respective folders where we have installed them
 
@@ -28,7 +28,7 @@ Run the following commands by navigating to the respective folders where we have
 
 3. `sudo sh autorun.sh` (Source Version before running this command extract the contents and then from the folder created run the file autorun.sh)
 
-4. `sudo dpkg -i realtek-r8125-***_amd64.deb` (Compiled Version)
+   (The alternative is using the compiled version: `sudo dpkg -i realtek-r8125-***_amd64.deb`. Note that it might not work with the acs patch)
 
 5. Reboot the system.
 
