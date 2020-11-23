@@ -21,7 +21,7 @@ Install Network Connectivity Drivers
 
 Run the following commands by navigating to the respective folders where we have installed them
 
-1. `sudo dpkg -i libelf-dev_***-***_amd64.deb`
+1. `sudo dpkg -i libelf-dev_***-***_amd64.deb` (might have a dependency error, if so, just carry on)
 
 2. `sudo sh autorun.sh`
 
