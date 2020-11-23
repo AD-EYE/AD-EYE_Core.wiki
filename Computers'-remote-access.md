@@ -14,6 +14,7 @@ Prior to any usage please book the computer on: https://www.clustermarket.com/
 | adeye06  | Ubuntu  | Teamviewer ID: 1582648652 |
 |   | Windows (virtual machine)  | Teamviewer ID: 1798595751 |
 | adeyelaptop  | Ubuntu  | Teamviewer ID: 556996451 |
+| adeye07  | Ubuntu  | Teamviewer ID: 656211214 |
 
 - password: adeyeTeam
 - user password: adeye
