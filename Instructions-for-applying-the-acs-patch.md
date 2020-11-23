@@ -14,10 +14,10 @@ Install Network Connectivity Drivers
 
 |  Name of the driver | Link to download the driver |
 |---|---|
-| libelf-dev | [Download Here]() |
+| libelf-dev | [Download from box](https://kth.app.box.com/file/744729680334) |
 | 2.5G Ethernet LINUX driver r8125 (Source) | [Download from web](https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software) or [Download from box](https://kth.app.box.com/file/744717276830) | 
 | Ethernet, Killer E3000 realtek-r8125 (Compiled)  |  [Download from web](https://github.com/awesometic/realtek-r8125-dkms/releases/tag/9.004.01-1) [Download from box](https://kth.app.box.com/file/744734148672)| 
-| dkms_2.2.0.3-2  |  [Download Here]() | 
+| dkms_2.2.0.3-2  |  [Download from box](https://kth.app.box.com/file/744717077500) | 
 
 Run the following commands by navigating to the respective folders where we have installed them
 
