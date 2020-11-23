@@ -49,7 +49,9 @@ and edit it to match:
 
 afterwards use: `sudo update-grub` and reboot your system.
 
-Afterwards one can verify if iommu is enabled: `dmesg |grep AMD-Vi`
+Afterwards one can verify if iommu is enabled: 
+`dmesg |grep AMD-Vi` (for AMD CPU)
+`dmesg | grep -i iommu` (for Intel CPU)
 
 ***
 
@@ -132,6 +134,24 @@ echo "vfio-pci" > /sys/bus/pci/devices/0000:02:00.3/driver_override
 
 Then, 
 - place file vfio.conf in /etc/modprobe.d/
+ Add the following:
+```
+    ##merged blacklists. current config chooses nvidia drivers.
+    ##rmmod and modprobe -i do not work here. move kernel module commands to the installed .sh file
+
+    blacklist nouveau
+    blacklist lbm-nouveau
+    options nouveau modeset=0
+    alias nouveau off
+    alias lbm_nouveau off
+
+    #softdep nouveau pre: vfio-pci
+    #softdep nvidia pre: nouveau ##check if this line or softdeps are required at all.
+
+    install vfio-pci /sbin/vfio-pci-override-vga.sh
+    options vfio-pci ids=0000:02:00.0,0000:02:00.1,0000:02:00.2,0000:02:00.3
+```
+
 - place file vfio-pci-override-vga.sh in /sbin/
 - make the .sh file executable "chmod u+x /sbin/vfio-pci-override-vga.sh"
 
