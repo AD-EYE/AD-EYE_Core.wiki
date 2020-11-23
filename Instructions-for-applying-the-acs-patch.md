@@ -25,7 +25,7 @@ Run the following commands by navigating to the respective folders where we have
 
 2. `sudo dpkg -i libelf-dev_***-***_amd64.deb` (might have a dependency error, if so, just carry on)`
 
-3. `sudo sh autorun.sh` (Source Version before running this command extract the contents and then from the folder create run the file autorun)
+3. `sudo sh autorun.sh` (Source Version before running this command extract the contents and then from the folder created run the file autorun.sh)
 
 4. `sudo dpkg -i realtek-r8125-***_amd64.deb` (Compiled Version)
 
