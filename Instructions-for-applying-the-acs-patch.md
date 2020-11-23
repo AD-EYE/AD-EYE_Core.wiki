@@ -21,13 +21,13 @@ Install Network Connectivity Drivers
 
 Run the following commands by navigating to the respective folders where we have installed them
 
-1. `sudo dpkg -i libelf-dev_***-***_amd64.deb` (might have a dependency error, if so, just carry on)
+1. `sudo dpkg -i dkms_***-***_all.deb 
 
-2. `sudo sh autorun.sh`
+2. `sudo dpkg -i libelf-dev_***-***_amd64.deb` (might have a dependency error, if so, just carry on)`
 
-3. `sudo dpkg -i dkms_***-***_all.deb`
+3. `sudo sh autorun.sh` (Source Version before running this command extract the contents and then from the folder create run the file autorun)
 
-4. `sudo dpkg -i realtek-r8125-***_amd64.deb`
+4. `sudo dpkg -i realtek-r8125-***_amd64.deb` (Compiled Version)
 
 5. Reboot the system.
 
