@@ -87,13 +87,14 @@ OpenSSH is required for Test Automation and OpenScenario.
     sudo apt install openssh-client
     sudo apt install openssh-server
 
----------------------------------------------------------------------------
-During the process of running the scripts you may encounter the issue with libGL.so. In that case you need to reinstall the NVIDIA Drivers and run the script again.
-
 Source:
 
 https://help.ubuntu.com/lts/serverguide/openssh-server.html
 
+---------------------------------------------------------------------------
+##### Possible issue while we run script. 
+
+During the process of running the scripts you may encounter the issue with libGL.so. In that case you need to reinstall the NVIDIA Drivers and run the script again.
 
 
 ***
