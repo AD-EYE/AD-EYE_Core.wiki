@@ -1,4 +1,4 @@
-## Install script
+## Cloning the repository
 
 Clone the AD-EYE repository and checkout to the dev branch
 
@@ -6,6 +6,8 @@ Clone the AD-EYE repository and checkout to the dev branch
     cd AD-EYE_Core
     git checkout dev
     git submodule update --init --recursive
+
+## Install script
 
 Modify the boolean `WITH_CUDA` in the file `Helper_Scripts/Install_AD-EYE.bash` to suit your setup.
 Then run: 
@@ -17,13 +19,6 @@ You will be prompted git username and token as the different required repositori
 ## Manual install
 
 ### Getting the repository
-
-Clone the AD-EYE repository and checkout to the dev branch
-
-    git clone https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core.git
-    cd AD-EYE_Core
-    git checkout dev
-    git submodule update --init --recursive
 
 Get all the Autoware repositories
 
