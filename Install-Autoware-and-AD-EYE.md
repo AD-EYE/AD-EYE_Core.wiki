@@ -7,6 +7,8 @@ Clone the AD-EYE repository and checkout to the dev branch
     git checkout dev
     git submodule update --init --recursive
 
+After cloning the repository you can run the script to install Autoware and its dependencies or else you can do them manually by following the steps mentioned below
+
 ## Install script
 
 Modify the boolean `WITH_CUDA` in the file `Helper_Scripts/Install_AD-EYE.bash` to suit your setup.
@@ -84,6 +86,9 @@ OpenSSH is required for Test Automation and OpenScenario.
 
     sudo apt install openssh-client
     sudo apt install openssh-server
+
+---------------------------------------------------------------------------
+During the process of running the scripts you may encounter the issue with libGL.so. In that case you need to reinstall the NVIDIA Drivers and run the script again.
 
 Source:
 
