@@ -9,7 +9,7 @@ Clone the AD-EYE repository and checkout to the dev branch
 
 After cloning the repository you can run the script to install Autoware and its dependencies or else you can do them manually by following the steps mentioned below
 
-## Install script
+## Installation by running the scripts
 
 Modify the boolean `WITH_CUDA` in the file `Helper_Scripts/Install_AD-EYE.bash` to suit your setup.
 Then run: 
@@ -18,7 +18,7 @@ Then run:
 
 You will be prompted git username and token as the different required repositories will be cloned.
 
-## Manual install
+## Manual Installation
 
 ### Getting the repository
 
