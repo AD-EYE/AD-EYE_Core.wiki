@@ -92,9 +92,9 @@ Source:
 https://help.ubuntu.com/lts/serverguide/openssh-server.html
 
 ---------------------------------------------------------------------------
-##### Possible issue while compiling the autoware when we run the script( libGL.so )
+##### Possible issue while compiling the autoware when we run the script (libGL.so)
 
-During the process of compiling the autoware when we run the script `bash Helper_Scripts/Install_AD-EYE.bash` we may encounter an issue related to libGL.so. In that case you need to reinstall the NVIDIA Drivers and run the script again.
+During the process of compiling the autoware we may encounter an issue related to `libGL.so`. In that case, you need to reinstall the NVIDIA Drivers and compile again.
 
 
 ***
