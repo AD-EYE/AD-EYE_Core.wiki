@@ -11,7 +11,7 @@ rosbridge_websocket node will start on the terminal:
 **Launch the web video server:**  
 In a new terminal  
 ```
-  rosrun web_video_server web_video_server    
+  rosrun web_video_server web_video_server
 ```
 web video server node will start on the terminal: 
 ```
