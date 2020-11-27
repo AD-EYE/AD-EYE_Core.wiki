@@ -15,9 +15,9 @@ We can remove the actors by right clicking on the experiment on the top right we
 
 Under the actors search for the ego vehicle (Eg: In this case BMW_X5_SUV_1) under the sensors tab remove the rest except the point cloud sensors. 
 
-It only contains the ego vehicle mounting the point cloud sensors that have **their output mode set in in WorldPosition**. The vehicles to follows a certain path along which it will save measurements as shown in the following picture:
+It only contains the ego vehicle mounting the point cloud sensors that have **their output mode set in in WorldPosition** (to do this right click on the PointCloud sensor and open the. The vehicles to follows a certain path along which it will save measurements as shown in the following picture:
 
-[[Images/Point_cloud_1.png]]
+[[Images/Create-a-point-cloud-map/Point_cloud_1.png]]
 
 The path should be cover as much of the map as possible. Overlaps are not an issue but unnecessarily make the point cloud map bigger. The frequency of the simulation and the speed of the ego vehicle should be set so that there is roughly one measurement each 2 or 3 meters.
 
@@ -27,7 +27,7 @@ The path should be cover as much of the map as possible. Overlaps are not an iss
 In Simulink, the output of the sensors has to be connected with the point cloud map creator block as seen is the next image. The block assumes that four sensors are being used to map. If that were not the case, the block would have to be modified.
 Make sure to set the end of the simulation in Simulink according to the time required to drive the path in PreScan.
 
-[[Images/Point_cloud_2.png]]
+[[Images/Create-a-point-cloud-map/Point_cloud_2.png]]
 
 The pcd files will be saved in the experiment directory.
 
