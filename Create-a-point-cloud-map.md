@@ -12,7 +12,7 @@ Open it in PreScan and remove all the moving actors (this can be done by selecti
 Under the actors look for the ego vehicle (Eg: In this case BMW_X5_SUV_1). In the sensor section, remove all the sensors but the Pointcloud ones. 
 
 
-The Pointcloud sensors must have their output modes set to **WorldPosition**. To do this right click on the PointCloud sensor and open the oject configuration. 
+The Pointcloud sensors must have their output modes set to **WorldPosition**. To do this right click on the PointCloud sensor and open the object configuration. 
 
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/object_configuration.png" width="400">
@@ -49,5 +49,5 @@ Make sure to set the end of the simulation in Simulink according to the time req
 
 The pcd files will be saved in the experiment directory.
 
-Make sure that the pcd files are not containing only zero. This issue can happen sometimes because the point cloud sensors of Prescan output only zeros. The easy fix is to take a working ego vehicle (from the base map mapping for example) and copy-paste it.
+Make sure that the pcd files are not containing only zero. This issue can happen if the property angles of the Pointcloud sensor is set to True in PreScan while the output mode is set to World Position. If that happens change the output mode to Range and back to World position through the oject configuration window (not the property editor!)
 
