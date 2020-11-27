@@ -42,10 +42,13 @@ The path should be cover as much of the map as possible. Overlaps are not an iss
 
 # Simulink
 
-In Simulink, the output of the sensors has to be connected with the point cloud map creator block as seen is the next image. The block assumes that four sensors are being used to map. If that were not the case, the block would have to be modified.
+In Simulink, the output of the sensors has to be connected with the point cloud map creator block as seen is the next image. The block assumes that four sensors are being used to map.
 Make sure to set the end of the simulation in Simulink according to the time required to drive the path in PreScan.
 
-[[Images/Create-a-point-cloud-map/Point_cloud_2.png]]
+
+<p align="center">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/Point_cloud_2.png" width="450">
+</p>
 
 The pcd files will be saved in the experiment directory.
 
