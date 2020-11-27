@@ -51,17 +51,3 @@ The pcd files will be saved in the experiment directory.
 
 Make sure that the pcd files are not containing only zero. This issue can happen sometimes because the point cloud sensors of Prescan output only zeros. The easy fix is to take a working ego vehicle (from the base map mapping for example) and copy-paste it.
 
-# Merge all the PCD files (Not yet completed)
-
-    list = dir('*pcd*.pcd');
-    n = size(list);
-    n = n(1);
-    total_pcd = pcread(list(1).name);
-    for i = 2:n
-        new_pcd = pcread(list(i).name);
-        total_pcd = pcmerge(total_pcd,new_pcd,0.1);
-    end
-    total_pcd2=pcdownsample(total_pcd,'gridAverage',0.5)
-    pcshow(total_pcd2)
-
-The first line makes a list of all the files in the current directory that contain *pcd* in their name and end with .pcd
