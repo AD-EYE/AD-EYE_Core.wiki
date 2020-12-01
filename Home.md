@@ -6,7 +6,7 @@
 **Buidling Blocks:**
 1. ROS (middleware)
 2. PreScan
-3. Autoware
+3. Autoware (nominal channel)
 
 Box folder: [https://kth.app.box.com/folder/53895848591](https://kth.app.box.com/folder/53895848591)
 
