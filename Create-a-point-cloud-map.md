@@ -37,7 +37,7 @@ The vehicles should follows a path along which it will save measurements as show
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/Point_cloud_1.png" width="600">
 </p>
 
-The path should be cover as much of the map as possible. Overlaps are not an issue but unnecessarily make the point cloud map bigger. The frequency of the simulation and the speed of the ego vehicle should be set so that there is roughly one measurement each 5 meters.
+The path should be cover as much of the map as possible. Overlaps are not an issue but unnecessarily make the point cloud map bigger. The frequency of the simulation and the speed of the ego vehicle should be set so that there is roughly one measurement each 5 meters (the easiest way to do so is to set the speed profile to constant at 5m/s and the frame rate of the sensors to 1Hz).
 
 
 # Simulink
