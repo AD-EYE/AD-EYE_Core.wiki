@@ -8,9 +8,10 @@
 2. PreScan
 3. Autoware (nominal channel)
 
-**Usefl Links:**
-Box folder: [https://kth.app.box.com/folder/53895848591](https://kth.app.box.com/folder/53895848591)
-Trello: [https://trello.com/b/kBRz7fwb/ad-eye](https://trello.com/b/kBRz7fwb/ad-eye)
+**Useful Links:**
+
+* Box folder: [https://kth.app.box.com/folder/53895848591](https://kth.app.box.com/folder/53895848591)
+* Trello: [https://trello.com/b/kBRz7fwb/ad-eye](https://trello.com/b/kBRz7fwb/ad-eye)
 
 **Platform Capabilities:**
 
