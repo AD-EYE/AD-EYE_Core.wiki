@@ -1,8 +1,6 @@
-## Full frame tree (wih fake localization)
+## Full frame tree (with fake localization)
 
-[FrameTreeFull.png](Images/Frames-Description/FrameTreeFull.png)
-
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeFull.png" target="_blank">
+<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeFull.png">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeFull.png" width="1400">
 </a>
 
@@ -10,19 +8,19 @@
 
 ### With NDT matching
 
-<p>
+<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalNDT.png">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalNDT.png" width="1400">
-</p>
+</a>
 
 
 ### With Fake Localization
 
-<p>
+<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalFakeLoc.png">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalFakeLoc.png" width="1400">
-</p>
+</a>
 
 ## Safety channel frames
 
-<p>
+<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeSafetyChannel.png">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeSafetyChannel.png" width="800">
-</p>
+</a>
