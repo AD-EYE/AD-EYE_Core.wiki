@@ -2,9 +2,9 @@
 
 [FrameTreeFull.png](Images/Frames-Description/FrameTreeFull.png)
 
-<p>
+<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeFull.png">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeFull.png" width="1400">
-</p>
+</a>
 
 ## Nominal channel frames
 
