@@ -7,7 +7,6 @@ for f in *.md; do
  echo "<ins>"
  echo "$f"
  echo "</ins>"
- echo "___";
  echo "";
  echo "";
  cat "$f";

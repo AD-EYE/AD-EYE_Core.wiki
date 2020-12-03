@@ -4,7 +4,6 @@ ___
 <ins>
 Add-road-and-actors-to-Pex-file.md
 </ins>
-___
 
 
 # Process to add road or actor on the Pex file
@@ -80,7 +79,6 @@ ___
 <ins>
 AD-EYE-on-PX2.md
 </ins>
-___
 
 
 # Current versions
@@ -287,7 +285,6 @@ ___
 <ins>
 Behavior-selector.md
 </ins>
-___
 
 
 
@@ -298,7 +295,6 @@ ___
 <ins>
 BugAutoware.md
 </ins>
-___
 
 
 # Bug report following the installation of Autoware : 
@@ -429,7 +425,6 @@ ___
 <ins>
 Change-Starting-Position-and-Goal.md
 </ins>
-___
 
 
 ## On Simulation Computer (Windows)
@@ -472,7 +467,6 @@ ___
 <ins>
 Cloning-the-VM.md
 </ins>
-___
 
 
 ## Copying the VM
@@ -518,7 +512,6 @@ ___
 <ins>
 Computer-setup.md
 </ins>
-___
 
 
 # Install NVIDIA Driver
@@ -555,7 +548,6 @@ ___
 <ins>
 Computers'-remote-access.md
 </ins>
-___
 
 
 
@@ -597,7 +589,6 @@ ___
 <ins>
 Configure-PC-name-and-user-account.md
 </ins>
-___
 
 
 # Change computer name
@@ -640,7 +631,6 @@ ___
 <ins>
 Conventions.md
 </ins>
-___
 
 
 In order to have a coherent codebase despite a large number of people working on the project, the conventions presented on this page need to be followed.
@@ -698,7 +688,6 @@ ___
 <ins>
 Create-a-point-cloud-map.md
 </ins>
-___
 
 
 # PreScan GUI
@@ -758,7 +747,6 @@ ___
 <ins>
 Create-a-vector-map.md
 </ins>
-___
 
 
 # Execution
@@ -796,7 +784,6 @@ ___
 <ins>
 Create-map-from-OpenStreetMap.md
 </ins>
-___
 
 
 # Retrieve 3D shape of buildings
@@ -895,7 +882,6 @@ ___
 <ins>
 Creating-an-OpenSCENARIO-file-with-Variations.md
 </ins>
-___
 
 
 * Create or Reuse and OpenSCENARIO file (.xosc) and change the name of the actors accordingly to the actors in the Prescan map. 
@@ -933,7 +919,6 @@ ___
 <ins>
 Creating-map-for-OpenSCENARIO.md
 </ins>
-___
 
 
 # Create map in Prescan
@@ -960,7 +945,6 @@ ___
 <ins>
 Detection.md
 </ins>
-___
 
 
 # Detection diagram
@@ -1017,7 +1001,6 @@ ___
 <ins>
 Documenting-your-work.md
 </ins>
-___
 
 
 # Code Documentation v0.1
@@ -1089,7 +1072,6 @@ ___
 <ins>
 Error_1_VcPP.md
 </ins>
-___
 
 
 Issue Seems to be related to conflicting python installations
@@ -1104,7 +1086,6 @@ ___
 <ins>
 Extract-GPS-data-from-car-data.md
 </ins>
-___
 
 
 On the folder downloads, there is a folder name gnss. Enter to this folder. 
@@ -1119,7 +1100,6 @@ ___
 <ins>
 Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan.md
 </ins>
-___
 
 
 # Summary
@@ -1233,7 +1213,6 @@ ___
 <ins>
 Files-Walkthrough.md
 </ins>
-___
 
 
 # File by File Walkthrough of the VectorMapper
@@ -1510,7 +1489,6 @@ ___
 <ins>
 Frames-Description.md
 </ins>
-___
 
 
 ## Full frame tree (with fake localization)
@@ -1556,7 +1534,6 @@ ___
 <ins>
 Function-Walkthrough.md
 </ins>
-___
 
 
 * **OpenScenarioMod.m:** Creates multiple .xosc files when a [x,y,z] (x is the first value of the array, z the end, y the step value.) object is detected. Then creates multiple .xosc files based on this array. _Inputs:_ name_experiment (name of the original .xosc file).  _Outputs:_ listOfNames (array with the names of the created .xosc files).
@@ -1602,7 +1579,6 @@ ___
 <ins>
 General-Description-VM.md
 </ins>
-___
 
 
 ﻿
@@ -1680,7 +1656,6 @@ ___
 <ins>
 General-diagram.md
 </ins>
-___
 
 
 
@@ -1691,7 +1666,6 @@ ___
 <ins>
 Home.md
 </ins>
-___
 
 
 [AD-EYE](https://www.adeye.se/) is a platform for Automated Driving, primarily for the purposes of functional safety.
@@ -1731,7 +1705,6 @@ ___
 <ins>
 Installation.md
 </ins>
-___
 
 
 
@@ -1768,7 +1741,6 @@ ___
 <ins>
 Install-Autoware-and-AD-EYE.md
 </ins>
-___
 
 
 ## Cloning the repository
@@ -1877,7 +1849,6 @@ ___
 <ins>
 Install-Autoware-PX2.md
 </ins>
-___
 
 
 # Updates
@@ -2018,7 +1989,6 @@ ___
 <ins>
 Install-CUDA-and-ssdCaffe.md
 </ins>
-___
 
 
 Installation of NVIDIA Driver, CUDA and cuDNN
@@ -2400,7 +2370,6 @@ ___
 <ins>
 Install-Matlab.md
 </ins>
-___
 
 
 Matlab version should be **2019a or lower** to be compatible with Prescan 2020.1.
@@ -2435,7 +2404,6 @@ ___
 <ins>
 Install-PreScan.md
 </ins>
-___
 
 
 The four installation files are in the box folder: https://kth.app.box.com/folder/53896402743. They must be placed on the desktop and the .exe one should be ran.
@@ -2458,7 +2426,6 @@ ___
 <ins>
 Install-ROS-Kinetic.md
 </ins>
-___
 
 
 ## Setup your sources.list
@@ -2497,7 +2464,6 @@ ___
 <ins>
 Install-VectorMapper.md
 </ins>
-___
 
 
 ## Cloning the repository
@@ -2564,7 +2530,6 @@ ___
 <ins>
 Instructions-for-applying-the-acs-patch.md
 </ins>
-___
 
 
 
@@ -2640,7 +2605,6 @@ ___
 <ins>
 Known-bugs-and-possible-workarounds.md
 </ins>
-___
 
 
 [Visual C++ Runtime Library: Runtime Error](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Error_1_VcPP)
@@ -2655,7 +2619,6 @@ ___
 <ins>
 Login-loop-in-Ubuntu-after-security-update-of-the-kernel.md
 </ins>
-___
 
 
 After updating the Ubuntu Kernel due to a security patch, the computer might get to a login loop. In that case, it is not possible to login into the user account.
@@ -2667,7 +2630,6 @@ ___
 <ins>
 Modding-Cities-Skylines-game.md
 </ins>
-___
 
 
 # Summary
@@ -2792,7 +2754,6 @@ ___
 <ins>
 Nvidia-Drive-PX2-Hardware.md
 </ins>
-___
 
 
 ## General Specification
@@ -2868,7 +2829,6 @@ ___
 <ins>
 One-Computer-Setup.md
 </ins>
-___
 
 
 # One Computer Setup
@@ -3181,7 +3141,6 @@ ___
 <ins>
 pointcloud_map_from_rosbag.md
 </ins>
-___
 
 
 # Autoware
@@ -3342,7 +3301,6 @@ ___
 <ins>
 PreScan-Code-Generator.md
 </ins>
-___
 
 
 # Visual Studio required components
@@ -3386,7 +3344,6 @@ ___
 <ins>
 PreScan-Matlab-setup.md
 </ins>
-___
 
 
 run('C:/Program Files/PreScan/PreScan_8.6.0/prescan_startup.p')
@@ -3400,7 +3357,6 @@ ___
 <ins>
 Raw-documents.md
 </ins>
-___
 
 
 |File|
@@ -3425,7 +3381,6 @@ ___
 <ins>
 RCV-state-machine.md
 </ins>
-___
 
 
 The RCV state machine is entirely in `manager.py`.
@@ -3452,7 +3407,6 @@ ___
 <ins>
 Retrain-a-CNN-with-ssdCaffe.md
 </ins>
-___
 
 
 **Source:** https://github.com/Coldmooon/SSD-on-Custom-Dataset
@@ -3505,7 +3459,6 @@ ___
 <ins>
 ROS-message-sizes-in-Simulink.md
 </ins>
-___
 
 
 ## The issue
@@ -3532,7 +3485,6 @@ ___
 <ins>
 Run-a-simulation.md
 </ins>
-___
 
 
 ## Linux computer
@@ -3603,7 +3555,6 @@ ___
 <ins>
 Run-a-test-automation-experiment.md
 </ins>
-___
 
 
 The test automation related files are contained `AD-EYE_Core/AD-EYE/TA/`.
@@ -3679,7 +3630,6 @@ ___
 <ins>
 Running-an-OpenScenario.md
 </ins>
-___
 
 
 * In `AD-EYE/OpenScenario`, open `TA_OpenSCENARIO_interface.m`.
@@ -3720,7 +3670,6 @@ ___
 <ins>
 Running-the-GUI.md
 </ins>
-___
 
 
 **Launch the rosbridge server:**  
@@ -3842,7 +3791,6 @@ ___
 <ins>
 _Sidebar.md
 </ins>
-___
 
 
 ## Home
@@ -3901,7 +3849,6 @@ ___
 <ins>
 Software.md
 </ins>
-___
 
 
 # Software versions
@@ -3941,7 +3888,6 @@ ___
 <ins>
 Startup_tasks.md
 </ins>
-___
 
 
 # Windows
@@ -3995,7 +3941,6 @@ ___
 <ins>
 Store-static-grid-map-layer-in-file.md
 </ins>
-___
 
 
 
@@ -4159,7 +4104,6 @@ ___
 <ins>
 Use-python-scripts-on-bag_tools.md
 </ins>
-___
 
 
 For all functions explain after you to have install a catkin worspace with bag_tools
@@ -4185,7 +4129,6 @@ ___
 <ins>
 VectorMapper-Rules.md
 </ins>
-___
 
 
 ﻿
@@ -4254,7 +4197,6 @@ ___
 <ins>
 Version-Control.md
 </ins>
-___
 
 
 ## Branching conventions
@@ -4314,7 +4256,6 @@ ___
 <ins>
 Video-creation.md
 </ins>
-___
 
 
 ## Video template:
