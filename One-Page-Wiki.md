@@ -769,7 +769,6 @@ In order to get real world data, we use OpenStreetMap.
 There are some tools that can extract 3D building data from OpenStreetMap.
 For example here, using https://cadmapper.com/pro/home
 
-![Extracting buildings from OpenStreetMap](Images/dae_from_osm_data.png)
 
 _Make sure that the include 3D buildings option (bottom left) in the screenshot is
 selected._
@@ -787,7 +786,6 @@ Here again, we use OpenStreetMap. The extraction can be done directly through th
 There is an **Export** option on the top bar that allows you to select an area,
 then export it into a `.osm` file
 
-![Extracting road networks definitions from OpenStreetMap](Images/osm_export.png)
 
 We end up here with an `.osm` file.
 
@@ -820,7 +818,6 @@ To create a UL Element, go to \
 `Tools` -> `User Library Elements Wizard...` \
 Then, add a new folder if you don't have any and click on `New Element`.
 
-![New User Library Element](Images/new_UL_element.png)
 
 Then, you can leave everything as default, you just need to specify a name
 (on step 2) and the `.dae` file on step 3.
@@ -1454,7 +1451,6 @@ Frames-Description.md
 
 ## Full frame tree (with fake localization)
 
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeFull.png">
 </a>
 
 ## Nominal channel frames
@@ -1474,13 +1470,11 @@ Frames-Description.md
 
 ### With NDT matching
 Whith `ndt_matching` localization the `base_link` frame is connected to the `map` frame by the `/ndt_matching` node.
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalNDT.png">
 </a>
 
 
 ### With Fake Localization
 Whith `fake localization` the `base_link` frame is connected to the `gps` frame by the `/gps_to_base_link` node defined in the `my_fake_localization.launch` file.
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalFakeLoc.png">
 </a>
 
 ## Safety channel frames
@@ -1492,7 +1486,6 @@ The safety channel defines two frames descried in the table below.
 |`SSMP_map`|A global frame used for safety channel grid map.|
 |`SSMP_base_link`|The car frame according the the safety channel.|
 
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeSafetyChannel.png">
 </a>\newline
 <ins>
 Function-Walkthrough.md
@@ -3076,7 +3069,6 @@ Autoware gives the node _ndt_mapping_, which can be used in order to create poin
 
 In the _Autoware manager_, _computing_ tab, then _Localization_ and _lidar_localize_ section. Click on _app_ to tweak parameters.
 
-![Autware ndt_mapping module](Images/ndt_mapping.png)
 
 We can chose to use the IMU and/or the odometry data in order to improve results.
 
@@ -3167,7 +3159,6 @@ We run it with the command
 Now, the painful part begins, we use the _static_transform_publisher_ to move the second map by hand. \
 `static_transform_publisher x y z yaw pitch roll map map2`
 
-![Applying manual transformation](Images/merging_maps.png)
 
 When you have found the perfect transformation for your second map, you can apply it to the point cloud (with Matlab for example).
 
@@ -3284,12 +3275,10 @@ Raw-documents.md
 
 |File|
 |--|
-|[General_Diagram.png](files/1.General_Diagram.png)|
 |[General_Diagram.vsdx](files/1.General_Diagram.vsdx)|
 |[Vector_map_visio.vsdx](files/1.Vector_map_visio.vsdx)|
 |[Lane_change-Code_diagram.vsdx](files/2.Lane_change-Code_diagram.vsdx)|
 |[Trafic_light_recognition-Code_diagram.vsdx](files/2.Trafic_light_recognition-Code_diagram.vsdx)|
-|[Behavior_Selector_Flowchart.jpg](files/3.Behavior_Selector-Flowchart.jpg)|
 |[Behavior_Selector_Flowchart.vsdx](files/3.Behavior_Selector-Flowchart.vsdx)|
 |[Cost_Calculation_Flowchart.vsdx](files/4.Cost_Calculation-Flowchart.vsdx)|
 |[Git_diagram.vsdx](files/5.Git_diagram.vsdx)|
@@ -3342,7 +3331,6 @@ Bug Report:
     img_file=$bash_dir/$dataset"_img.txt"
     cp $dataset_file $img_file
     sed -i "s/^/$name\/JPEGImages\//g" $img_file
-    sed -i "s/\r\r$/.jpg/g" $img_file
 
     label_file=$bash_dir/$dataset"_label.txt"
     cp $dataset_file $label_file
@@ -3870,7 +3858,6 @@ order to save the position of the car each time the lidar saves a `.pcd` file.
 In order to do so, the frequency at which the `.pcd` files and the position are saved should be the same. \
 One way to do it is the synchronize the sample time of the saving block with the frame rate of the lidar.
 
-![Adjusting the sample time of the matlab block](Images/adjustSampleTime.png)
 
 _It might also be possible to do it with the Prescan simulation frequency._
 
@@ -3891,7 +3878,6 @@ the `Simulation` folder.
 
 Here is an example of results we had for the KTH map.
 
-![KTH staticObject occupancy with raytracing method](Images/raytraced_kth_gridmap.png)
 
 _The result can be improved by tweaking some parameters like the shrink factor, when extracting the
 boundaries of each point cloud. Or even by skipping this step (but it will increase a lot
@@ -3961,7 +3947,6 @@ node crashes if polygons are not triangles._
 Then, it seems like only cells under a building have values. Elsewhere nothing appears
 (maybe a special value like NaN or something).
 
-![Mesh to grid map result without the ground](Images/mesh_to_gm_no_ground.png)
 
 **Problem:** working on 3D model implies that the grid placement should be considered
 (in BOTH translation and rotation (like it should have been done in Prescan)).
@@ -3979,7 +3964,6 @@ a point cloud. It takes every points and evaluates its height to determine if th
 Unfortunately, this kind of method needs a huge density point cloud. So it didn't worked for us,
 or point cloud is not dense enough and the result is not consistent.
 
-![Bad result with the grid_map_pcl tool](Images/gm_pcl_badresult.png)
 
 ## Point cloud process with Autoware
 
@@ -4006,7 +3990,6 @@ But Unfortunately not at all.
 
 _By the way, the mesh was so heavy we couldn't move the canvas._
 
-![Base Map meshed from point cloud with matlab](Images/matlab_mesh_map.png)
 \newline
 <ins>
 Use-python-scripts-on-bag_tools.md
