@@ -1,5 +1,5 @@
 This page is a concatenation of all the others for easy ctrl-f.
- represent the name of the file containing the text that follows
+The underlined text ending by .md represents the name of the file containing the text that follows
 ___
 <ins>
 Add-road-and-actors-to-Pex-file.md
