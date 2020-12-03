@@ -7,11 +7,13 @@ for f in *.md; do
  echo "<ins>"
  echo "$f"
  echo "</ins>"
+ echo "___" >> out;
  echo "";
  echo "";
  cat "$f";
  echo "";
  echo "";
+ echo "___" >> out;
 done >> out && mv out One-Page-Wiki.md
 grep -v "\[\[" One-Page-Wiki.md > out
 mv out One-Page-Wiki.md
