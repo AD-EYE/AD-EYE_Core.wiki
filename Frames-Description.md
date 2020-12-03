@@ -20,14 +20,14 @@
 |`tl_camera`|Traffic light camera sensor frame.|
 
 ### With NDT matching
-
+Whith `ndt_matching` localization the `base_link` frame is connected to the `map` frame by the `/ndt_matching` node.
 <a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalNDT.png">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalNDT.png" width="1400">
 </a>
 
 
 ### With Fake Localization
-
+Whith `fake localization` the `base_link` frame is connected to the `gps` frame by the `/gps_to_base_link` node defined in the `my_fake_localization.launch` file.
 <a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalFakeLoc.png">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalFakeLoc.png" width="1400">
 </a>
