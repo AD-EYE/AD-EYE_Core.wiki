@@ -1,9 +1,11 @@
 This page is a concatenation of all the others for easy ctrl-f.
+ represent the name of the file containing the text that follows
 ___
 <ins>
 Add-road-and-actors-to-Pex-file.md
 </ins>
-\newline
+
+
 # Process to add road or actor on the Pex file
 
 Create a new experiment with Prescan or use existing one.
@@ -75,7 +77,8 @@ When you build the map, it is possible an index error appear, like in the pictur
 <ins>
 AD-EYE-on-PX2.md
 </ins>
-\newline
+
+
 # Current versions
 * Embedded plateform: PX2 AutoChauffeur(P2379)
 * Ubuntu: 16.04
@@ -278,14 +281,16 @@ Ubuntu 16.04 on PX2 has less than 6 Gb RAM space, while Autoware installation ma
 <ins>
 Behavior-selector.md
 </ins>
-\newline
+
+
 
 
 \newline
 <ins>
 BugAutoware.md
 </ins>
-\newline
+
+
 # Bug report following the installation of Autoware : 
 
 
@@ -412,7 +417,8 @@ of Autoware \newline
 <ins>
 Change-Starting-Position-and-Goal.md
 </ins>
-\newline
+
+
 ## On Simulation Computer (Windows)
 
 ### To change starting point:
@@ -420,13 +426,11 @@ Change-Starting-Position-and-Goal.md
 Open PreScan GUI and open a PreScan simulation world (for example: W01_BASE_Map --> Simulation --> W01_BASE_Map.pex)
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_changePosition.png" width="500">
 </p>
 
 To change starting point, drag and drop the main car at the desired position.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_newPosition.png" width="500">
 </p>
 
 
@@ -435,19 +439,16 @@ To change starting point, drag and drop the main car at the desired position.
 Open the Simulink model and double click on the ego vehicle.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_mainCar.png" width="500">
 </p>
 
 Change Coordinates of the inputs to the `ROS Send Goal` block.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_changeCordinates.png" width="500">
 </p>
 
 To get the quaternions, check the following [website](https://quaternions.online/). On PreScan GUI, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car's orientation only the Euler angle around z has should be non zero.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_quaternions.png" width="500">
 </p>
 
 
@@ -456,7 +457,8 @@ To get the quaternions, check the following [website](https://quaternions.online
 <ins>
 Cloning-the-VM.md
 </ins>
-\newline
+
+
 ## Copying the VM
 
 To restore a virtual machine the content of the hard drive usually named `w10.qcow2` must be copied to `/var/lib/libvirt/images`.
@@ -498,7 +500,8 @@ source: https://www.thomas-krenn.com/en/wiki/Saving_Iptables_Firewall_Rules_Perm
 <ins>
 Computer-setup.md
 </ins>
-\newline
+
+
 # Install NVIDIA Driver
 
 # Install netgear A6100 wifi adapter
@@ -531,7 +534,8 @@ Wifi adapter: https://askubuntu.com/questions/1027094/netgear-a6100-ac600-wifi-a
 <ins>
 Computers'-remote-access.md
 </ins>
-\newline
+
+
 
 ## Booking rules
 
@@ -569,7 +573,8 @@ Sometimes the connection to the virtual machine is not possible. In that case tr
 <ins>
 Configure-PC-name-and-user-account.md
 </ins>
-\newline
+
+
 # Change computer name
 
 To avoid having issues with loosing sudo access to display respect the following step to modify the computer name in Ubuntu 16.04.
@@ -608,7 +613,8 @@ Click unlock and add an administrator account. Put a password by clicking on _ac
 <ins>
 Conventions.md
 </ins>
-\newline
+
+
 In order to have a coherent codebase despite a large number of people working on the project, the conventions presented on this page need to be followed.
 
 ## Folder conventions
@@ -662,7 +668,8 @@ Naming checklist:
 <ins>
 Create-a-point-cloud-map.md
 </ins>
-\newline
+
+
 # PreScan GUI
 
 The process of creating a point cloud map is done in Simulink on windows computer, without using ROS on Ubuntu. We will make the ego vehicle follow a predefined trajectory for the mapping, thus not needing the autonomous driving intelligence and ROS.
@@ -680,18 +687,15 @@ Under the actors look for the ego vehicle (Eg: In this case BMW_X5_SUV_1). In th
 The Pointcloud sensors must have their output modes set to **WorldPosition**. To do this right click on the PointCloud sensor and open the object configuration. 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/object_configuration.png" width="400">
 </p>
 The following windows should appear and the World position mode can be selected in the Basic tab:
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/world_position.png" width="600">
 </p>
 
 Click ok and make sure that in the property editor on the right side the field Angle is set to False as in the following picture.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/property_editor.png" width="300">
 </p>
 
 
@@ -699,7 +703,6 @@ Click ok and make sure that in the property editor on the right side the field A
 The vehicles should follows a path along which it will save measurements as shown in the following picture:
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/Point_cloud_1.png" width="600">
 </p>
 
 The path should be cover as much of the map as possible. Overlaps are not an issue but unnecessarily make the point cloud map bigger. The frequency of the simulation and the speed of the ego vehicle should be set so that there is roughly one measurement each 5 meters (the easiest way to do so is to set the speed profile to constant at 5m/s and the frame rate of the sensors to 1Hz).
@@ -712,7 +715,6 @@ Make sure to set the end of the simulation in Simulink according to the time req
 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/Point_cloud_2.png" width="450">
 </p>
 
 The pcd files will be saved in the experiment directory.
@@ -723,7 +725,8 @@ Make sure that the pcd files are not containing only zero. This issue can happen
 <ins>
 Create-a-vector-map.md
 </ins>
-\newline
+
+
 # Execution
 
 Modify the variable **PEX_FILE_LOCATION** in the file **main.py** in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the pex file that should be transformed into a vector map.
@@ -757,7 +760,8 @@ The documentation is saved in `~/Pex_Data_Extraction/doc/_build`.\newline
 <ins>
 Create-map-from-OpenStreetMap.md
 </ins>
-\newline
+
+
 # Retrieve 3D shape of buildings
 
 In order to get real world data, we use OpenStreetMap.
@@ -855,7 +859,8 @@ modifications may have made the roads not accurate with the real path).
 <ins>
 Creating-an-OpenSCENARIO-file-with-Variations.md
 </ins>
-\newline
+
+
 * Create or Reuse and OpenSCENARIO file (.xosc) and change the name of the actors accordingly to the actors in the Prescan map. 
 
 * Change the name of the ego vehicle to 'Ego'.
@@ -889,7 +894,8 @@ Some parameters can be specified in the OpenScenario file but will only generate
 <ins>
 Creating-map-for-OpenSCENARIO.md
 </ins>
-\newline
+
+
 # Create map in Prescan
 
 * Create the map in Prescan that you want to use with the actors you want. Add cameras to the actors to 
@@ -912,7 +918,8 @@ let them be visible in Simulink (see Wiki -> Execution-> Run a simulation ).
 <ins>
 Detection.md
 </ins>
-\newline
+
+
 # Detection diagram
 
 _The white nodes are part of Autoware, while the blue ones are custom nodes that are included in the Adeye package._
@@ -965,7 +972,8 @@ Adapts the message containing the information about the tracked objects to the r
 <ins>
 Documenting-your-work.md
 </ins>
-\newline
+
+
 # Code Documentation v0.1
 
 This is the official documetation for getting started to work on code documentation for the Ad-Eye project.
@@ -1033,7 +1041,8 @@ go about documenting their code, but as a group Ad-Eye adheres to the following 
 <ins>
 Error_1_VcPP.md
 </ins>
-\newline
+
+
 Issue Seems to be related to conflicting python installations
 Workaround: 
 Open command line, 
@@ -1044,7 +1053,8 @@ open prescanstart.exe from the same terminal\newline
 <ins>
 Extract-GPS-data-from-car-data.md
 </ins>
-\newline
+
+
 On the folder downloads, there is a folder name gnss. Enter to this folder. 
 
 On the Matlab code name: extract_GPS_data, change the variable name 'Path_to_file' and enter the path to file pose.txt in the forlder gnss of the data base. 
@@ -1055,7 +1065,8 @@ Cart_data is a matrix. The first colomn is x coordonate, the second y coordonate
 <ins>
 Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan.md
 </ins>
-\newline
+
+
 # Summary
 
 * [Extraction 3D models](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan#extracting-3d-models)
@@ -1165,7 +1176,8 @@ Note: Once the model saved, PreScan has to be launched again to take into accoun
 <ins>
 Files-Walkthrough.md
 </ins>
-\newline
+
+
 # File by File Walkthrough of the VectorMapper
 
 ## Utils.py
@@ -1438,11 +1450,11 @@ The road list is an input given by the parse module. All the other lists are fil
 <ins>
 Frames-Description.md
 </ins>
-\newline
+
+
 ## Full frame tree (with fake localization)
 
 <a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeFull.png">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeFull.png" width="1400">
 </a>
 
 ## Nominal channel frames
@@ -1463,14 +1475,12 @@ Frames-Description.md
 ### With NDT matching
 Whith `ndt_matching` localization the `base_link` frame is connected to the `map` frame by the `/ndt_matching` node.
 <a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalNDT.png">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalNDT.png" width="1400">
 </a>
 
 
 ### With Fake Localization
 Whith `fake localization` the `base_link` frame is connected to the `gps` frame by the `/gps_to_base_link` node defined in the `my_fake_localization.launch` file.
 <a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalFakeLoc.png">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalFakeLoc.png" width="1400">
 </a>
 
 ## Safety channel frames
@@ -1483,12 +1493,12 @@ The safety channel defines two frames descried in the table below.
 |`SSMP_base_link`|The car frame according the the safety channel.|
 
 <a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeSafetyChannel.png">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeSafetyChannel.png" width="800">
 </a>\newline
 <ins>
 Function-Walkthrough.md
 </ins>
-\newline
+
+
 * **OpenScenarioMod.m:** Creates multiple .xosc files when a [x,y,z] (x is the first value of the array, z the end, y the step value.) object is detected. Then creates multiple .xosc files based on this array. _Inputs:_ name_experiment (name of the original .xosc file).  _Outputs:_ listOfNames (array with the names of the created .xosc files).
 
 * **API_main.m:** Main function which calls the other function to create the OpenSCENARIO dynamics. _Inputs:_ name_ego (the name of the ego vehicle in Prescan), name_experiment (name of the Prescan experiment) and name_experiment_template (name .xosc file).  _Outputs:_ -.
@@ -1530,7 +1540,8 @@ Function-Walkthrough.md
 <ins>
 General-Description-VM.md
 </ins>
-\newline
+
+
 ﻿
 
 
@@ -1548,7 +1559,6 @@ knowledge about the VM format that is not in this wiki, feel free to complete it
 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/csvFiles_Diagram.png" width="700">
 </p>
 
 
@@ -1605,14 +1615,16 @@ If that happens, the modifications to fix the vector mapper are to be done in `p
 <ins>
 General-diagram.md
 </ins>
-\newline
+
+
 
 
 \newline
 <ins>
 Home.md
 </ins>
-\newline
+
+
 [AD-EYE](https://www.adeye.se/) is a platform for Automated Driving, primarily for the purposes of functional safety.
 
 
@@ -1648,7 +1660,8 @@ Home.md
 <ins>
 Installation.md
 </ins>
-\newline
+
+
 
 ___
 ## Dual computer setup
@@ -1681,7 +1694,8 @@ ___
 <ins>
 Install-Autoware-and-AD-EYE.md
 </ins>
-\newline
+
+
 ## Cloning the repository
 
 Clone the AD-EYE repository and checkout to the dev branch
@@ -1786,7 +1800,8 @@ During the process of compiling the autoware we may encounter an issue related t
 <ins>
 Install-Autoware-PX2.md
 </ins>
-\newline
+
+
 # Updates
 Ubuntu 16.04 with proposed packages 2018/10/22:
 
@@ -1923,7 +1938,8 @@ https://github.com/CPFL/Autoware/blob/master/docs/en/installation_with_drivepx2.
 <ins>
 Install-CUDA-and-ssdCaffe.md
 </ins>
-\newline
+
+
 Installation of NVIDIA Driver, CUDA and cuDNN
 =============================================
 
@@ -2301,7 +2317,8 @@ source: https://xcat-docs.readthedocs.io/en/stable/advanced/gpu/nvidia/verify_cu
 <ins>
 Install-Matlab.md
 </ins>
-\newline
+
+
 Matlab version should be **2019a or lower** to be compatible with Prescan 2020.1.
 Instructions to download Matlab can be found [here](https://intra.kth.se/it/programvara-o-system/programvara/installera/download/matlab-sso/mathworks-sign-in-and-activate-1.998290).
 
@@ -2332,7 +2349,8 @@ mklink C:\Users\adeye\Documents\MATLAB\adeye_lib.slx C:\Users\adeye\AD-EYE_Core\
 <ins>
 Install-PreScan.md
 </ins>
-\newline
+
+
 The four installation files are in the box folder: https://kth.app.box.com/folder/53896402743. They must be placed on the desktop and the .exe one should be ran.
 
 The user defined library folder directory should be set to `AD_EYE_Core\Prescan_models`.
@@ -2351,7 +2369,8 @@ License string: 26000@licensa.iip.kth.se
 <ins>
 Install-ROS-Kinetic.md
 </ins>
-\newline
+
+
 ## Setup your sources.list
 `sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'`
 
@@ -2386,7 +2405,8 @@ http://wiki.ros.org/kinetic/Installation/Ubuntu
 <ins>
 Install-VectorMapper.md
 </ins>
-\newline
+
+
 ## Cloning the repository
 
 Open a terminal in the `AD-EYE_Core` folder. Make sure you are in the `dev` branch and type the following command:
@@ -2420,7 +2440,6 @@ This will clone the `Pex_Data_Extraction` (vector mapper) repository which is a 
 Run the vector mapper on W01_base_map following the instructions [here.](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Create-a-vector-map)
 If there was no error the folder `AD-EYE_Core/Pex_Data_Extraction/pex2csv/csv` should now contain ten files.
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/vector_mapper_csv_files.png" width="550">
 </p> 
 
 If the folder is not there and the execution of main.py end with an error then the folder needs to be created by hand.
@@ -2450,7 +2469,8 @@ Support for traffic lights is not visible in the vector map plot that follows it
 <ins>
 Instructions-for-applying-the-acs-patch.md
 </ins>
-\newline
+
+
 
 To Download the kernel patch Image and Headers [click here](https://queuecumber.gitlab.io/linux-acs-override/)
 
@@ -2522,7 +2542,8 @@ Tutorial: https://www.youtube.com/watch?v=JBEzshbGPhQ (guide for ACS Kernel patc
 <ins>
 Known-bugs-and-possible-workarounds.md
 </ins>
-\newline
+
+
 [Visual C++ Runtime Library: Runtime Error](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Error_1_VcPP)
 
 [Installation of Autoware: Bugs and how to fix them](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/BugAutoware)
@@ -2533,7 +2554,8 @@ Known-bugs-and-possible-workarounds.md
 <ins>
 Login-loop-in-Ubuntu-after-security-update-of-the-kernel.md
 </ins>
-\newline
+
+
 After updating the Ubuntu Kernel due to a security patch, the computer might get to a login loop. In that case, it is not possible to login into the user account.
 
 The fix to this problem is to reinstall the NVIDIA Drivers using the virtual console (Ctrl)+(Alt)+(F1).
@@ -2541,7 +2563,8 @@ The fix to this problem is to reinstall the NVIDIA Drivers using the virtual con
 <ins>
 Modding-Cities-Skylines-game.md
 </ins>
-\newline
+
+
 # Summary
 * [Get Started](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Modding-Cities-Skylines-game#get-started)
   * [Useful Links](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Modding-Cities-Skylines-game#useful-links)
@@ -2662,7 +2685,8 @@ and **paste**
 <ins>
 Nvidia-Drive-PX2-Hardware.md
 </ins>
-\newline
+
+
 ## General Specification
 
 **Computing:** 
@@ -2734,7 +2758,8 @@ Below are some of the parameters generated by `deviceQuery` stated.
 <ins>
 One-Computer-Setup.md
 </ins>
-\newline
+
+
 # One Computer Setup
 
 This guide provides the steps to establish a One Computer Setup, which consists of doing a GPU passthrough (or PCI passthrough) and setup a Virtual Machine that will run on the isolated GPU. 
@@ -3043,7 +3068,8 @@ https://heiko-sieger.info/running-windows-10-on-linux-using-kvm-with-vga-passthr
 <ins>
 pointcloud_map_from_rosbag.md
 </ins>
-\newline
+
+
 # Autoware
 
 Autoware gives the node _ndt_mapping_, which can be used in order to create point cloud maps from rosbags.
@@ -3202,7 +3228,8 @@ Matlab.
 <ins>
 PreScan-Code-Generator.md
 </ins>
-\newline
+
+
 # Visual Studio required components
 .NET
 * 	.NET Framework 4.6.1 SDK
@@ -3242,7 +3269,8 @@ SDKs, libraries, and frameworks
 <ins>
 PreScan-Matlab-setup.md
 </ins>
-\newline
+
+
 run('C:/Program Files/PreScan/PreScan_8.6.0/prescan_startup.p')
 setenv('PRESCAN','C:\Program Files\Prescan\Prescan_8.6.0');
 setenv('PRESCAN_BUILD','C:\Program Files\Prescan\Prescan_8.6.0');
@@ -3252,7 +3280,8 @@ setenv('PATH',[getenv('PATH') ';C:\Program Files\Prescan\Prescan_8.6.0\bin']);\n
 <ins>
 Raw-documents.md
 </ins>
-\newline
+
+
 |File|
 |--|
 |[General_Diagram.png](files/1.General_Diagram.png)|
@@ -3275,7 +3304,8 @@ Raw-documents.md
 <ins>
 RCV-state-machine.md
 </ins>
-\newline
+
+
 The RCV state machine is entirely in `manager.py`.
 
 States numbers are defined to know which state the vehicle is in (since the features lists are not necessarily unique). 
@@ -3298,7 +3328,8 @@ Bash is used to start and stop rosbags recordings.\newline
 <ins>
 Retrain-a-CNN-with-ssdCaffe.md
 </ins>
-\newline
+
+
 **Source:** https://github.com/Coldmooon/SSD-on-Custom-Dataset
 
 https://web.archive.org/web/20190711074948/https://github.com/Coldmooon/SSD-on-Custom-Dataset
@@ -3348,7 +3379,8 @@ http://web.archive.org/save/https://stackoverflow.com/questions/37666241/importi
 <ins>
 ROS-message-sizes-in-Simulink.md
 </ins>
-\newline
+
+
 ## The issue
 
 Simulink (more precisely the Robotic systems toolbox) requires to know the size of the messages it sends to ROS.
@@ -3371,7 +3403,8 @@ The solution to having different sizes for the same message field can be seen on
 <ins>
 Run-a-simulation.md
 </ins>
-\newline
+
+
 ## Linux computer
 
 Start the manager node:
@@ -3438,7 +3471,8 @@ If the problem is still not fixed then something is wrong with the experiment fo
 <ins>
 Run-a-test-automation-experiment.md
 </ins>
-\newline
+
+
 The test automation related files are contained `AD-EYE_Core/AD-EYE/TA/`.
 
 # Running a test automation scenario
@@ -3498,13 +3532,11 @@ To add test automation to a PreScan world or to add new variables test automatio
 This menu allows to enable test automation on different actors and on their sensors.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/test_automation1.png" width="650">
 </p>
 
 Once test automation has been activated, a label must be added. Right click on an actor and click on *Test Automation*.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/test_automation2.png" width="500">
 </p>
 
 
@@ -3512,7 +3544,8 @@ Once test automation has been activated, a label must be added. Right click on a
 <ins>
 Running-an-OpenScenario.md
 </ins>
-\newline
+
+
 * In `AD-EYE/OpenScenario`, open `TA_OpenSCENARIO_interface.m`.
 * The OpenScenario file should be placed in `AD-EYE/OpenSCENARIO/OpenSCENARIO_experiments`
 * The parameters listed in the following table should be modified to run the experiments are intended.
@@ -3549,7 +3582,8 @@ How those functions can be used can be found in the `TA_OpenSCENARIO_interface.m
 <ins>
 Running-the-GUI.md
 </ins>
-\newline
+
+
 **Launch the rosbridge server:**  
 In a new terminal  
 ```
@@ -3667,7 +3701,8 @@ var faultToggleOn = new ROSLIB.Topic({
 <ins>
 _Sidebar.md
 </ins>
-\newline
+
+
 ## Home
 * [Home Page](home)
 
@@ -3722,7 +3757,8 @@ _Sidebar.md
 <ins>
 Software.md
 </ins>
-\newline
+
+
 # Software versions
 
 The latest combination of versions that have been tested together. 
@@ -3758,7 +3794,8 @@ The latest combination of versions that have been tested together.
 <ins>
 Startup_tasks.md
 </ins>
-\newline
+
+
 # Windows
 ## Basic
 Install PreScan  
@@ -3808,7 +3845,8 @@ source $HOME/AD-EYE/Autoware_Private_Fork/ros/devel/setup.bash --extend
 <ins>
 Store-static-grid-map-layer-in-file.md
 </ins>
-\newline
+
+
 
 This page covers the topic of creating a file containing the static object layer of a grid map.
 This is useful when the experiment contains a UserLibrary Element representing the buildings and
@@ -3973,7 +4011,8 @@ _By the way, the mesh was so heavy we couldn't move the canvas._
 <ins>
 Use-python-scripts-on-bag_tools.md
 </ins>
-\newline
+
+
 For all functions explain after you to have install a catkin worspace with bag_tools
 
 # Function merge.py
@@ -3995,7 +4034,8 @@ On another terminal, go to the location of your files and enter the command
 <ins>
 VectorMapper-Rules.md
 </ins>
-\newline
+
+
 ﻿
 
 
@@ -4042,7 +4082,6 @@ You can use the Lane Adapter Road the way you want.
 In order to add a Stop line in your world, **use the Road marking called "BitmapRoadMarker"** which is a white STOP road marking. 
 
 <p>
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/vector_map_stop_line_bitmap.png" width="650">
 </p>
 
 Place that road marking where you want your stop line to be. If you want to put a stop line on a multi-lane road, **you'll have to manually put each road marking for each lane concerned by the stop line**.
@@ -4061,7 +4100,8 @@ For now, Traffic Light support for multiple lanes is not fully coded (see trello
 <ins>
 Version-Control.md
 </ins>
-\newline
+
+
 ## Branching conventions
 
 ### Contribute/Edit code
@@ -4117,7 +4157,8 @@ Git version must be higher or equal to 2.9.
 <ins>
 Video-creation.md
 </ins>
-\newline
+
+
 ## Video template:
 
 ## Music:
