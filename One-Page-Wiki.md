@@ -73,7 +73,8 @@ Matlab codes don't permit to update the visualisation in Prescan. If you has ope
 
 
 When you build the map, it is possible an index error appear, like in the picture. To fix that, you need to click on autofix numerical id's. Then build again. 
-\newline
+
+
 <ins>
 AD-EYE-on-PX2.md
 </ins>
@@ -277,7 +278,8 @@ Source: https://unix.stackexchange.com/questions/321494/ubuntu-16-04-package-exf
 ## Memory (RAM)
 Ubuntu 16.04 on PX2 has less than 6 Gb RAM space, while Autoware installation may need more space. This process will always get stuck and finally terminated with errors, besides keeping applications with large RAM space occupied closing (e.g. browser)，swap space may be needed. There is a trade-off between disk space and ram space, in our cases, we allocate 2G space for swapfile. [Guide to Creating Swap Space](https://devanswers.co/guide-creating-swap-space-ubuntu-16-04/)
 
-\newline
+
+
 <ins>
 Behavior-selector.md
 </ins>
@@ -285,7 +287,8 @@ Behavior-selector.md
 
 
 
-\newline
+
+
 <ins>
 BugAutoware.md
 </ins>
@@ -413,7 +416,8 @@ All of those errors pointed to files related (in part) to CUDA, and some researc
 confirmed that  CUDA 10.1 wasn’t a good fit with Autoware. A downgrade to CUDA 10.0 fixed 
 those 2 errors and the installation of Autoware was completed without any pb.
 CCL : CUDA Version should be : Adapted to the GPU and be below 10.1 for this particular version 
-of Autoware \newline
+of Autoware 
+
 <ins>
 Change-Starting-Position-and-Goal.md
 </ins>
@@ -453,7 +457,8 @@ To get the quaternions, check the following [website](https://quaternions.online
 
 
 
-\newline
+
+
 <ins>
 Cloning-the-VM.md
 </ins>
@@ -496,7 +501,8 @@ To save iptables:
 iptables-save > save_iptables
 ```
 
-source: https://www.thomas-krenn.com/en/wiki/Saving_Iptables_Firewall_Rules_Permanently\newline
+source: https://www.thomas-krenn.com/en/wiki/Saving_Iptables_Firewall_Rules_Permanently
+
 <ins>
 Computer-setup.md
 </ins>
@@ -530,7 +536,8 @@ Reboot
 # Sources
 Nvidia drivers: https://www.tecmint.com/install-nvidia-drivers-on-ubuntu/
 
-Wifi adapter: https://askubuntu.com/questions/1027094/netgear-a6100-ac600-wifi-adapter-driver\newline
+Wifi adapter: https://askubuntu.com/questions/1027094/netgear-a6100-ac600-wifi-adapter-driver
+
 <ins>
 Computers'-remote-access.md
 </ins>
@@ -569,7 +576,8 @@ To connect to the computer using remote desktop protocol you must be on KTH netw
 To use VNC or Windows Remote desktop you need to be connected to the KTH network. This can be done from anywhere using KTH VPN.
 
 ## Known issues
-Sometimes the connection to the virtual machine is not possible. In that case try to restart it using the Ubuntu host. If, after reboot, it is still impossible to connect contact Maxime.\newline
+Sometimes the connection to the virtual machine is not possible. In that case try to restart it using the Ubuntu host. If, after reboot, it is still impossible to connect contact Maxime.
+
 <ins>
 Configure-PC-name-and-user-account.md
 </ins>
@@ -609,7 +617,8 @@ Click unlock and add an administrator account. Put a password by clicking on _ac
 
 
 ***
-##### Next step: [Install ROS Kinetic](Install-ROS-Kinetic)<br/>Back to the overview: [Installation](Installation)\newline
+##### Next step: [Install ROS Kinetic](Install-ROS-Kinetic)<br/>Back to the overview: [Installation](Installation)
+
 <ins>
 Conventions.md
 </ins>
@@ -664,7 +673,8 @@ Naming checklist:
 * file names
 * variable names
 * class names
-* function names\newline
+* function names
+
 <ins>
 Create-a-point-cloud-map.md
 </ins>
@@ -721,7 +731,8 @@ The pcd files will be saved in the experiment directory.
 
 Make sure that the pcd files are not containing only zero. This issue can happen if the property angles of the Pointcloud sensor is set to True in PreScan while the output mode is set to World Position. If that happens change the output mode to Range and back to World position through the oject configuration window (not the property editor!)
 
-\newline
+
+
 <ins>
 Create-a-vector-map.md
 </ins>
@@ -756,7 +767,8 @@ Run the following commands to generate the documentation:
 
 `make html`
 
-The documentation is saved in `~/Pex_Data_Extraction/doc/_build`.\newline
+The documentation is saved in `~/Pex_Data_Extraction/doc/_build`.
+
 <ins>
 Create-map-from-OpenStreetMap.md
 </ins>
@@ -852,7 +864,8 @@ put the building shapes in place. You have to try to find the best place and
 orientation for the model (build the map and watch the top view on the 3D viewer). \
 Then, you can adjust the roads so it fits perfectly (sometimes, previous
 modifications may have made the roads not accurate with the real path).
-\newline
+
+
 <ins>
 Creating-an-OpenSCENARIO-file-with-Variations.md
 </ins>
@@ -887,7 +900,8 @@ Some parameters can be specified in the OpenScenario file but will only generate
 | speed | {start,step,end} |
 | rain intensity | {value;value,...} |
 | reflectivity | {start,step,end} |
-\newline
+
+
 <ins>
 Creating-map-for-OpenSCENARIO.md
 </ins>
@@ -911,7 +925,8 @@ let them be visible in Simulink (see Wiki -> Execution-> Run a simulation ).
 
 
 *  Save the Simulink file. 
-\newline
+
+
 <ins>
 Detection.md
 </ins>
@@ -965,7 +980,8 @@ Adapts the message containing the information about the tracked objects to the r
 # Source
 [1]https://github.com/CPFL/Autoware/wiki/Overview
 
-[2]https://github.com/CPFL/Autoware/blob/master/ros/src/computing/perception/detection/fusion_tools/packages/range_vision_fusion/README.md\newline
+[2]https://github.com/CPFL/Autoware/blob/master/ros/src/computing/perception/detection/fusion_tools/packages/range_vision_fusion/README.md
+
 <ins>
 Documenting-your-work.md
 </ins>
@@ -1034,7 +1050,8 @@ go about documenting their code, but as a group Ad-Eye adheres to the following 
     -   https://numpydoc.readthedocs.io/en/latest/format.html
     -   https://www.youtube.com/watch?v=YxmdCxX9dMk
     -   https://www.youtube.com/watch?v=TtRn3HsOm1s
-\newline
+
+
 <ins>
 Error_1_VcPP.md
 </ins>
@@ -1046,7 +1063,8 @@ Open command line,
 right way: remove the conflicting python installation from path
 easy way: run the following command: set PATH=""
 cd to your PreScan directory
-open prescanstart.exe from the same terminal\newline
+open prescanstart.exe from the same terminal
+
 <ins>
 Extract-GPS-data-from-car-data.md
 </ins>
@@ -1058,7 +1076,8 @@ On the Matlab code name: extract_GPS_data, change the variable name 'Path_to_fil
 `Path_to_file='C:\Users\adeye\Desktop\rec1\data\AutoDrive\recording\2019_9_10\rec1\gnss\pose.txt';`
 
 After run the Matlab code. You finally have on the variable cart_data`x,y and z cartesian coordonates of all points on the file.
-Cart_data is a matrix. The first colomn is x coordonate, the second y coordonate and the third z coordonate. One line correspond to catesian coordonate of one point. \newline
+Cart_data is a matrix. The first colomn is x coordonate, the second y coordonate and the third z coordonate. One line correspond to catesian coordonate of one point. 
+
 <ins>
 Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan.md
 </ins>
@@ -1169,7 +1188,8 @@ Note: Once the model saved, PreScan has to be launched again to take into accoun
 
 
 
-\newline
+
+
 <ins>
 Files-Walkthrough.md
 </ins>
@@ -1444,6 +1464,7 @@ The road list is an input given by the parse module. All the other lists are fil
 
 ## Vmap.py
 
+
 <ins>
 Frames-Description.md
 </ins>
@@ -1486,7 +1507,8 @@ The safety channel defines two frames descried in the table below.
 |`SSMP_map`|A global frame used for safety channel grid map.|
 |`SSMP_base_link`|The car frame according the the safety channel.|
 
-</a>\newline
+</a>
+
 <ins>
 Function-Walkthrough.md
 </ins>
@@ -1529,7 +1551,8 @@ Function-Walkthrough.md
 * **initial_velocity_dynamics.m:** Function which adds a constant velocity block in Dynamics_Empty in Simulink per declared actor in the .xosc file. _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), Velocity_variable (variable containing initial velocity information). _Outputs:_ -. 
 
 * **trajectory_dynamics.m:** Function which adds trajectories in Dynamics_Empty in Simulink per declared actor in the .xosc file. _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), trajectory_variable (variable containing trajectory information), Lateral_events (number of lateral trajectories), Longitudinal_event (number of longitudinal trajectories),name_ego (the name of the ego vehicle in Prescan). _Outputs:_ -. 
-\newline
+
+
 <ins>
 General-Description-VM.md
 </ins>
@@ -1604,7 +1627,8 @@ CSV files that define your RN in the Vector Map format, alongside a previsualiza
 The vector mapper heavily relies on the way Prescan structures its pex file. Prescan updates are likely to modify the way elements of a Prescan world are defined in the pex file. As a result, the vector mapper can stop functionning properly due to a Prescan update so it is something to keep in mind while debugging the vector mapper.
 
 If that happens, the modifications to fix the vector mapper are to be done in `parse.py` since it is the module reading the pex file.
-\newline
+
+
 <ins>
 General-diagram.md
 </ins>
@@ -1612,7 +1636,8 @@ General-diagram.md
 
 
 
-\newline
+
+
 <ins>
 Home.md
 </ins>
@@ -1649,7 +1674,8 @@ Home.md
 
 
 
-\newline
+
+
 <ins>
 Installation.md
 </ins>
@@ -1683,7 +1709,8 @@ ___
 
 * [Install Autoware PX2](Install-Autoware-PX2)  
 * [AD-EYE on PX2](AD-EYE-on-PX2)  
-* [Nvidia Drive PX2 Hardware](Nvidia-Drive-PX2-Hardware)\newline
+* [Nvidia Drive PX2 Hardware](Nvidia-Drive-PX2-Hardware)
+
 <ins>
 Install-Autoware-and-AD-EYE.md
 </ins>
@@ -1789,7 +1816,8 @@ During the process of compiling the autoware we may encounter an issue related t
 
 
 ***
-##### Next step: [Install VectorMapper](Install-VectorMapper)<br/>Back to the overview: [Installation](Installation)\newline
+##### Next step: [Install VectorMapper](Install-VectorMapper)<br/>Back to the overview: [Installation](Installation)
+
 <ins>
 Install-Autoware-PX2.md
 </ins>
@@ -1927,7 +1955,8 @@ Open 3 terminals and run these commands:
 # Source
 https://github.com/CPFL/Autoware/wiki/Source-Build
 
-https://github.com/CPFL/Autoware/blob/master/docs/en/installation_with_drivepx2.md\newline
+https://github.com/CPFL/Autoware/blob/master/docs/en/installation_with_drivepx2.md
+
 <ins>
 Install-CUDA-and-ssdCaffe.md
 </ins>
@@ -2306,7 +2335,8 @@ If either the compilation or the ``deviceQuery`` program fail then there is an i
 source: https://xcat-docs.readthedocs.io/en/stable/advanced/gpu/nvidia/verify_cuda_install.html
 
 ***
-##### Next step: [Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)<br/>Back to the overview: [Installation](Installation)\newline
+##### Next step: [Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)<br/>Back to the overview: [Installation](Installation)
+
 <ins>
 Install-Matlab.md
 </ins>
@@ -2338,7 +2368,8 @@ mklink C:\Users\adeye\Documents\MATLAB\adeye_lib.slx C:\Users\adeye\AD-EYE_Core\
 ```
 
 ***
-##### Next step: [Install PreScan](Install-PreScan)<br/>Back to the overview: [Installation](Installation)\newline
+##### Next step: [Install PreScan](Install-PreScan)<br/>Back to the overview: [Installation](Installation)
+
 <ins>
 Install-PreScan.md
 </ins>
@@ -2358,7 +2389,8 @@ License string: 26000@licensa.iip.kth.se
 
 ***
 ##### Next step: [PreScan Code Generator](PreScan-Code-Generator)<br/>Back to the overview: [Installation](Installation)
-\newline
+
+
 <ins>
 Install-ROS-Kinetic.md
 </ins>
@@ -2394,7 +2426,8 @@ http://wiki.ros.org/kinetic/Installation/Ubuntu
 
 
 ***
-##### Next step: [Install CUDA and ssdCaffe](Install-CUDA-and-ssdCaffe)<br/>Back to the overview: [Installation](Installation)\newline
+##### Next step: [Install CUDA and ssdCaffe](Install-CUDA-and-ssdCaffe)<br/>Back to the overview: [Installation](Installation)
+
 <ins>
 Install-VectorMapper.md
 </ins>
@@ -2458,7 +2491,8 @@ Support for traffic lights is not visible in the vector map plot that follows it
 -->
 
 ***
-##### Back to the overview: [Installation](Installation)\newline
+##### Back to the overview: [Installation](Installation)
+
 <ins>
 Instructions-for-applying-the-acs-patch.md
 </ins>
@@ -2531,7 +2565,8 @@ Tutorial: https://www.youtube.com/watch?v=JBEzshbGPhQ (guide for ACS Kernel patc
 
 
 
-\newline
+
+
 <ins>
 Known-bugs-and-possible-workarounds.md
 </ins>
@@ -2543,7 +2578,8 @@ Known-bugs-and-possible-workarounds.md
 
 [Login loop in Ubuntu after security update of the kernel](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Login-loop-in-Ubuntu-after-security-update-of-the-kernel)
 
-\newline
+
+
 <ins>
 Login-loop-in-Ubuntu-after-security-update-of-the-kernel.md
 </ins>
@@ -2552,7 +2588,8 @@ Login-loop-in-Ubuntu-after-security-update-of-the-kernel.md
 After updating the Ubuntu Kernel due to a security patch, the computer might get to a login loop. In that case, it is not possible to login into the user account.
 
 The fix to this problem is to reinstall the NVIDIA Drivers using the virtual console (Ctrl)+(Alt)+(F1).
-\newline
+
+
 <ins>
 Modding-Cities-Skylines-game.md
 </ins>
@@ -2674,7 +2711,8 @@ and **paste**
 * The "Angle moving backward" will ignore the vehicles going the same way but in the other direction that the vehicle collecting data. 
 
 
-* And the distance from the vehicle.\newline
+* And the distance from the vehicle.
+
 <ins>
 Nvidia-Drive-PX2-Hardware.md
 </ins>
@@ -2747,7 +2785,8 @@ Below are some of the parameters generated by `deviceQuery` stated.
 | Total number of registers available per block | 65536               | 32768                         |
 | Warp size                                     | 32                  | 32                            |
 | Maximum number of threads per multiprocessor  | 2048                | 2048                          |
-| Maximum number of threads per block           | 1024                | 1024                          |\newline
+| Maximum number of threads per block           | 1024                | 1024                          |
+
 <ins>
 One-Computer-Setup.md
 </ins>
@@ -3057,7 +3096,8 @@ https://bufferoverflow.io/gpu-passthrough/
 
 https://blog.zerosector.io/2018/07/28/kvm-qemu-windows-10-gpu-passthrough/
 
-https://heiko-sieger.info/running-windows-10-on-linux-using-kvm-with-vga-passthrough/#The_Need\newline
+https://heiko-sieger.info/running-windows-10-on-linux-using-kvm-with-vga-passthrough/#The_Need
+
 <ins>
 pointcloud_map_from_rosbag.md
 </ins>
@@ -3215,7 +3255,8 @@ So, we are doing things a bit differently : \
 We apply the rotational transformation (given by the IMU data) to the next point cloud before the registration. The initial transformation
 given to the registration function consists only on the previous translation part. Using this method, we get the best results as we can with
 Matlab.
-\newline
+
+
 <ins>
 PreScan-Code-Generator.md
 </ins>
@@ -3256,7 +3297,8 @@ SDKs, libraries, and frameworks
 * 	Windows 10 SDK(10.0.177763.0)
 
 ***
-##### Back to the overview: [Installation](Installation)\newline
+##### Back to the overview: [Installation](Installation)
+
 <ins>
 PreScan-Matlab-setup.md
 </ins>
@@ -3267,7 +3309,8 @@ setenv('PRESCAN','C:\Program Files\Prescan\Prescan_8.6.0');
 setenv('PRESCAN_BUILD','C:\Program Files\Prescan\Prescan_8.6.0');
 setenv('PRESCAN_DATA','C:\Program Files\Prescan\Prescan_8.6.0');
 setenv('PYTHONPATH','C:\Program Files\Prescan\Prescan_8.6.0\bin\python27.zip;C:\Program Files\Prescan\Prescan_8.6.0\bin\python27.zip');
-setenv('PATH',[getenv('PATH') ';C:\Program Files\Prescan\Prescan_8.6.0\bin']);\newline
+setenv('PATH',[getenv('PATH') ';C:\Program Files\Prescan\Prescan_8.6.0\bin']);
+
 <ins>
 Raw-documents.md
 </ins>
@@ -3289,7 +3332,8 @@ Raw-documents.md
 |[Params.xlsx](files/Params.xlsx)|
 |[Pex2csv_diagram.pptx](files/Pex2csv_diagram.pptx)|
 |[Quick_Start_Files.xlsx](files/Quick_Start_Files.xlsx)|
-|[Traffic_lights_in_vector_maps.pptx](files/Traffic_lights_in_vector_maps.pptx)|\newline
+|[Traffic_lights_in_vector_maps.pptx](files/Traffic_lights_in_vector_maps.pptx)|
+
 <ins>
 RCV-state-machine.md
 </ins>
@@ -3313,7 +3357,8 @@ The change of state can be done by publishing a Boolean on a certain topic accor
 
 Rosbags are saved in the path defined in the variable `ROSBAG_PATH` (not this path is from home as later ~ is added as a prefix)
 
-Bash is used to start and stop rosbags recordings.\newline
+Bash is used to start and stop rosbags recordings.
+
 <ins>
 Retrain-a-CNN-with-ssdCaffe.md
 </ins>
@@ -3363,7 +3408,8 @@ Fix: `pip install protobuf`
 
 Source: https://stackoverflow.com/questions/37666241/importing-caffe-results-in-importerror-no-module-named-google-protobuf-interna
 
-http://web.archive.org/save/https://stackoverflow.com/questions/37666241/importing-caffe-results-in-importerror-no-module-named-google-protobuf-interna\newline
+http://web.archive.org/save/https://stackoverflow.com/questions/37666241/importing-caffe-results-in-importerror-no-module-named-google-protobuf-interna
+
 <ins>
 ROS-message-sizes-in-Simulink.md
 </ins>
@@ -3387,6 +3433,7 @@ The issue is that the size might not always for different occurrences of the sam
 ## The elaborate fix
 
 The solution to having different sizes for the same message field can be seen on the following picture (note that only the frameId was kept to make the illustration clearer).
+
 
 <ins>
 Run-a-simulation.md
@@ -3455,7 +3502,8 @@ Sometimes, when the configuration of the point cloud sensor is modified, the blo
 Simulink often takes time to initialize the experiment when pressing the run button. However, it sometimes stays completely stuck on that step (you can consider it stuck after waiting roughly 3 min).
 If that happens, go back to Prescan and rebuild the Prescan experiment. Then, reopen the Simulink file and regenerate the compilation sheet.
 
-If the problem is still not fixed then something is wrong with the experiment folder, it need to be reset to the latest working version from git.\newline
+If the problem is still not fixed then something is wrong with the experiment folder, it need to be reset to the latest working version from git.
+
 <ins>
 Run-a-test-automation-experiment.md
 </ins>
@@ -3528,7 +3576,8 @@ Once test automation has been activated, a label must be added. Right click on a
 </p>
 
 
-\newline
+
+
 <ins>
 Running-an-OpenScenario.md
 </ins>
@@ -3566,7 +3615,8 @@ The number of experiments created is accordingly to the size of the array in the
 
 * In `AD-EYE/TA` run `TACombinations.m` and `TA.m`. The length of EgoNameArray, PrescanExpNameArray and FolderExpNameArray should be equal. TACombinations.m will create a TAOrder.csv with all the combinations of experiments given in the input.
 How those functions can be used can be found in the `TA_OpenSCENARIO_interface.m` file.
-\newline
+
+
 <ins>
 Running-the-GUI.md
 </ins>
@@ -3685,7 +3735,8 @@ var faultToggleOn = new ROSLIB.Topic({
     border-radius: 50%;
     box-shadow: rgba(0, 0, 0, 0.2) 0 -1px 7px 1px, inset #006 0 -1px 9px, #3F8CFF 0 2px 14px;}
 ```
-\newline
+
+
 <ins>
 _Sidebar.md
 </ins>
@@ -3741,7 +3792,8 @@ _Sidebar.md
 * [Extraction of 3d models from Cities Skylines](Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan)  
 * [Modding Cities Skylines game](Modding-Cities-Skylines-game)  
 * [Add roads and actors to Pex file](Add-road-and-actors-to-Pex-file)  
-\newline
+
+
 <ins>
 Software.md
 </ins>
@@ -3778,7 +3830,8 @@ The latest combination of versions that have been tested together.
     Password:  Mechatronics1!
 
 
-\newline
+
+
 <ins>
 Startup_tasks.md
 </ins>
@@ -3829,7 +3882,8 @@ Add the following lines to .bashrc
 source /opt/ros/kinetic/setup.bash    
 source $HOME/AD-EYE/AD-EYE/ROS_Packages/devel/setup.bash --extend  
 source $HOME/AD-EYE/Autoware_Private_Fork/ros/devel/setup.bash --extend  
-\newline
+
+
 <ins>
 Store-static-grid-map-layer-in-file.md
 </ins>
@@ -3990,7 +4044,8 @@ But Unfortunately not at all.
 
 _By the way, the mesh was so heavy we couldn't move the canvas._
 
-\newline
+
+
 <ins>
 Use-python-scripts-on-bag_tools.md
 </ins>
@@ -4013,7 +4068,8 @@ On another terminal, go to the location of your files and enter the command
 
 
 
-\newline
+
+
 <ins>
 VectorMapper-Rules.md
 </ins>
@@ -4079,7 +4135,8 @@ When placing a Traffic Light in your world, you have to **always make sure there
 
 For now, Traffic Light support for multiple lanes is not fully coded (see trello for more information)
 
-\newline
+
+
 <ins>
 Version-Control.md
 </ins>
@@ -4136,7 +4193,8 @@ Be careful when copying the token, it might give an error because of the line en
 
 Git version must be higher or equal to 2.9.
 
-`git config core.hooksPath .githooks`\newline
+`git config core.hooksPath .githooks`
+
 <ins>
 Video-creation.md
 </ins>
@@ -4146,4 +4204,5 @@ Video-creation.md
 
 ## Music:
 
-https://www.youtube.com/audiolibrary/music?ar=1567183009095&nv=1\newline
+https://www.youtube.com/audiolibrary/music?ar=1567183009095&nv=1
+

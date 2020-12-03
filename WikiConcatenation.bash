@@ -10,7 +10,8 @@ for f in *.md; do
  echo "";
  echo "";
  cat "$f";
- echo "\newline";
+ echo "";
+ echo "";
 done >> out && mv out One-Page-Wiki.md
 grep -v "\[\[" One-Page-Wiki.md > out
 mv out One-Page-Wiki.md
