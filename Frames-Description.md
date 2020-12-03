@@ -9,10 +9,10 @@
 | Frame | Description |
 |-|-|
 |`world`|The global frame of reference|
-|`map`|The map frame is global and should be the same for the vector map and the pint cloud map.|
+|`map`|A global used for the vector map and the pint cloud map.|
 |`mobility`|This frame is currently unused.|
 |`gps`|This frame is the one of the GNSS sensor.|
-|`base_link`|Represents the car and is at the centerpoint between the two back wheels.|
+|`base_link`|Car's frame positioned at the centerpoint between the two back wheels.|
 |`radar`|Radar sensor frame.|
 |`velodyne`|Lidar sensor frame.|
 |`camera_1`|Camera 1 sensor frame.|
@@ -33,6 +33,13 @@
 </a>
 
 ## Safety channel frames
+
+The safety channel defines two frames descried in the table below.
+
+| Frame | Description |
+|-|-|
+|`SSMP_map`|A global frame used for safety channel grid map.|
+|`SSMP_base_link`|The car frame according the the safety channel.|
 
 <a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeSafetyChannel.png">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeSafetyChannel.png" width="800">
