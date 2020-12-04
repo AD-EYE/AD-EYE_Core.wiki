@@ -21,7 +21,7 @@
 * Code re-usability
 * Safety checks
 * Easy configuration
-* [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Run-a-test-automation-experiment) 
+* [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Fault-Injection) 
 
 **Contact persons:**
 
