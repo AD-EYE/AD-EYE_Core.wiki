@@ -1,0 +1,23 @@
+## Sensor disturbances
+
+The fault injection under the form of sensor disturbances takes place in the Simulink model.
+The blocks that have a light blue color perform this task. They have a `On/Off` input (or `On/Random/Rain` for the Lidars).
+
+This input is connected to a `ROS Listen Fault Injection` block that allows to control the disturbances from ROS. The input to the `ROS Listen Fault Injection` is the default value that will be overridden if a message is received on the fault injection topics.
+
+For Test Automation, to control disturbances, this default value needs to be set by the Test Automation and no message should be sent on the fault injection topics.
+
+
+| Sensor | Fault Injection Topic |
+|---|---|
+| Lidar 1 | `/fault_injection/lidar1` |
+| Lidar 2 | `/fault_injection/lidar2` |
+| Lidar 3 | `/fault_injection/lidar3` |
+| Lidar 4 | `/fault_injection/lidar4` |
+| GNSS | `/fault_injection/gnss` |
+| Camera 1 | `/fault_injection/camera1` |
+| Camera 2 | `/fault_injection/camera2` |
+| TL camera | `/fault_injection/tl_camera` |
+| Radar | `/fault_injection/radar` |
+
+## Killing nodes
