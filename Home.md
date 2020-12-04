@@ -1,5 +1,6 @@
 [AD-EYE](https://www.adeye.se/) is a platform for Automated Driving, primarily for the purposes of functional safety.
 
+
 [[Images/AD-EYE_Overview.jpg]]
 
 
@@ -15,12 +16,12 @@
 
 **Platform Capabilities:**
 
-* Test automation
+* [Test automation](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Run-a-test-automation-experiment) 
 * Reusable scenario database
 * Code re-usability
 * Safety checks
 * Easy configuration
-* Fault Injection
+* [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Run-a-test-automation-experiment) 
 
 **Contact persons:**
 
