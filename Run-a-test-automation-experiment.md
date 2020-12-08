@@ -66,4 +66,7 @@ Once test automation has been activated, a label must be added. Right click on a
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/test_automation2.png" width="500">
 </p>
 
+# Monte Carlo Sampling
 
+A wrapper was implemented to only run TA automation with a uniformly sampled subset.
+The Matlab function called `MonteCarloTA` takes as an input the TAOrder file that contains the full parameter set and samples it to generate the sampledTAOrder subset. This table containing the samples is then written as `TAOrder_Monte_Carlo.xlsx` and TA is called with that file.
