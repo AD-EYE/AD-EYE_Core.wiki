@@ -25,7 +25,7 @@ You will be prompted git username and token as the different required repositori
 Get all the Autoware repositories
 
     cd autoware.ai
-    ./ autoware.ai.repos.run
+    ./autoware.ai.repos.run
 
 ### Install Autoware
 
