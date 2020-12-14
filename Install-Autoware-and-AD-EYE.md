@@ -70,6 +70,7 @@ Without CUDA Support
     sudo apt-get install ros-kinetic-costmap-2d
     sudo apt-get install ros-kinetic-navigation
     sudo apt-get install ros-kinetic-grid-map
+    sudo apt-get install ros-kinetic-rosbridge-suite
 
 ##### Compile the workspace
 
