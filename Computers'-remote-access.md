@@ -2,6 +2,7 @@
 ## Booking rules
 
 Prior to any usage please book the computer on: https://www.clustermarket.com/
+When committing on the computer make sure to have updated the git config with your own name and email adress and use a generated token.
 
 
 ## Loging IDs:
