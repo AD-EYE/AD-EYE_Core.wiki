@@ -12,8 +12,8 @@
 
 ### Branch protection
 Pushes to the master and dev branch are disabled.  
-All integration to 'master' are done via pull requests assigned to Naveen.  
-All integration to 'dev' are done via pull requests assigned to Maxime.  
+All integration to `master` are done via pull requests assigned to Naveen.  
+All integration to `dev` are done via pull requests assigned to Maxime.  
 
 ### Pull requests
 
