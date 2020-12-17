@@ -36,6 +36,7 @@ A tutorial about git can be found [Here](https://marklodato.github.io/visual-git
 ### Error when using the git token
 Be careful when copying the token, it might give an error because of the line endings. There is a button next to it to directly copy it.
 
+
 ### Setting up and using Git LFS
 
 1. Download the Git LFS command line extension [here](https://git-lfs.github.com/).
