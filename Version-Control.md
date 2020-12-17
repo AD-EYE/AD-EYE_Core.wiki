@@ -5,13 +5,20 @@
 1. `git checkout dev` switches to dev branch 
 2. `git checkout -b <new-branch-name>` creates a new branch for your needs   
 3. Work on the branch and push branch upstream when ready  
-4. Create a pull request for the branch to be merged into dev
+4. Create a pull request for the branch to be merged into `dev`
 
 
 ### Branch protection
 Pushes to the master and dev branch are disabled.  
-All integration to 'master' via pull requests assigned to Naveen.  
-All integration to 'dev' via pull requests assigned to Maxime.  
+All integration to 'master' are done via pull requests assigned to Naveen.  
+All integration to 'dev' are done via pull requests assigned to Maxime.  
+
+### Pull requests
+
+Before doing the pull request make sure that the feature you have implemented is functional and that it does not interfere with the platform (it does not break existing features). `W01_Base_Map` should always be functional and all the launch files should point to that map when creating the pull request.
+
+After the pull request is created you will be able to see a diff between `dev` and the branch to be merged in `dev`. Check all the modified files and make sure that there is no unintended modification. If there is close the pull request and explain why as a comment.
+
 
 ## Common git commands/cheatsheet
 The most common git commands are represented in the next diagram:
@@ -27,11 +34,6 @@ A tutorial about git can be found [Here](https://marklodato.github.io/visual-git
 
 ### Commit conventions
 
-### Pull requests
-
-Before doing the pull request make sure that the feature you have implemented is functional and that it does not interfere with the platform (it does not break existing features). `W01_Base_Map` should always be functional and all the launch files should point to that map when creating the pull request.
-
-After the pull request is created you will be able to see a diff between `dev` and the branch to be merged in `dev`. Check all the modified files and make sure that there is no unintended modification. If there is close the pull request and explain why as a comment.
 
 ### Submodules or embedded repos
 
