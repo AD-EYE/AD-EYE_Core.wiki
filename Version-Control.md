@@ -29,6 +29,10 @@ A tutorial about git can be found [Here](https://marklodato.github.io/visual-git
 
 ### Pull requests
 
+Before doing the pull request make sure that the feature you have implemented is functional and that it does not interfere with the platform (it does not break existing features). `W01_Base_Map` should always be functional and all the launch files should point to that map when creating the pull request.
+
+After the pull request is created you will be able to see a diff between `dev` and the branch to be merged in `dev`. Check all the modified files and make sure that there is no unintended modification. If there is close the pull request and explain why as a comment.
+
 ### Submodules or embedded repos
 
 
