@@ -16,16 +16,16 @@ This input is connected to a `ROS Listen Fault Injection` block that allows to c
 For Test Automation, to control disturbances, this default value needs to be set by the Test Automation and no message should be sent on the fault injection topics.
 
 
-| Sensor | Fault Injection Topic |
-|---|---|
-| Lidar 1 | `/fault_injection/lidar1` |
-| Lidar 2 | `/fault_injection/lidar2` |
-| Lidar 3 | `/fault_injection/lidar3` |
-| Lidar 4 | `/fault_injection/lidar4` |
-| GNSS | `/fault_injection/gnss` |
-| Camera 1 | `/fault_injection/camera1` |
-| Camera 2 | `/fault_injection/camera2` |
-| TL camera | `/fault_injection/tl_camera` |
-| Radar | `/fault_injection/radar` |
+| Sensor | Fault Injection Topic | Velues |
+|---|---|---|
+| Lidar 1 | `/fault_injection/lidar1` | 0: off, 1: random, 2: rain |
+| Lidar 2 | `/fault_injection/lidar2` | 0: off, 1: random, 2: rain |
+| Lidar 3 | `/fault_injection/lidar3` | 0: off, 1: random, 2: rain |
+| Lidar 4 | `/fault_injection/lidar4` | 0: off, 1: random, 2: rain |
+| GNSS | `/fault_injection/gnss` | 0: off, 1: gaussian |
+| Camera 1 | `/fault_injection/camera1` | 0: off, 1: black patch |
+| Camera 2 | `/fault_injection/camera2` | 0: off, 1: black patch |
+| TL camera | `/fault_injection/tl_camera` | 0: off, 1: black patch |
+| Radar | `/fault_injection/radar` | 0: off, 1: on |
 
 ## Killing nodes
