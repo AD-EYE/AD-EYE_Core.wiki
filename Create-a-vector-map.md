@@ -17,9 +17,10 @@ If everything is good, the vector maps files are in `AD-EYE_Core/Pex_Data_Extrac
 Modify the variable **VECTORMAP_FILES_FOLDER** in the file **main.py** in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the folder where the vector map you want to visualized is stored.
 Set the variable **OnlyVisualisation** on **True**.
 
-`cd ~/AD-EYE_Core/Pex_Data_Extraction/pex2csv` (if AD-EYE_Core is in the home directory)
-
-`python3 main.py`
+```
+cd ~/AD-EYE_Core/Pex_Data_Extraction/pex2csv
+python3 main.py
+```
 
 ## Documentation (optional)
 Run the following commands to generate the documentation:
