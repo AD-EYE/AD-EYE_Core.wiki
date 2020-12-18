@@ -24,13 +24,10 @@
 * [Create a point cloud map](Create-a-point-cloud-map)  
 * [Create a vector map](Create-a-vector-map)  
 
-## VectorMapper
-* [VectorMapper Rules](VectorMapper-Rules)
-* [General Description](General-Description-VM)  
-* [File by File Walkthrough](Files-Walkthrough)  
 
 ## Deeper descriptions
 * [General diagram](General-diagram)  
+* [Vector Mapper](Vector-Mapper)
 * [Detection](Detection)  
 * [Behavior selector](Behavior-selector)  
 * [ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)  
