@@ -16,7 +16,7 @@ This input is connected to a `ROS Listen Fault Injection` block that allows to c
 For Test Automation, to control disturbances, this default value needs to be set by the Test Automation and no message should be sent on the fault injection topics.
 
 
-| Sensor | Fault Injection Topic | Velues |
+| Sensor | Fault Injection Topic | Values |
 |---|---|---|
 | Lidar 1 | `/fault_injection/lidar1` | 0: off, 1: random, 2: rain |
 | Lidar 2 | `/fault_injection/lidar2` | 0: off, 1: random, 2: rain |
