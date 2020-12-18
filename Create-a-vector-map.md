@@ -25,8 +25,9 @@ python3 main.py
 ## Documentation (optional)
 Run the following commands to generate the documentation:
 
-`cd ~/AD-EYE_Core/Pex_Data_Extraction/doc`
-
-`make html`
+```
+cd ~/AD-EYE_Core/Pex_Data_Extraction/doc
+make html
+```
 
 The documentation is saved in `~/Pex_Data_Extraction/doc/_build`.
