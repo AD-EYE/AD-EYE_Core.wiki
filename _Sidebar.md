@@ -14,10 +14,6 @@
 * [Run a test automation experiment](Run-a-test-automation-experiment)  
 * [Run OpenSCENARIO](Running-an-OpenScenario)  
 
-## OpenSCENARIO
-* [Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)  
-* [Creating an OpenSCENARIO file](Creating-an-OpenSCENARIO-file-with-Variations)  
-* [Function description](Function-Walkthrough)  
 
 ## Modifying the map
 * [Change Starting Position and Goal](Change-Starting-Position-and-Goal)
@@ -33,6 +29,7 @@
 * [ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)  
 * [Raw documents](Raw-documents)  
 * [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Fault-Injection) 
+* [OpenSCENARIO](OpenSCENARIO)
 
 ## Known bugs and possible workarounds
 * [Known bugs and possible workarounds](Known-bugs-and-possible-workarounds)  
