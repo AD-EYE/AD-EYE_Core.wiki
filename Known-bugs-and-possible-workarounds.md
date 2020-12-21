@@ -10,3 +10,6 @@ Once you find the interesting part, the preceding underlined text indicates whic
 [Installation of Autoware: Bugs and how to fix them](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/BugAutoware)
 
 
+## Issues with graphics drivers and Ubuntu
+
+Many of the issues encountered on Ubuntu connected to the drivers are listed [here](Install-CUDA-and-ssdCaffe)
