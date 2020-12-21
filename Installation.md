@@ -20,6 +20,7 @@ ___
 
 * [Cloning the VM](Cloning-the-VM)
 * [One Computer Full Setup](One-Computer-Setup)
+* [Remote Desktop on the VM](Remote-Desktop-on-the-VM)
 
 ___
 ## Nvidia Drive PX2
