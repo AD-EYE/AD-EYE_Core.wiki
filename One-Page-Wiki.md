@@ -2301,6 +2301,13 @@ https://github.com/autowarefoundation/autoware/issues/1020
 Problems related to Cuda and graphics drivers
 --------------------------------------------------
 
+### Login Loop
+
+After updating the Ubuntu Kernel due to a security patch, the computer might get to a login loop. In that case, it is not possible to login into the user account.
+
+The fix to this problem is to reinstall the NVIDIA Drivers using the virtual console (Ctrl)+(Alt)+(F1).
+
+
 ### Computer stuck on boot screen
 
 If the computer does not start after but hangs with an underscore in the top left corner after installing the graphics driver or Cuda it is likely the Kernel version of the graphics driver is not the same as the Client one, the nvidia package installed (nvidia-version_number, can be found using `apt list --installed | grep nvidia`).
@@ -2651,23 +2658,18 @@ Known-bugs-and-possible-workarounds.md
 </ins>
 
 
+## One Page Wiki
+
+If you have a issue that is probably listed somewhare on the wiki but you cannot fnd where use the [one page wiki](One-Page-Wiki). It is a concatenation of all the other pages to allow easy search using `ctrl-f`.
+Once you find the interesting part, the preceding underlined text indicates which pages it comes from.
+
+## Useful links
+
 [Visual C++ Runtime Library: Runtime Error](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Error_1_VcPP)
 
 [Installation of Autoware: Bugs and how to fix them](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/BugAutoware)
 
-[Login loop in Ubuntu after security update of the kernel](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Login-loop-in-Ubuntu-after-security-update-of-the-kernel)
 
-
-
-___
-<ins>
-Login-loop-in-Ubuntu-after-security-update-of-the-kernel.md
-</ins>
-
-
-After updating the Ubuntu Kernel due to a security patch, the computer might get to a login loop. In that case, it is not possible to login into the user account.
-
-The fix to this problem is to reinstall the NVIDIA Drivers using the virtual console (Ctrl)+(Alt)+(F1).
 
 
 ___
