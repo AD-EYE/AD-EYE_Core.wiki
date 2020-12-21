@@ -1,4 +1,4 @@
-rm out;
+rm -f out;
 echo "This page is a concatenation of all the others for easy ctrl-f." >> out;
 echo "The underlined text ending by .md represents the name of the file containing the text that follows" >> out;
 echo "___" >> out;

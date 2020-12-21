@@ -555,6 +555,8 @@ Computers'-remote-access.md
 
 Prior to any usage please book the computer on: https://www.clustermarket.com/
 
+When committing on the computer make sure to have updated the git config with your own name and email adress and use a generated token.
+
 
 ## Loging IDs:
 
@@ -749,34 +751,37 @@ Create-a-vector-map.md
 </ins>
 
 
-# Execution
+## Execution
 
 Modify the variable **PEX_FILE_LOCATION** in the file **main.py** in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the pex file that should be transformed into a vector map.
 Set the variable **OnlyVisualisation** on **False**.
 
-`cd ~/AD-EYE_Core/Pex_Data_Extraction/pex2csv` (if AD-EYE_Core is in the home directory)
-
-`python3 main.py`
+```
+cd ~/AD-EYE_Core/Pex_Data_Extraction/pex2csv
+python3 main.py
+```
 
 A window should pop up and show the generated map. Check that the map is coherent. If not, there might be some vector mapping rules that were not respected (see this [page](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/VectorMapper-Rules)).
 
-If everything is good the vector maps files are in `AD-EYE_Core/Pex_Data_Extraction/pex2csv/csv` and should be moved to `/AD-EYE_Core/AD-EYE/Experiments/name_of_the_map/Vector_Map_Files`.
+If everything is good, the vector maps files are in `AD-EYE_Core/Pex_Data_Extraction/pex2csv/csv` and should be moved to `/AD-EYE_Core/AD-EYE/Experiments/name_of_the_world/Vector_Map_Files`.
 
-# Visualisation of an existing vector map 
+## Visualisation of an existing vector map 
 
 Modify the variable **VECTORMAP_FILES_FOLDER** in the file **main.py** in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the folder where the vector map you want to visualized is stored.
 Set the variable **OnlyVisualisation** on **True**.
 
-`cd ~/AD-EYE_Core/Pex_Data_Extraction/pex2csv` (if AD-EYE_Core is in the home directory)
+```
+cd ~/AD-EYE_Core/Pex_Data_Extraction/pex2csv
+python3 main.py
+```
 
-`python3 main.py`
-
-# Documentation     
+## Documentation (optional)
 Run the following commands to generate the documentation:
 
-`cd ~/AD-EYE_Core/Pex_Data_Extraction/doc`
-
-`make html`
+```
+cd ~/AD-EYE_Core/Pex_Data_Extraction/doc
+make html
+```
 
 The documentation is saved in `~/Pex_Data_Extraction/doc/_build`.
 
@@ -1208,6 +1213,42 @@ Note: Once the model saved, PreScan has to be launched again to take into accoun
 
 
 
+
+___
+<ins>
+Fault-Injection.md
+</ins>
+
+
+## Sensor disturbances
+
+The fault injection under the form of sensor disturbances takes place in the Simulink model.
+The blocks that have a light blue color perform this task. They have a `On/Off` input (or `On/Random/Rain` for the Lidars).
+
+<p>
+</p>
+
+This input is connected to a `ROS Listen Fault Injection` block that allows to control the disturbances from ROS. The input to the `ROS Listen Fault Injection` is the default value that will be overridden if a message is received on the fault injection topics.
+
+<p>
+</p>
+
+For Test Automation, to control disturbances, this default value needs to be set by the Test Automation and no message should be sent on the fault injection topics.
+
+
+| Sensor | Fault Injection Topic | Values |
+|---|---|---|
+| Lidar 1 | `/fault_injection/lidar1` | 0: off, 1: random, 2: rain |
+| Lidar 2 | `/fault_injection/lidar2` | 0: off, 1: random, 2: rain |
+| Lidar 3 | `/fault_injection/lidar3` | 0: off, 1: random, 2: rain |
+| Lidar 4 | `/fault_injection/lidar4` | 0: off, 1: random, 2: rain |
+| GNSS | `/fault_injection/gnss` | 0: off, 1: gaussian |
+| Camera 1 | `/fault_injection/camera1` | 0: off, 1: black patch |
+| Camera 2 | `/fault_injection/camera2` | 0: off, 1: black patch |
+| TL camera | `/fault_injection/tl_camera` | 0: off, 1: black patch |
+| Radar | `/fault_injection/radar` | 0: off, 1: on |
+
+## Killing nodes
 
 ___
 <ins>
@@ -1672,6 +1713,7 @@ Home.md
 
 
 
+
 **Buidling Blocks:**
 1. ROS (middleware)
 2. PreScan
@@ -1684,12 +1726,13 @@ Home.md
 
 **Platform Capabilities:**
 
-* Test automation
+* [Test automation](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Run-a-test-automation-experiment) 
+* [OpenSCENARIO support](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Running-an-OpenScenario) 
 * Reusable scenario database
 * Code re-usability
 * Safety checks
 * Easy configuration
-* Fault Injection
+* [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Fault-Injection) 
 
 **Contact persons:**
 
@@ -1770,7 +1813,7 @@ You will be prompted git username and token as the different required repositori
 Get all the Autoware repositories
 
     cd autoware.ai
-    ./ autoware.ai.repos.run
+    ./autoware.ai.repos.run
 
 ### Install Autoware
 
@@ -1815,6 +1858,7 @@ Without CUDA Support
     sudo apt-get install ros-kinetic-costmap-2d
     sudo apt-get install ros-kinetic-navigation
     sudo apt-get install ros-kinetic-grid-map
+    sudo apt-get install ros-kinetic-rosbridge-suite
 
 ##### Compile the workspace
 
@@ -3139,6 +3183,48 @@ https://heiko-sieger.info/running-windows-10-on-linux-using-kvm-with-vga-passthr
 
 ___
 <ins>
+OpenSCENARIO.md
+</ins>
+
+
+OpenSCENARIO is a standard format to describe dynamic content in driving situations.
+ 
+A description of the format can be found here: https://releases.asam.net/OpenSCENARIO/1.0.0/ASAM_OpenSCENARIO_BS-1-2_User-Guide_V1-0-0.html
+
+### OpenSCENARIO in AD-EYE
+
+* [Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)  
+* [Creating an OpenSCENARIO file](Creating-an-OpenSCENARIO-file-with-Variations)  
+* [Function description](Function-Walkthrough)  
+
+___
+<ins>
+Other-Pages.md
+</ins>
+
+
+
+
+## Creating from real world data
+
+* [Create a point cloud map from a rosbag](pointcloud_map_from_rosbag)  
+* [Create map from OpenStreetMap](Create-map-from-OpenStreetMap)  
+* [Add roads and actors to Pex file](Add-road-and-actors-to-Pex-file)  
+
+
+## Working with City skylines
+
+* [Extraction of 3d models from Cities Skylines](Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan)  
+* [Modding Cities Skylines game](Modding-Cities-Skylines-game)  
+
+## Other
+
+* [Video creation](Video-creation)
+* [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe)  
+* [Store static objects layer in a file](Store-static-grid-map-layer-in-file)
+
+___
+<ins>
 pointcloud_map_from_rosbag.md
 </ins>
 
@@ -3623,7 +3709,10 @@ Once test automation has been activated, a label must be added. Right click on a
 <p align="center">
 </p>
 
+# Monte Carlo Sampling
 
+A wrapper was implemented to only run TA automation with a uniformly sampled subset.
+The Matlab function called `MonteCarloTA` takes as an input the TAOrder file that contains the full parameter set and samples it to generate the sampledTAOrder subset. This table containing the samples is then written as `TAOrder_Monte_Carlo.xlsx` and TA is called with that file.
 
 
 ___
@@ -3653,14 +3742,14 @@ Running-an-OpenScenario.md
 `TA_OpenSCENARIO_interface.m` will create multiple Prescan experiments in the Results folder of the OpenScenario version of the template PreScan experiment (for W01_Base_Map the path would be `AD-EYE/Experiments/W01_Base_Map/OpenScenario/Results`).
 Then test automation will be called on all the OpenScenraio variants and will generate runs in their `Results` folders (with our previous example, calling the Openscenario variant variant_1, the path would be `AD-EYE/Experiments/W01_Base_Map/OpenScenario/Results/Variant_1/OpenScenario/Results`).
 
-### Running only the OpenScenario part
+#### Running only the OpenScenario part
 
 * In `AD-EYE/OpenSCENARIO/Code`, run `OpenScenarioMod.m` and `API_main.m`.
 
 
 The number of experiments created is accordingly to the size of the array in the main .xosc file. 
 
-### Running only the  TA part
+#### Running only the  TA part
 
 * In `AD-EYE/TA` run `TACombinations.m` and `TA.m`. The length of EgoNameArray, PrescanExpNameArray and FolderExpNameArray should be equal. TACombinations.m will create a TAOrder.csv with all the combinations of experiments given in the input.
 How those functions can be used can be found in the `TA_OpenSCENARIO_interface.m` file.
@@ -3809,40 +3898,27 @@ _Sidebar.md
 * [Run a test automation experiment](Run-a-test-automation-experiment)  
 * [Run OpenSCENARIO](Running-an-OpenScenario)  
 
-## OpenSCENARIO
-* [Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)  
-* [Creating an OpenSCENARIO file](Creating-an-OpenSCENARIO-file-with-Variations)  
-* [Function description](Function-Walkthrough)  
 
 ## Modifying the map
 * [Change Starting Position and Goal](Change-Starting-Position-and-Goal)
 * [Create a point cloud map](Create-a-point-cloud-map)  
 * [Create a vector map](Create-a-vector-map)  
 
-## VectorMapper
-* [VectorMapper Rules](VectorMapper-Rules)
-* [General Description](General-Description-VM)  
-* [File by File Walkthrough](Files-Walkthrough)  
 
 ## Deeper descriptions
 * [General diagram](General-diagram)  
+* [Vector Mapper](Vector-Mapper)
 * [Detection](Detection)  
 * [Behavior selector](Behavior-selector)  
 * [ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)  
 * [Raw documents](Raw-documents)  
+* [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Fault-Injection) 
+* [OpenSCENARIO](OpenSCENARIO)
 
-## Known bugs and possible workarounds
-* [Known bugs and possible workarounds](Known-bugs-and-possible-workarounds)  
+## [Known bugs and workarounds](Known-bugs-and-possible-workarounds)  
 
-## Practical matters
-* [Video creation](Video-creation)
-* [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe)  
-* [Create a point cloud map from a rosbag](pointcloud_map_from_rosbag)  
-* [Create map from OpenStreetMap](Create-map-from-OpenStreetMap)  
-* [Store static objects layer in a file](Store-static-grid-map-layer-in-file)
-* [Extraction of 3d models from Cities Skylines](Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan)  
-* [Modding Cities Skylines game](Modding-Cities-Skylines-game)  
-* [Add roads and actors to Pex file](Add-road-and-actors-to-Pex-file)  
+## [Other Pages](Other-Pages)
+
 
 
 ___
@@ -4127,6 +4203,25 @@ On another terminal, go to the location of your files and enter the command
 
 ___
 <ins>
+Vector-Mapper.md
+</ins>
+
+
+The vector mapper is a software that generates a vector map out of the pex file created in PreScan.
+This vector map consists of a few csv files and is used by Autoware for navigation.
+
+### Vector Mapper restrictions
+
+To create a simulation world in PreScan the rules explained in the following link should be respected.
+* [VectorMapper Rules](VectorMapper-Rules)
+
+### Vector Mapper description
+
+* [General Description](General-Description-VM)  
+* [File by File Walkthrough](Files-Walkthrough)  
+
+___
+<ins>
 VectorMapper-Rules.md
 </ins>
 
@@ -4201,18 +4296,27 @@ Version-Control.md
 
 ## Branching conventions
 
+[Guide based on this link](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
+
 ### Contribute/Edit code
  
 1. `git checkout dev` switches to dev branch 
 2. `git checkout -b <new-branch-name>` creates a new branch for your needs   
 3. Work on the branch and push branch upstream when ready  
-4. Create a pull request for the branch to be merged into dev
+4. Create a pull request for the branch to be merged into `dev`
 
 
 ### Branch protection
 Pushes to the master and dev branch are disabled.  
-All integration to 'master' via pull requests assigned to Naveen.  
-All integration to 'dev' via pull requests assigned to Maxime.  
+All integration to `master` are done via pull requests assigned to Naveen.  
+All integration to `dev` are done via pull requests assigned to Maxime.  
+
+### Pull requests
+
+Before doing the pull request make sure that the feature you have implemented is functional and that it does not interfere with the platform (it does not break existing features). `W01_Base_Map` should always be functional and all the launch files should point to that map when creating the pull request.
+
+After the pull request is created you will be able to see a diff between `dev` and the branch to be merged in `dev`. Check all the modified files and make sure that there is no unintended modification. If there is close the pull request and explain why as a comment.
+
 
 ## Common git commands/cheatsheet
 The most common git commands are represented in the next diagram:
@@ -4221,22 +4325,12 @@ Some other commands can be found [here](Git_hints)
 
 A tutorial about git can be found [Here](https://marklodato.github.io/visual-git-guide/index-en.html)
 
-## Conventions
-
-[Guide based on this link](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
-
-### Commit conventions
-
-### Pull requests
-
-### Submodules or embedded repos
-
-
 
 ## Known possible problems
 
 ### Error when using the git token
 Be careful when copying the token, it might give an error because of the line endings. There is a button next to it to directly copy it.
+
 
 ### Setting up and using Git LFS
 
