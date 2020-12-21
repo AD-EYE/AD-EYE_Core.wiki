@@ -34,12 +34,5 @@
 ## Known bugs and possible workarounds
 * [Known bugs and possible workarounds](Known-bugs-and-possible-workarounds)  
 
-## Practical matters
-* [Video creation](Video-creation)
-* [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe)  
-* [Create a point cloud map from a rosbag](pointcloud_map_from_rosbag)  
-* [Create map from OpenStreetMap](Create-map-from-OpenStreetMap)  
-* [Store static objects layer in a file](Store-static-grid-map-layer-in-file)
-* [Extraction of 3d models from Cities Skylines](Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan)  
-* [Modding Cities Skylines game](Modding-Cities-Skylines-game)  
-* [Add roads and actors to Pex file](Add-road-and-actors-to-Pex-file)  
+## [Other Pages](Other-Pages)
+
