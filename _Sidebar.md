@@ -30,8 +30,7 @@
 * [Raw documents](Raw-documents)  
 * [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Fault-Injection) 
 * [OpenSCENARIO](OpenSCENARIO)
-
-## [Known bugs and workarounds](Known-bugs-and-possible-workarounds)  
+* [Known bugs and workarounds](Known-bugs-and-possible-workarounds)  
 
 ## [Other Pages](Other-Pages)
 
