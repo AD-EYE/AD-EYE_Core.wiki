@@ -1,5 +1,3 @@
-<center>
-
 |File|
 |--|
 |[General_Diagram.png](files/1.General_Diagram.png)|
@@ -19,5 +17,3 @@
 |[Pex2csv_diagram.pptx](files/Pex2csv_diagram.pptx)|
 |[Quick_Start_Files.xlsx](files/Quick_Start_Files.xlsx)|
 |[Traffic_lights_in_vector_maps.pptx](files/Traffic_lights_in_vector_maps.pptx)|
-
-</center>
