@@ -264,6 +264,13 @@ https://github.com/autowarefoundation/autoware/issues/1020
 Problems related to Cuda and graphics drivers
 --------------------------------------------------
 
+### Login Loop
+
+After updating the Ubuntu Kernel due to a security patch, the computer might get to a login loop. In that case, it is not possible to login into the user account.
+
+The fix to this problem is to reinstall the NVIDIA Drivers using the virtual console (Ctrl)+(Alt)+(F1).
+
+
 ### Computer stuck on boot screen
 
 If the computer does not start after but hangs with an underscore in the top left corner after installing the graphics driver or Cuda it is likely the Kernel version of the graphics driver is not the same as the Client one, the nvidia package installed (nvidia-version_number, can be found using `apt list --installed | grep nvidia`).
