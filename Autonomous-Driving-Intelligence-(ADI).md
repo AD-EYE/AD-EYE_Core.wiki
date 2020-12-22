@@ -3,6 +3,7 @@
 In the current state the Autonomous Driving Intelligence (ADI) is composed of two separate control channels:
 - The nominal channel
 - The safety channel
+
 The ADI is entirely running using ROS as a middleware. The channels define different frames that are described [here](Frames-Description).
 
 [[Images/AD-EYE_Overview.jpg]]
