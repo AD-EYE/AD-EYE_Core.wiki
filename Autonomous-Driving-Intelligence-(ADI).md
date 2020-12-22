@@ -15,4 +15,9 @@ The nominal channel is the channel in control during nominal conditions. It is b
 
 ### The safety channel
 
-The safety channel was entirely developped at KTH. Its role is to monitor the nominal channel and to make sure it stays within its operational envelope.
+The safety channel was entirely developed at KTH. Its role is to monitor the nominal channel and to make sure it stays within its operational envelope.
+
+
+## ROS structure and features
+
+To start the different components several launch files
