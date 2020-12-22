@@ -283,6 +283,29 @@ Ubuntu 16.04 on PX2 has less than 6 Gb RAM space, while Autoware installation ma
 
 ___
 <ins>
+Autonomous-Driving-Intelligence-(ADI).md
+</ins>
+
+
+## Architecture
+
+In the current state the Autonomous Driving Intelligence (ADI) is composed of two separate control channels:
+- The nominal channel
+- The safety channel
+
+
+
+
+## The nominal channel
+
+The nominal channel is the channel in control during nominal conditions. It is base o the open source project Autoware.
+
+## The safety channel
+
+The safety channel was entirely developped at KTH. Its role is to monitor the nominal channel and to make sure it stays within its operational envelope.
+
+___
+<ins>
 Behavior-selector.md
 </ins>
 
@@ -1772,6 +1795,7 @@ ___
 
 * [Cloning the VM](Cloning-the-VM)
 * [One Computer Full Setup](One-Computer-Setup)
+* [Remote Desktop on the VM](Remote-Desktop-on-the-VM)
 
 ___
 ## Nvidia Drive PX2
@@ -2670,6 +2694,9 @@ Once you find the interesting part, the preceding underlined text indicates whic
 [Installation of Autoware: Bugs and how to fix them](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/BugAutoware)
 
 
+## Issues with graphics drivers and Ubuntu
+
+Many of the issues encountered on Ubuntu connected to the drivers are listed [here](Install-CUDA-and-ssdCaffe)
 
 
 ___
@@ -3493,6 +3520,34 @@ Bash is used to start and stop rosbags recordings.
 
 ___
 <ins>
+Remote-Desktop-on-the-VM.md
+</ins>
+
+
+### Enabling remote desktop by port forwarding
+
+To enable remote desktop access to the windows virtual machine the Ubuntu host needs to forward all incoming connections on the Remote Desktop port (3389).
+
+Typing the following commands with the proper IP adresses (130.237.59.134 is in this example the public IP while 192.168.122.125 is the address of the VM on the NAT and 192.168.122.1 the address of Ubuntu on the NAT) will enable the port forwarding.
+
+```
+sudo iptables -t nat -A PREROUTING -p tcp -d 130.237.59.134 --dport 3389 -j DNAT --to-destination 192.168.122.125:3389
+sudo iptables -I FORWARD -m state -d 192.168.122.1/24 --state NEW,RELATED,ESTABLISHED -j ACCEPT
+```
+
+### Saving the firewall rules
+
+The previous commands set up the port forwarding but do not make it persistant. To do so run `sudo apt-get install iptables-persistent`. During the installation the user will be prompted to save the rules. Choose yes for both IP v4 and v6.
+
+The following commands allow to manually save the iptable rules:
+
+```
+iptables-save > /etc/iptables/rules.v4
+ip6tables-save > /etc/iptables/rules.v6
+```
+
+___
+<ins>
 Retrain-a-CNN-with-ssdCaffe.md
 </ins>
 
@@ -3916,8 +3971,7 @@ _Sidebar.md
 * [Raw documents](Raw-documents)  
 * [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Fault-Injection) 
 * [OpenSCENARIO](OpenSCENARIO)
-
-## [Known bugs and workarounds](Known-bugs-and-possible-workarounds)  
+* [Known bugs and workarounds](Known-bugs-and-possible-workarounds)  
 
 ## [Other Pages](Other-Pages)
 
