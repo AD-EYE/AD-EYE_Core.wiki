@@ -2,7 +2,7 @@
 
 [Guide based on this link](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
 
-### Contribute/Edit code
+#### Contribute/Edit code
  
 1. `git checkout dev` switches to dev branch 
 2. `git checkout -b <new-branch-name>` creates a new branch for your needs   
@@ -10,12 +10,12 @@
 4. Create a pull request for the branch to be merged into `dev`
 
 
-### Branch protection
+#### Branch protection
 Pushes to the master and dev branch are disabled.  
 All integration to `master` are done via pull requests assigned to Naveen.  
 All integration to `dev` are done via pull requests assigned to Maxime.  
 
-### Pull requests
+#### Pull requests
 
 Before doing the pull request make sure that the feature you have implemented is functional and that it does not interfere with the platform (it does not break existing features). `W01_Base_Map` should always be functional and all the launch files should point to that map when creating the pull request.
 
@@ -37,7 +37,7 @@ A tutorial about git can be found [Here](https://marklodato.github.io/visual-git
 Be careful when copying the token, it might give an error because of the line endings. There is a button next to it to directly copy it.
 
 
-### Setting up and using Git LFS
+## Setting up and using Git LFS
 
 1. Download the Git LFS command line extension [here](https://git-lfs.github.com/).
 2. `git lfs install`
@@ -45,7 +45,7 @@ Be careful when copying the token, it might give an error because of the line en
 4. `git add .gitattributes`
 5. Now add, commit and push normally
 
-### Setting up the git hooks for automatic unzipping of the W10 models archive
+## Setting up the git hooks for automatic unzipping of the W10 models archive
 
 Git version must be higher or equal to 2.9.
 
