@@ -1,4 +1,4 @@
-[[files/1.General_Diagram.jpg]]
+[[files/1.General_Diagram.png]]
 
 [[General_diagram.vsdx|files/1.General_Diagram.vsdx]]
 
