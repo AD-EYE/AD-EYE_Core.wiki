@@ -33,7 +33,7 @@ A tutorial about git can be found [Here](https://marklodato.github.io/visual-git
 
 ## Known possible problems
 
-### Error when using the git token
+#### Error when using the git token
 Be careful when copying the token, it might give an error because of the line endings. There is a button next to it to directly copy it.
 
 
