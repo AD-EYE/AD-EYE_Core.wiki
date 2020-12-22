@@ -4,6 +4,7 @@ A description of the format can be found here: https://releases.asam.net/OpenSCE
 
 ### OpenSCENARIO in AD-EYE
 
+* [Run OpenSCENARIO](Running-an-OpenScenario)  
 * [Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)  
 * [Creating an OpenSCENARIO file](Creating-an-OpenSCENARIO-file-with-Variations)  
 * [Function description](Function-Walkthrough)  
