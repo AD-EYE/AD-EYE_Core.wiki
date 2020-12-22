@@ -1,3 +1,9 @@
+OpenSCENARIO is a standard format to describe dynamic content in driving situations.
+ 
+A description of the format can be found here: https://releases.asam.net/OpenSCENARIO/1.0.0/ASAM_OpenSCENARIO_BS-1-2_User-Guide_V1-0-0.html
+
+## Step by step description
+
 * Create or Reuse and OpenSCENARIO file (.xosc) and change the name of the actors accordingly to the actors in the Prescan map. 
 
 * Change the name of the ego vehicle to 'Ego'.
