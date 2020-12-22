@@ -17,7 +17,7 @@
 **Platform Capabilities:**
 
 * [Test automation](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Run-a-test-automation-experiment) 
-* [OpenSCENARIO support](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Running-an-OpenScenario) 
+* [OpenSCENARIO support](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/OpenScenario) 
 * Reusable scenario database
 * Code re-usability
 * Safety checks
