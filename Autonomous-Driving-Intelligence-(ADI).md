@@ -11,7 +11,9 @@ The ADI is entirely running using ROS as a middleware. The channels define diffe
 
 ### The nominal channel
 
-The nominal channel is the channel in control during nominal conditions. It is base on the open source project Autoware.
+The nominal channel is the channel in control during nominal conditions. It is based on the open source project Autoware.
+
+The diagram representing the ROS nodes can be found [here](files/1.General_Diagram.png).
 
 ### The safety channel
 
