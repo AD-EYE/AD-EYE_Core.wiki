@@ -19,6 +19,7 @@ Install Network Connectivity Drivers
 | Ethernet, Killer E3000 realtek-r8125 (Compiled)  |  [Download from web](https://github.com/awesometic/realtek-r8125-dkms/releases/tag/9.004.01-1) or [Download from box](https://kth.app.box.com/file/744734148672)| 
 | dkms_2.2.0.3-2  |  [Download from box](https://kth.app.box.com/file/744717077500) | 
 | Installing dkms drivers without internet|  [Instructions here](https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubuntu-16-04-without-internet-access/) | 
+| A6100 wifi adapter | [git](https://github.com/abperiasamy/rtl8812AU_8821AU_linux.git) |
 
 Run the following commands by navigating to the respective folders where we have installed them
 
