@@ -11,7 +11,7 @@ The ADI is entirely running using ROS as a middleware. The channels define diffe
 
 ### The nominal channel
 
-The nominal channel is the channel in control during nominal conditions. It is base o the open source project Autoware.
+The nominal channel is the channel in control during nominal conditions. It is base on the open source project Autoware.
 
 ### The safety channel
 
@@ -20,4 +20,21 @@ The safety channel was entirely developed at KTH. Its role is to monitor the nom
 
 ## ROS structure and features
 
-To start the different components several launch files
+To start the different components several launch files were made. Those files correspond to features of the ADI.
+
+| Feature name |
+|   :---:  |
+| Recording |
+| Map |
+| Sensing |
+| Localization |
+| Fake_Localization |
+| Detection |
+| Mition_Planning |
+| Motion_Planning |
+| Switch |
+| SSMP |
+| Rviz |
+| Experiment specific recording |
+
+The manager node is in charge of starting and stopping those features according to a [state machine](RCV-state-machine).
