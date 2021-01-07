@@ -14,6 +14,7 @@
 
 ## Other
 
+* [ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)  
 * [Video creation](Video-creation)
 * [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe)  
 * [Store static objects layer in a file](Store-static-grid-map-layer-in-file)
