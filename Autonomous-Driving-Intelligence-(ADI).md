@@ -13,9 +13,11 @@ The ADI is entirely running using ROS as a middleware. The channels define diffe
 
 The nominal channel is the channel in control during nominal conditions. It is based on the open source project Autoware.
 
-The diagram representing the ROS nodes can be found [here](files/1.General_Diagram.png).
+The **general diagram** representing the ROS nodes can be found [here](files/1.General_Diagram.png).
 
-A deeper description of the behavior selector can be found [here](Diagrams/Behavior_selector_flowchart.jpg).
+A deeper description of the **behavior selector** can be found [here](Diagrams/Behavior_selector_flowchart.jpg).
+
+A deeper description of the **detection** stack can be found [here](Detection).
 
 ### The safety channel
 
