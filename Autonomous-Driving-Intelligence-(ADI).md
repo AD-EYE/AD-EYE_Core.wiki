@@ -44,3 +44,10 @@ To start the different components several launch files were made. Those files co
 | Experiment specific recording |
 
 The manager node is in charge of starting and stopping those features according to a [state machine](RCV-state-machine).
+
+
+## Model of the Platform
+
+To see a representation of the system refer to [https://gits-15.sys.kth.se/AD-EYE/ADI_Capella](https://gits-15.sys.kth.se/AD-EYE/ADI_Capella) where the whole platform has been modeled.
+
+This model can be compared  with what is running in real time using the `rqt_graph` tool (see [here](http://wiki.ros.org/rqt_graph) for more information).
