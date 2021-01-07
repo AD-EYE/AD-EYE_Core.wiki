@@ -7,6 +7,7 @@
 |[Lane_change-Code_diagram.vsdx](files/2.Lane_change-Code_diagram.vsdx)|
 |[Trafic_light_recognition-Code_diagram.vsdx](files/2.Trafic_light_recognition-Code_diagram.vsdx)|
 |[Behavior_Selector_Flowchart.jpg](files/3.Behavior_Selector-Flowchart.jpg)|
+|[Behavior_selector_flowchart.pdf](Diagrams/Behavior_selector_flowchart.pdf)|
 |[Behavior_Selector_Flowchart.vsdx](files/3.Behavior_Selector-Flowchart.vsdx)|
 |[Cost_Calculation_Flowchart.vsdx](files/4.Cost_Calculation-Flowchart.vsdx)|
 |[Git_diagram.vsdx](files/5.Git_diagram.vsdx)|
