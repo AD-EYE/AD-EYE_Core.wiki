@@ -24,7 +24,6 @@
 ## Deeper descriptions
 * [Autonomous Driving Intelligence](Autonomous-Driving-Intelligence-(ADI))
 * [Vector Mapper](Vector-Mapper)
-* [Detection](Detection)  
 * [ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)  
 * [Raw documents](Raw-documents)  
 * [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Fault-Injection) 
