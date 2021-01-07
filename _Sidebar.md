@@ -21,7 +21,7 @@
 * [Create a vector map](Create-a-vector-map)  
 
 
-## Deeper descriptions
+## Descriptions
 * [Autonomous Driving Intelligence](Autonomous-Driving-Intelligence-(ADI))
 * [Vector Mapper](Vector-Mapper)
 * [Fault Injection](Fault-Injection) 
