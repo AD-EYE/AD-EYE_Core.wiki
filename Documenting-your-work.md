@@ -1,14 +1,10 @@
-# Code Documentation v0.1
+# Code Documentation
 
-This is the official documetation for getting started to work on code documentation for the Ad-Eye project.
-
-The offcial documentation tool that is used is doxygen, with the addition of doxypypy library that needs to be used in order to parse docstrings (in python) to doxygen readable format
+The documentation tool used is doxygen.
 
 ## Setting up your environment
-#### Detailed steps to be added later
+- To install doxygen follow instructions on https://www.doxygen.nl/manual/install.html
 
-- Install doxygen in your particular environment. Please follow instructions on https://www.doxygen.nl/manual/install.html
-- Install doxypypy from https://github.com/Feneric/doxypypy
 
 ## How to use?
 #### Detailed steps to be added later
