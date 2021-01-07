@@ -15,6 +15,8 @@ The nominal channel is the channel in control during nominal conditions. It is b
 
 The diagram representing the ROS nodes can be found [here](files/1.General_Diagram.png).
 
+A deeper description of the behavior selector can be found [here](Diagrams/Behavior_selector_flowchart.jpg).
+
 ### The safety channel
 
 The safety channel was entirely developed at KTH. Its role is to monitor the nominal channel and to make sure it stays within its operational envelope.
