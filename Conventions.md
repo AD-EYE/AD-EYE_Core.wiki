@@ -48,3 +48,5 @@ Naming checklist:
 * variable names
 * class names
 * function names
+
+To generate documentation for the code the comments should follow the guidelines under the section **Documenting the code** [here](Code-Documentation).
