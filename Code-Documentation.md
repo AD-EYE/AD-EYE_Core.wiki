@@ -33,6 +33,12 @@ A folder called `html` should appear. Open `index.html` to see the documentation
 ## Setting up your environment
 To install doxygen follow instructions on: https://www.doxygen.nl/manual/install.html
 
+The following dependencies might be needed:
+```
+sudo apt-get install flex
+sudo apt-get install bison
+```
+
 The variable `SOURCE_BROWSER` allows to show the line number and file where the elements are define if set to `YES`.
 
 
