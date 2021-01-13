@@ -34,7 +34,7 @@ Before starting the simulation, the connection with the ROS master must be estab
 ## Stopping the simulation
 
 To stop the simulation first click on the stop button and wait for Simulink state (indicated in the bottom left corner) to get back to ready. Then do `ctrl-c` in the terminal on the Ubuntu side.
-If done the other way Simulink terminate phase will take longer.
+If done the other way, the Simulink terminate phase will take longer.
 
 ## Posible error 1: Message length in Simulink
 Some of the messages sent in Simulink exceed the maximum array size and have to be manually modified the first time that the simulation is going to be executed in a computer or when the length of the message changes (for example, by changing the resolution of the lidar).
