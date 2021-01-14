@@ -293,26 +293,52 @@ In the current state the Autonomous Driving Intelligence (ADI) is composed of tw
 - The nominal channel
 - The safety channel
 
+The ADI is entirely running using ROS as a middleware. The channels define different frames that are described [here](Frames-Description).
 
 
 
-## The nominal channel
+### The nominal channel
 
-The nominal channel is the channel in control during nominal conditions. It is base o the open source project Autoware.
-
-## The safety channel
-
-The safety channel was entirely developped at KTH. Its role is to monitor the nominal channel and to make sure it stays within its operational envelope.
-
-___
-<ins>
-Behavior-selector.md
-</ins>
+The nominal channel is the channel in control during nominal conditions. It is based on the open source project Autoware.
 
 
 
+A deeper description of the **detection** stack can be found [here](Detection).
+
+### The safety channel
+
+The safety channel was entirely developed at KTH. Its role is to monitor the nominal channel and to make sure it stays within its operational envelope.
+
+It has a basic perception stack that uses a euclidean clustering node on the Lidar's data and adds the hull of of the detected clusters to a layer of the gridmap. This gridmap is then flattened and used by the safe stop motion planner (SSMP).
 
 
+## ROS structure and features
+
+To start the different components several launch files were made. Those files correspond to features of the ADI.
+
+| Feature name |
+|   :---:  |
+| Recording |
+| Map |
+| Sensing |
+| Localization |
+| Fake_Localization |
+| Detection |
+| Mition_Planning |
+| Motion_Planning |
+| Switch |
+| SSMP |
+| Rviz |
+| Experiment specific recording |
+
+The manager node is in charge of starting and stopping those features according to a [state machine](RCV-state-machine).
+
+
+## Model of the Platform
+
+To see a representation of the system refer to [https://gits-15.sys.kth.se/AD-EYE/ADI_Capella](https://gits-15.sys.kth.se/AD-EYE/ADI_Capella) where the whole platform has been modeled.
+
+This model can be compared  with what is running in real time using the `rqt_graph` command (see [here](http://wiki.ros.org/rqt_graph) for more information).
 
 ___
 <ins>
@@ -533,39 +559,67 @@ source: https://www.thomas-krenn.com/en/wiki/Saving_Iptables_Firewall_Rules_Perm
 
 ___
 <ins>
-Computer-setup.md
+Code-Documentation.md
 </ins>
 
 
-# Install NVIDIA Driver
+## Documentating the code
 
-# Install netgear A6100 wifi adapter
+The documentation tool used is doxygen.
 
-`sudo apt update`
+#### C++ code
 
-`sudo apt install git`
+To document the source files tags need to be used in the comments
 
-`git clone https://github.com/abperiasamy/rtl8812AU_8821AU_linux.git`
+```
+   /*!
+    * \brief
+    * \param
+    * \return
+    * \details 
+    * \todo
+   */
+```
 
-`cd rtl8812AU_8821AU_linux`
+A class or function should always contain at least the tags **brief**, **param** and **return** (if the function is not a void).
 
-`make`
+#### Python Code
 
-`sudo make install`
+Refer to this link: https://www.doxygen.nl/manual/docblocks.html#pythonblocks
+As for C++, a class or function should always contain at least the tags **brief**, **param** and **return**.
 
-# Nvidia drivers (OLD)
-`sudo add-apt-repository ppa:graphics-drivers/ppa`
 
-`sudo apt update`
+## Generating the documentation
 
-`sudo apt install nvidia-387`
+To generate the documenttion navigate to `AD-EYE_Core/Documentation` and run the command `doxygen Doxyfile`.
 
-Reboot
+A folder called `html` should appear. Open `index.html` to see the documentation.
 
-# Sources
-Nvidia drivers: https://www.tecmint.com/install-nvidia-drivers-on-ubuntu/
+## Setting up your environment
+To install doxygen follow instructions on: https://www.doxygen.nl/manual/install.html
 
-Wifi adapter: https://askubuntu.com/questions/1027094/netgear-a6100-ac600-wifi-adapter-driver
+The following dependencies might be needed:
+```
+sudo apt-get install flex
+sudo apt-get install bison
+```
+
+The variable `SOURCE_BROWSER` allows to show the line number and file where the elements are define if set to `YES`.
+
+
+
+
+
+## References
+
+    -   https://www.doxygen.nl/manual/docblocks.html#pythonblocks
+    -   https://realpython.com/documenting-python-code/
+    -   https://github.com/Feneric/doxypypy
+    -   https://www.doxygen.nl/manual/install.html
+    -   https://numpydoc.readthedocs.io/en/latest/format.html
+    -   https://www.youtube.com/watch?v=YxmdCxX9dMk
+    -   https://www.youtube.com/watch?v=TtRn3HsOm1s
+
 
 ___
 <ins>
@@ -660,39 +714,6 @@ Conventions.md
 
 In order to have a coherent codebase despite a large number of people working on the project, the conventions presented on this page need to be followed.
 
-## Folder conventions
-
-### Experiments folders
-For experiments everything should be in `AD-EYE_Core/AD-EYE/Experiments` as in the following example.
-The two important points are the **folder naming and structure** and the **Prescan experiment names**.
-
-```bash
-W01_Base_Map
-├── Mapping
-│   ├── W01_Base_Map_cs_hws.mat
-│   ├── W01_Base_Map_cs.slx
-│   ├── W01_Base_Map_cs.slxc
-│   └── W01_Base_Map.pex
-├── Pointcloud_Files
-│   ├── pcd10220632.pcd
-│   ├── pcd10225742.pcd
-├── Simulation
-│   ├── W01_Base_Map_cs_hws.mat
-│   ├── W01_Base_Map_cs.slx
-│   ├── W01_Base_Map_cs.slxc
-│   └── W01_Base_Map.pex
-└── Vector_Map_Files
-    ├── dtlane.csv
-    ├── lane.csv
-    ├── line.csv
-    ├── node.csv
-    ├── point.csv
-    ├── roadedge.csv
-    ├── signaldata.csv
-    ├── stopline.csv
-    ├── vector.csv
-    └── whiteline.csv
-```
 
 ## Coding conventions
 
@@ -708,6 +729,44 @@ Naming checklist:
 * variable names
 * class names
 * function names
+
+To generate documentation for the code the comments should follow the guidelines under the section **Documenting the code** [here](Code-Documentation).
+
+
+## Folder conventions
+
+### Experiments folders
+For experiments everything should be in `AD-EYE_Core/AD-EYE/Experiments` as in the following example.
+The two important points are the **folder naming and structure** and the **Prescan experiment names**.
+
+```bash
+W01_Base_Map
+├── Mapping
+│   ├── W01_Base_Map_cs_hws.mat
+│   ├── W01_Base_Map_cs.slx
+│   ├── W01_Base_Map_cs.slxc
+│   └── W01_Base_Map.pex
+├── Pointcloud_Files
+│   ├── pcd10220632.pcd
+│   ├── pcd10225742.pcd
+├── Simulation
+│   ├── W01_Base_Map_cs_hws.mat
+│   ├── W01_Base_Map_cs.slx
+│   ├── W01_Base_Map_cs.slxc
+│   └── W01_Base_Map.pex
+└── Vector_Map_Files
+    ├── dtlane.csv
+    ├── lane.csv
+    ├── line.csv
+    ├── node.csv
+    ├── point.csv
+    ├── roadedge.csv
+    ├── signaldata.csv
+    ├── stopline.csv
+    ├── vector.csv
+    └── whiteline.csv
+```
+
 
 ___
 <ins>
@@ -912,6 +971,12 @@ Creating-an-OpenSCENARIO-file-with-Variations.md
 </ins>
 
 
+OpenSCENARIO is a standard format to describe dynamic content in driving situations.
+ 
+A description of the format can be found here: [ASAM OpenSCENARIO user guide](https://releases.asam.net/OpenSCENARIO/1.0.0/ASAM_OpenSCENARIO_BS-1-2_User-Guide_V1-0-0.html).
+
+## Step by step description
+
 * Create or Reuse and OpenSCENARIO file (.xosc) and change the name of the actors accordingly to the actors in the Prescan map. 
 
 * Change the name of the ego vehicle to 'Ego'.
@@ -1027,74 +1092,19 @@ Adapts the message containing the information about the tracked objects to the r
 
 ___
 <ins>
-Documenting-your-work.md
+Editing-the-Wiki.md
 </ins>
 
 
-# Code Documentation v0.1
-
-This is the official documetation for getting started to work on code documentation for the Ad-Eye project.
-
-The offcial documentation tool that is used is doxygen, with the addition of doxypypy library that needs to be used in order to parse docstrings (in python) to doxygen readable format
-
-## Setting up your environment
-#### Detailed steps to be added later
-
-- Install doxygen in your particular environment. Please follow instructions on https://www.doxygen.nl/manual/install.html
-- Install doxypypy from https://github.com/Feneric/doxypypy
-
-## How to use?
-#### Detailed steps to be added later
-
-- Initially, open the doxygen file and make the following changes
-  - 
-  -
-  -
-
-The variable `SOURCE_BROWSER` allows to show the line number and file where the elements are define if set to `YES`.
-
-## Doxygen Special Commands
-#### Used in the Ad-Eye project (To be refined later)
-
-- @..............
-- @............
-
-## Conventions to be followed 
-
-This section gives a brief overview of the conventions that needs to be followed while documenting your code. Although, there can be multiple ways in which an individual might
-go about documenting their code, but as a group Ad-Eye adheres to the following conventions
-
-- PEP 257 for docstrings (More will be added later)
-  
-  A docstring is a string literal that occurs as the first statement in a module, function, class, or method definition. Such a docstring becomes the __doc__ special attribute of that object.
-
-  In all cases, the docstrings should use the triple-double quote (""") string format. This should be done whether the docstring is multi-lined or not. At a bare minimum, a docstring should be a quick summary of whatever is it you’re describing and should be contained within a single line.
-  
-    *For e.g. """ This is a quick summary line used as a description of the object. """*
-    
-    All docstrings should have the same max character length as comments (72 characters). Docstrings can be further broken up into three major categories:
-
-    **Class Docstrings:** Class and class methods\
-    **Package and Module Docstrings:** Package, modules, and functions\
-    **Script Docstrings:** Script and functions\
 
 
-- numpy docstrings
-  
-  NumPy, SciPy, and the scikits follow a common convention for docstrings that provides for consistency, while also allowing our toolchain to produce well-formatted reference guides. This document describes the current community consensus for such a standard. If you have suggestions for improvements, post them on the numpy-discussion list. 
+Refer to this page for information about formatting: https://gist.github.com/jerblack/10231747
 
-- Other Conventions
+## Adding picture to the wiki
 
-## References
+The wiki is a repository you can clone it using `git clone https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core.wiki.git`.
 
-    -   https://www.doxygen.nl/manual/docblocks.html#pythonblocks
-    -   https://realpython.com/documenting-python-code/
-    -   https://github.com/Feneric/doxypypy
-    -   https://www.doxygen.nl/manual/install.html
-    -   https://numpydoc.readthedocs.io/en/latest/format.html
-    -   https://www.youtube.com/watch?v=YxmdCxX9dMk
-    -   https://www.youtube.com/watch?v=TtRn3HsOm1s
-
+**Do not clone it inside the main repository**
 
 ___
 <ins>
@@ -1718,16 +1728,6 @@ If that happens, the modifications to fix the vector mapper are to be done in `p
 
 ___
 <ins>
-General-diagram.md
-</ins>
-
-
-
-
-
-
-___
-<ins>
 Home.md
 </ins>
 
@@ -1750,12 +1750,13 @@ Home.md
 **Platform Capabilities:**
 
 * [Test automation](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Run-a-test-automation-experiment) 
-* [OpenSCENARIO support](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Running-an-OpenScenario) 
+* [OpenSCENARIO support](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/OpenScenario) 
 * Reusable scenario database
 * Code re-usability
 * Safety checks
 * Easy configuration
-* [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Fault-Injection) 
+* [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Fault-Injection)
+* [Doxygen code documentation](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Code-Documentation) 
 
 **Contact persons:**
 
@@ -2628,6 +2629,7 @@ Install Network Connectivity Drivers
 | Ethernet, Killer E3000 realtek-r8125 (Compiled)  |  [Download from web](https://github.com/awesometic/realtek-r8125-dkms/releases/tag/9.004.01-1) or [Download from box](https://kth.app.box.com/file/744734148672)| 
 | dkms_2.2.0.3-2  |  [Download from box](https://kth.app.box.com/file/744717077500) | 
 | Installing dkms drivers without internet|  [Instructions here](https://support.killernetworking.com/knowledge-base/killer-ax1650-in-debian-ubuntu-16-04-without-internet-access/) | 
+| A6100 wifi adapter | [git](https://github.com/abperiasamy/rtl8812AU_8821AU_linux.git) |
 
 Run the following commands by navigating to the respective folders where we have installed them
 
@@ -3218,10 +3220,11 @@ OpenSCENARIO.md
 
 OpenSCENARIO is a standard format to describe dynamic content in driving situations.
  
-A description of the format can be found here: https://releases.asam.net/OpenSCENARIO/1.0.0/ASAM_OpenSCENARIO_BS-1-2_User-Guide_V1-0-0.html
+A description of the format can be found here: [ASAM OpenSCENARIO user guide](https://releases.asam.net/OpenSCENARIO/1.0.0/ASAM_OpenSCENARIO_BS-1-2_User-Guide_V1-0-0.html).
 
 ### OpenSCENARIO in AD-EYE
 
+* [Run OpenSCENARIO](Running-an-OpenScenario)  
 * [Creating map for OpenSCENARIO](Creating-map-for-OpenSCENARIO)  
 * [Creating an OpenSCENARIO file](Creating-an-OpenSCENARIO-file-with-Variations)  
 * [Function description](Function-Walkthrough)  
@@ -3248,6 +3251,7 @@ Other-Pages.md
 
 ## Other
 
+* [ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)  
 * [Video creation](Video-creation)
 * [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe)  
 * [Store static objects layer in a file](Store-static-grid-map-layer-in-file)
@@ -3476,10 +3480,12 @@ Raw-documents.md
 
 |File|
 |--|
+|[General_diagram.pdf](files/1.General_Diagram.pdf)|
 |[General_Diagram.vsdx](files/1.General_Diagram.vsdx)|
 |[Vector_map_visio.vsdx](files/1.Vector_map_visio.vsdx)|
 |[Lane_change-Code_diagram.vsdx](files/2.Lane_change-Code_diagram.vsdx)|
 |[Trafic_light_recognition-Code_diagram.vsdx](files/2.Trafic_light_recognition-Code_diagram.vsdx)|
+|[Behavior_selector_flowchart.pdf](Diagrams/Behavior_selector_flowchart.pdf)|
 |[Behavior_Selector_Flowchart.vsdx](files/3.Behavior_Selector-Flowchart.vsdx)|
 |[Cost_Calculation_Flowchart.vsdx](files/4.Cost_Calculation-Flowchart.vsdx)|
 |[Git_diagram.vsdx](files/5.Git_diagram.vsdx)|
@@ -3661,7 +3667,7 @@ Before starting the simulation, the connection with the ROS master must be estab
 ## Stopping the simulation
 
 To stop the simulation first click on the stop button and wait for Simulink state (indicated in the bottom left corner) to get back to ready. Then do `ctrl-c` in the terminal on the Ubuntu side.
-If done the other way Simulink terminate phase will take longer.
+If done the other way, the Simulink terminate phase will take longer.
 
 ## Posible error 1: Message length in Simulink
 Some of the messages sent in Simulink exceed the maximum array size and have to be manually modified the first time that the simulation is going to be executed in a computer or when the length of the message changes (for example, by changing the resolution of the lidar).
@@ -3962,15 +3968,12 @@ _Sidebar.md
 * [Create a vector map](Create-a-vector-map)  
 
 
-## Deeper descriptions
-* [General diagram](General-diagram)  
+## Descriptions
+* [Autonomous Driving Intelligence](Autonomous-Driving-Intelligence-(ADI))
 * [Vector Mapper](Vector-Mapper)
-* [Detection](Detection)  
-* [Behavior selector](Behavior-selector)  
-* [ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)  
-* [Raw documents](Raw-documents)  
-* [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Fault-Injection) 
+* [Fault Injection](Fault-Injection) 
 * [OpenSCENARIO](OpenSCENARIO)
+* [Raw documents](Raw-documents)  
 * [Known bugs and workarounds](Known-bugs-and-possible-workarounds)  
 
 ## [Other Pages](Other-Pages)
@@ -4354,7 +4357,7 @@ Version-Control.md
 
 [Guide based on this link](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
 
-### Contribute/Edit code
+#### Contribute/Edit code
  
 1. `git checkout dev` switches to dev branch 
 2. `git checkout -b <new-branch-name>` creates a new branch for your needs   
@@ -4362,12 +4365,12 @@ Version-Control.md
 4. Create a pull request for the branch to be merged into `dev`
 
 
-### Branch protection
+#### Branch protection
 Pushes to the master and dev branch are disabled.  
 All integration to `master` are done via pull requests assigned to Naveen.  
 All integration to `dev` are done via pull requests assigned to Maxime.  
 
-### Pull requests
+#### Pull requests
 
 Before doing the pull request make sure that the feature you have implemented is functional and that it does not interfere with the platform (it does not break existing features). `W01_Base_Map` should always be functional and all the launch files should point to that map when creating the pull request.
 
@@ -4384,11 +4387,11 @@ A tutorial about git can be found [Here](https://marklodato.github.io/visual-git
 
 ## Known possible problems
 
-### Error when using the git token
+#### Error when using the git token
 Be careful when copying the token, it might give an error because of the line endings. There is a button next to it to directly copy it.
 
 
-### Setting up and using Git LFS
+## Setting up and using Git LFS
 
 1. Download the Git LFS command line extension [here](https://git-lfs.github.com/).
 2. `git lfs install`
@@ -4396,7 +4399,7 @@ Be careful when copying the token, it might give an error because of the line en
 4. `git add .gitattributes`
 5. Now add, commit and push normally
 
-### Setting up the git hooks for automatic unzipping of the W10 models archive
+## Setting up the git hooks for automatic unzipping of the W10 models archive
 
 Git version must be higher or equal to 2.9.
 
