@@ -1,6 +1,6 @@
 ## Documentating the code
 
-The documentation tool used is doxygen.
+The documentation tool used is **doxygen**.
 
 #### C++ code
 
