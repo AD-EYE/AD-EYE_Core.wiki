@@ -36,44 +36,47 @@ For the following topics the message type is alway `Float64MultiArray` (http://d
 
 ### Lidar
 
-| Index | Parameter | Possible Values |
-| -- | -- | -- |
-| 0 | State | 0: off, 1: random, 2: rain model |
-| 1 | random/range_variance | >0 | 
-| 2 | random/theta_variance | >0 |
-| 3 | rain_model/rain_intensity | >0 |
-| 4 | rain_model/a | |
-| 5 | rain_model/b | |
-| 6 | rain_model/reflectivity | 0<reflectivity<1 |
-| 7 | rain_model/max_range | >0 |
+| Index | Parameter | Possible Values | Default Value |
+| -- | -- | -- | -- |
+| 0 | State | 0: off, 1: random, 2: rain model | |
+| 1 | random/range_variance | >0 | 0.0001 |
+| 2 | random/theta_variance | >0 | 0.0001 |
+| 3 | rain_model/rain_intensity | >0 | 7.5 |
+| 4 | rain_model/a | | 0.01 |
+| 5 | rain_model/b | | 0.6 |
+| 6 | rain_model/reflectivity | 0<reflectivity<1 | 0.9 |
+| 7 | rain_model/max_range | >0 | 100 |
 
 ### GNSS
 
-| Index | Parameter | Possible Values |
-| -- | -- | -- |
-| 0 | State | 0: off, 1: Gaussian noise |
-| 1 | noise_variance | >0 |
+| Index | Parameter | Possible Values | Default Value |
+| -- | -- | -- | -- |
+| 0 | State | 0: off, 1: Gaussian noise | |
+| 1 | noise_variance | >0 | 1 |
 
 ### Radar
 
-| Index | Parameter | Possible Values |
-| -- | -- | -- |
-| 0 | State | 0: off, 1: Gaussian noise |
-| 1 | number_detection | integer, ex: 7 |
-| 2 | range_variance | >0 |
-| 3 | theta_variance | >0 |
-| 4 | phi_variance | >0 |
+| Index | Parameter | Possible Values | Default Value |
+| -- | -- | -- | -- |
+| 0 | State | 0: off, 1: Gaussian noise | |
+| 1 | number_detection | integer | 7 |
+| 2 | range_variance | >0 | 1 |
+| 3 | theta_variance | >0 | 1 |
+| 4 | phi_variance | >0 | 1 |
 
 ### Camera
 
-| Index | Parameter | Possible Values |
-| -- | -- | -- |
-| 0 | State | 0: off, 1: colored patch |
-| 1 | patch/start_x | integer, less than image x dimension |
-| 2 | path/start_y | integer, less than image y dimension |
-| 3 | patch/size_x | integer, less than image x dimension - start_x |
-| 4 | patch/size_y | integer, less than image y dimension - start_y |
-| 5 | patch/R | integer, <255 |
-| 6 | patch/G | integer, <255 |
-| 7 | patch/B | integer, <255 |
+| Index | Parameter | Possible Values | Default Value |
+| -- | -- | -- | -- |
+| 0 | State | 0: off, 1: colored patch | |
+| 1 | patch/start_x | integer, less than image x dimension | 200 |
+| 2 | path/start_y | integer, less than image y dimension | 100 |
+| 3 | patch/size_x | integer, less than image x dimension - start_x | 100 |
+| 4 | patch/size_y | integer, less than image y dimension - start_y | 150 |
+| 5 | patch/R | integer, <255 | 0 |
+| 6 | patch/G | integer, <255 | 0 |
+| 7 | patch/B | integer, <255 | 0 |
+
+
+
 # Killing nodes
