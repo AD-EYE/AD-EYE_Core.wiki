@@ -59,7 +59,6 @@ For the following topics the message type is alway `Float64MultiArray` (http://d
 | Index | Parameter | Possible Values | Default Value |
 | -- | -- | -- | -- |
 | 0 | State | 0: off, 1: Gaussian noise | |
-| 1 | number_detection | integer | 7 |
 | 2 | range_variance | >0 | 1 |
 | 3 | theta_variance | >0 | 1 |
 | 4 | phi_variance | >0 | 1 |
