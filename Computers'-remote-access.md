@@ -30,8 +30,7 @@ When committing on the computer make sure to have updated the git config with yo
 #### Windows remote desktop
 To connect to the computer using remote desktop protocol you must be on KTH network. If working remotely, you an use KTH VPN to access KTH network and then use remote desktop.
 
-#### VNC
-To use VNC or Windows Remote desktop you need to be connected to the KTH network. This can be done from anywhere using KTH VPN.
+To use Windows Remote desktop you need to be connected to the KTH network. This can be done from anywhere using KTH VPN.
 
 ## Known issues
 Sometimes the connection to the virtual machine is not possible. In that case try to restart it using the Ubuntu host. If, after reboot, it is still impossible to connect contact Maxime.
