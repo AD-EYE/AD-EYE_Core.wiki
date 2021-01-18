@@ -41,11 +41,11 @@ For the following topics the message type is alway `Float64MultiArray` (http://d
 | 0 | State | 0: off, 1: random, 2: rain model | |
 | 1 | random/range_variance | >0 | 0.0001 |
 | 2 | random/theta_variance | >0 | 0.0001 |
-| 3 | rain_model/rain_intensity | >0 | 7.5 |
-| 4 | rain_model/a | | 0.01 |
-| 5 | rain_model/b | | 0.6 |
-| 6 | rain_model/reflectivity | 0<reflectivity<1 | 0.9 |
-| 7 | rain_model/max_range | >0 | 100 |
+| 3 | rain/rain_intensity | >0 | 7.5 |
+| 4 | rain/a | | 0.01 |
+| 5 | rain/b | | 0.6 |
+| 6 | rain/reflectivity | 0<reflectivity<1 | 0.9 |
+| 7 | rain/max_range | >0 | 100 |
 
 ### GNSS
 
