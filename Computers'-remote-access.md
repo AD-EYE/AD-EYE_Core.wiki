@@ -33,4 +33,4 @@ To connect to the computer using remote desktop protocol you must be on KTH netw
 To use Windows Remote desktop you need to be connected to the KTH network. This can be done from anywhere using KTH VPN.
 
 ## Known issues
-Sometimes the connection to the virtual machine is not possible. In that case try to restart it using the Ubuntu host. If, after reboot, it is still impossible to connect contact Maxime.
+Sometimes, the connection to the virtual machine is not possible. In that case, try to restart it using the Ubuntu host. If after reboot the connection is still impossible, contact Maxime.
