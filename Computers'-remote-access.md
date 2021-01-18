@@ -10,7 +10,8 @@ When committing on the computer make sure to have updated the git config with yo
 
 |  Computer name | Operating system  | Teamviewer ID  |
 |---|---|---|
-| adeye02w  | Windows  | Teamviewer ID: 417498483 |
+| adeye02w  | Windows  | Teamviewer ID: 417498483 (check with Maxime to know which OS is booted) |
+|   | Ubuntu  | Teamviewer ID: 783628171 (check with Maxime to know which OS is booted) |
 | adeye05  |  Ubuntu | Teamviewer ID: 1377374373 |
 |   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.134 |
 | adeye06  | Ubuntu  | Teamviewer ID: 1582648652 |
