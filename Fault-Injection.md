@@ -7,27 +7,30 @@ The blocks that have a light blue color perform this task. They have a `On/Off` 
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Fault-Injection/Fault_Injection_Blocks.jpg" width="400">
 </p>
 
-This input is connected to a `ROS Listen Fault Injection` block that allows to control the disturbances from ROS. The input to the `ROS Listen Fault Injection` is the default value that will be overridden if a message is received on the fault injection topics.
+This input is connected to a `ROS Listen Fault Injection` block that allows to control the disturbances from ROS. The input to the `ROS Listen Fault Injection` are the default values that will be overridden if a message is received on the fault injection topics.
 
 <p>
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Fault-Injection/ROS_Listen_Fault_Injection.jpg" width="550">
 </p>
 
-For Test Automation, to control disturbances, this default value needs to be set by the Test Automation and no message should be sent on the fault injection topics.
+For Test Automation, to control disturbances, this default values needs to be set by the Test Automation and no message should be sent on the fault injection topics.
 
-## Topics for discturbances control
+## Topics for disturbances control
 
-| Sensor | Fault Injection Topic | Values |
-|---|---|---|
-| Lidar 1 | `/fault_injection/lidar1` | 0: off, 1: random, 2: rain |
-| Lidar 2 | `/fault_injection/lidar2` | 0: off, 1: random, 2: rain |
-| Lidar 3 | `/fault_injection/lidar3` | 0: off, 1: random, 2: rain |
-| Lidar 4 | `/fault_injection/lidar4` | 0: off, 1: random, 2: rain |
-| GNSS | `/fault_injection/gnss` | 0: off, 1: gaussian |
-| Camera 1 | `/fault_injection/camera1` | 0: off, 1: black patch |
-| Camera 2 | `/fault_injection/camera2` | 0: off, 1: black patch |
-| TL camera | `/fault_injection/tl_camera` | 0: off, 1: black patch |
-| Radar | `/fault_injection/radar` | 0: off, 1: on |
+
+For the following topics the message type is alway `Float64MultiArray` (http://docs.ros.org/en/jade/api/std_msgs/html/msg/Float64MultiArray.html). The content of these arrays is detailed in the next section, **Parameters arrays descriptions**.
+
+| Sensor | Fault Injection Topic | 
+|---|---|
+| Lidar 1 | `/fault_injection/lidar1` |
+| Lidar 2 | `/fault_injection/lidar2` |
+| Lidar 3 | `/fault_injection/lidar3` |
+| Lidar 4 | `/fault_injection/lidar4` |
+| GNSS | `/fault_injection/gnss` |
+| Camera 1 | `/fault_injection/camera1` |
+| Camera 2 | `/fault_injection/camera2` |
+| TL camera | `/fault_injection/tl_camera` |
+| Radar | `/fault_injection/radar` |
 
 ## Parameters arrays descriptions
 
