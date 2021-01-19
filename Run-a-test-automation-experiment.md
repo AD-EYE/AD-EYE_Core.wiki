@@ -10,7 +10,6 @@ The test automation can then be ran by using the function TA defined in `AD-EYE_
 If the test automation is interrupted, the ROS processes might still be running on the Ubuntu computer. The following commands can be run in an Ubuntu terminal:
 
      rosnode kill -a
-     killall -9 roscore
      killall -9 rosmaster
 
 
