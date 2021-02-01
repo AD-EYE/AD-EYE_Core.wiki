@@ -1,6 +1,8 @@
 
 
-Refer to this page for information about formatting: https://gist.github.com/jerblack/10231747
+Refer to these pages for information about formatting: 
+- https://gist.github.com/jerblack/10231747
+- https://guides.github.com/pdfs/markdown-cheatsheet-online.pdf
 
 ## Adding picture to the wiki
 
