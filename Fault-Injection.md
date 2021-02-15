@@ -38,7 +38,7 @@ For the following topics the message type is alway `Float64MultiArray` (http://d
 
 | Index | Parameter | Possible Values | Default Value |
 | -- | -- | -- | -- |
-| 0 | State | 0: off, 1: random, 2: rain model | |
+| 0 | State | 0: Off, 1: Random, 2: Rain Model | |
 | 1 | random/range_variance | >0 | 0.0001 |
 | 2 | random/theta_variance | >0 | 0.0001 |
 | 3 | rain/rain_intensity | >0 | 7.5 |
@@ -51,14 +51,14 @@ For the following topics the message type is alway `Float64MultiArray` (http://d
 
 | Index | Parameter | Possible Values | Default Value |
 | -- | -- | -- | -- |
-| 0 | State | 0: off, 1: Gaussian noise | |
+| 0 | State | 0: Off, 1: Gaussian Noise | |
 | 1 | noise_variance | >0 | 1 |
 
 ### Radar
 
 | Index | Parameter | Possible Values | Default Value |
 | -- | -- | -- | -- |
-| 0 | State | 0: off, 1: Gaussian noise | |
+| 0 | State | 0: Off, 1: Gaussian Noise | |
 | 2 | range_variance | >0 | 1 |
 | 3 | theta_variance | >0 | 1 |
 | 4 | phi_variance | >0 | 1 |
@@ -67,7 +67,7 @@ For the following topics the message type is alway `Float64MultiArray` (http://d
 
 | Index | Parameter | Possible Values | Default Value |
 | -- | -- | -- | -- |
-| 0 | State | 0: off, 1: colored patch | |
+| 0 | State | 0: Off, 1: Colored Patch | |
 | 1 | patch/start_x | integer, less than image x dimension | 200 |
 | 2 | path/start_y | integer, less than image y dimension | 100 |
 | 3 | patch/size_x | integer, less than image x dimension - start_x | 100 |
