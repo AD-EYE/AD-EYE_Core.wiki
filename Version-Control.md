@@ -1,13 +1,29 @@
+## General rules
+
+Never use:
+- `git add *`
+- the force, `-f`, option with `push`
+
+Avoid using:
+- `git add -a`
+- `git add .`
+
+Always make sure you know what you are staging (`git add`) and committing (`git commit`). In case of doubt use `git status` and, eventually, go back to the git tutorial.
+
+
 ## Branching conventions
 
 [Guide based on this link](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
 
 #### Contribute/Edit code
  
-1. `git checkout dev` switches to dev branch 
+1. `git checkout intern_dev` switches to intern_dev branch 
 2. `git checkout -b <new-branch-name>` creates a new branch for your needs   
 3. Work on the branch and push branch upstream when ready  
-4. Create a pull request for the branch to be merged into `dev`
+4. Create a pull request for the branch to be merged into `intern_dev`
+
+One person is assigned weekly to the code reviews for the intern_dev branch.
+Then, every week Maxime will review the intern_dev branch and merge it into dev once approved.
 
 
 #### Branch protection
