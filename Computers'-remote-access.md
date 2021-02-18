@@ -28,7 +28,7 @@ When committing on the computer make sure to have updated the git config with yo
 ## Setup
 
 #### Windows remote desktop
-To connect to the computer using remote desktop protocol you must be on KTH network. If working remotely, you need to use KTH VPN to access KTH network and then use remote desktop (RDP connections from outside of the network are blocked).
+To connect to the computer using remote desktop protocol you must be on KTH network. If working remotely, you need to use KTH VPN (https://www.lan.kth.se/vpn/) to access KTH network and then use remote desktop (RDP connections from outside of the network are blocked).
 
 
 ## Known issues
