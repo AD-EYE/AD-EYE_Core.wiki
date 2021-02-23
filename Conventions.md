@@ -6,7 +6,7 @@ In order to have a coherent codebase despite a large number of people working on
 | Language | link |
 | -- | -- |
 | C++ | http://wiki.ros.org/CppStyleGuide |
-| Python | http://wiki.ros.org/PyStyleGuide |
+| Python | follow C++ conventions: http://wiki.ros.org/CppStyleGuide |
 | Javascript | http://wiki.ros.org/JavaScriptStyleGuide |
 
 
