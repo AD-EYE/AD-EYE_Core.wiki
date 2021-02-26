@@ -46,25 +46,18 @@ To better understand the VectorMap format, you'll find here an example showcasin
 
 [[Images/VMapperGeneralView.PNG]]
 
-The VectorMapper was originally coded by a group of students from ESKH using Python. Since then, two members of the Ad-Eye team
-work with the code to expand its functionality: Jose MGS and Nicolas H. 
 
-To generate the CSV file that defines your simulated road network, the first thing you need to do is to give the right path to the VectorMapper so that
-it can localize the Pex file describing the simulated world created in Prescan. Then, you just need to use the main.py file in Pex Extraction Data folder.
+To generate the CSV file refer to https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Create-a-vector-map
 
-When you do that, the first module which dives into action is the Parse module. The Parse module's job is to go and get the relevant
+The first module of the Vector Mapper is the **Parse** module. The Parse module's job is to go and get the relevant
 information in the PEX File that defines the Road Network (and the entire Simulated World) created in Prescan. Using the Road and 
-the Statical Object Modules, that define each road types/statical objects that you can find in Prescan using the geometry and some mathematical functions
+the Static Object Modules, that define each road types/static objects that you can find in Prescan using the geometry and some mathematical functions
 defined in the Path and the Utils Modules, the Parse module will output a Road list containing every Road defined with the relevant 
 geometrical parameters that make the Road Network of our simulated world.
 
-That List is then given to the PreProc Module, which will break the roads into lanes, edges and so on. Then those are fed to the last module,
-the Vmap Module, that actually "translate" those lanes and edges and center lines in the VectorMap format and export all of those informations in the CSV files.
+That List is then given to the **PreProc** Module, which will break the roads into lanes, edges and so on. Then those are fed to the last module,
+the **Vmap** Module, that actually "translate" those lanes and edges and center lines in the VectorMap format and export all of those informations in the CSV files.
 
-So to sum up, you give the localization of the Pex File containing the RoadNetwork you want to put under the VectorMap format, launch the Main.py and you'll get the
-CSV files that define your RN in the Vector Map format, alongside a previsualization of the RN using the matplot library of Python.
-
-[[Images/ExempleOutputVMapper.PNG]]
 
 
 ## Reliance on Prescan
