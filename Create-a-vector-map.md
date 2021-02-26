@@ -12,8 +12,9 @@ A window should pop up and show the generated map. Check that the map is coheren
 
 If everything is good, the vector maps files are in `AD-EYE_Core/Pex_Data_Extraction/pex2csv/csv` and should be moved to `/AD-EYE_Core/AD-EYE/Experiments/name_of_the_world/Vector_Map_Files`.
 
-
-[[Images/ExempleOutputVMapper.PNG]]
+<p align="center">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/ExempleOutputVMapper.PNG" width="700">
+</p>
 
 ## Visualisation of an existing vector map 
 
