@@ -12,6 +12,9 @@ A window should pop up and show the generated map. Check that the map is coheren
 
 If everything is good, the vector maps files are in `AD-EYE_Core/Pex_Data_Extraction/pex2csv/csv` and should be moved to `/AD-EYE_Core/AD-EYE/Experiments/name_of_the_world/Vector_Map_Files`.
 
+
+[[Images/ExempleOutputVMapper.PNG]]
+
 ## Visualisation of an existing vector map 
 
 Modify the variable **VECTORMAP_FILES_FOLDER** in the file **main.py** in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the folder where the vector map you want to visualized is stored.
