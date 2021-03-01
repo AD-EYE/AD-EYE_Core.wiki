@@ -1,3 +1,8 @@
+## General setup
+
+We use the *https* protocol to access the remote repository.
+For authentication, the username is the KTH mail address and the password is use generated [*personal access token*](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token)
+
 ## General rules
 
 Never use:
