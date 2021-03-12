@@ -1,6 +1,6 @@
 ## Execution
 
-Modify the variable **PEX_FILE_LOCATION** in the file **main.py** in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the pex file that should be transformed into a vector map.
+Modify the variable **PEX_FILE_LOCATION** in the file **main.py** (Use the Ubuntu system) in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the pex file that should be transformed into a vector map.
 Set the variable **OnlyVisualisation** on **False**.
 
 ```
