@@ -14,11 +14,11 @@ Every Road Type you can find on Prescan is supported by the VectorMapper.
 
 ### Roundabout
 
-Two rules are to be taken into account in order to have roundabout in your Road Network: 
+Two rules need to be followed for roundabouts: 
 
-1. **Every** crosssection **must** be connected to another road **(any road type expect X crossing, Y crossing, and Roundabout)**
+1. **Every** exit **must** be connected to another road **(any road type expect X crossing, Y crossing, and Roundabout)**
 
-2. The connection between a crosssection and another road must be done so that the origin point of the connecting road is **"shared"** by the crosssection and the connecting road (see below for a visual) 
+2. The roads must be connected to the roundabout exits so that their origin is on the roundabout side (see below for a visual) 
 
 [[Images/ExempleRoundabout.PNG]]
 
