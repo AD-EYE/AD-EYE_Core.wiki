@@ -16,7 +16,7 @@ When committing on the computer make sure to have updated the git config with yo
 |   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.134 |
 | adeye06  | Ubuntu  | Teamviewer ID: 1582648652 | adeyeU06 | adcoreU062021
 |   | Windows (virtual machine)  | Teamviewer ID: 1798595751 | adeyeW06 | adcoreW062021
-| adeyelaptop  | Ubuntu  | Teamviewer ID: 556996451 |
+| adeyelaptop  | Ubuntu  | Teamviewer ID: 556996451 | | adeyelaptop |
 | adeye07  | Ubuntu  | Teamviewer ID: 656211214 |
 |   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.222 |
 | adeye08  | Ubuntu  | Teamviewer ID: 658506035 |
