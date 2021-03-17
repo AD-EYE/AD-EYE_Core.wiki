@@ -1,3 +1,5 @@
+## Known issues
+
 | Symptom | Simulink  | PreScan  | ROS | Vector Map | Git |
 |---|---|---|---|---|---|
 | Car is not moving  |  |  | [1](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-1-ros-has-the-wrong-map-loaded-because-another-roscore-is-running-with-old-parameters) |  |  |
@@ -32,6 +34,8 @@ killall rosmaster #kills the roscore
 
 
 
+
+***
 
 
 
