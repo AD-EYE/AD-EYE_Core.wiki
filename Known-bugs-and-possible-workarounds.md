@@ -5,7 +5,12 @@
 | PreScan model table missing |  |  |  |  |  |
 | Error with array sizes |  |  |  |  |  |
 | Wrong map / no map displayed in Rviz |  |  |  |  |  |
-[#1](gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#Bug 1: ROS has the wrong map loaded because another Roscore is running with old parameters)
+
+
+[1](#Bug 1: ROS has the wrong map loaded because another Roscore is running with old parameters))
+
+
+/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds
 
 
 ## Bug 1: ROS has the wrong map loaded because another Roscore is running with old parameters
