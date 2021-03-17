@@ -32,6 +32,21 @@ killall rosmaster #kills the roscore
 ```
 
 
+## Bug 2: The car can't move because the position mode in Simulink is ticked.
+> Symptoms description
+
+The simulation started (you see the car and sensor data in Rviz) and you have changed the world_name parameter in the launch files my_map.launch and SSMP.launch. The car is not moving and you can see the blue planning path. The state of the car is forward.
+
+
+> How to know if I have this specific issue?
+
+Check if you have all the nodes that should be running, use command rqt_graph for base map and one for your map and see if there are any differences. Run the command rosnode info /pure_pursuit and rostopic echo /TwistS. If the node works and you can see the message, you have this issue.
+
+> How do I fix it?
+
+From the Simulink side, enter the dynamic empty block in ego car, double click the  MuxState block and untick the position mode. 
+
+
 
 
 
