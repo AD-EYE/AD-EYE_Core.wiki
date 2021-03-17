@@ -12,7 +12,7 @@
 
 
 ## Bug 1: ROS has the wrong map loaded because another Roscore is running with old parameters
-> Symptoms description
+> What are the symptoms?
 
 The simulation started (you see the car and sensor data in Rviz) and you have changed the `world_name` parameter in the launch files `my_map.launch` and `SSMP.launch`. The car is not moving and you get an error about the global planner being unable to find a path. In Rviz you do not see any vector map / point cloud map or you see the wrong one.
 
