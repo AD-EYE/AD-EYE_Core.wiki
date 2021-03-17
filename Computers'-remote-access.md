@@ -8,11 +8,11 @@ When committing on the computer make sure to have updated the git config with yo
 
 ## Loging IDs:
 
-|  Computer name | Operating system  | Teamviewer ID  | TeamViewer Password | User Password | VNC Password |
+|  Computer name | Operating system  | Teamviewer ID  | TeamViewer Password | User Password | 
 |---|---|---|---|---|
 | adeye02w  | Windows  | Teamviewer ID: 417498483 (check with Maxime to know which OS is booted) |
 |   | Ubuntu  | Teamviewer ID: 783628171 (check with Maxime to know which OS is booted) |
-| adeye05  |  Ubuntu | Teamviewer ID: 1377374373 | U05@deye | @deyeU052021 | @deyeU05 |
+| adeye05  |  Ubuntu | Teamviewer ID: 1377374373 | U05@deye | @deyeU052021 
 |   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.134 |  | adeyeW05 |
 | adeye06  | Ubuntu  | Teamviewer ID: 1582648652 | adeyeU06 | adcoreU062021
 |   | Windows (virtual machine)  | Teamviewer ID: 1798595751 | adeyeW06 | adcoreW062021
