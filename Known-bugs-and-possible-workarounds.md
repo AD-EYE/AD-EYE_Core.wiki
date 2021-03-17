@@ -1,3 +1,39 @@
+| Symptom | Simulink  | PreScan  | ROS | Vector Map | Git |
+|---|---|---|---|---|---|
+| Car is not moving  |  |  |  |  |  |
+| Simulink stuck on initialization |  |  |  |  |  |
+| PreScan model table missing |  |  |  |  |  |
+| Error with array sizes |  |  |  |  |  |
+| Wrong map / no map displayed in Rviz |  |  |  |  |  |
+[#1](gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#Bug 1: ROS has the wrong map loaded because another Roscore is running with old parameters)
+
+
+## Bug 1: ROS has the wrong map loaded because another Roscore is running with old parameters
+> Symptoms description
+
+The simulation started (you see the car and sensor data in Rviz) and you have changed the `world_name` parameter in the launch files `my_map.launch` and `SSMP.launch`. The car is not moving and you get an error about the global planner being unable to find a path. In Rviz you do not see any vector map / point cloud map or you see the wrong one.
+
+> How to know if I have this specific issue?
+
+
+Stop the `roslaunch adeye manager_simulation.launch` with a `ctrl + c` and run the command `rosnode list`. Two outcomes are possible:
+- you see `ERROR: Unable to communicate with master!`. You co not have this issue
+- you see a list of node: you have this issue, see below to fix it
+
+> How do I fix it?
+
+Run the following two commands:
+```
+rosnode kill -a   #kills all nodes
+killall rosmaster #kills the roscore
+```
+
+
+
+
+
+
+
 ## One Page Wiki
 
 If you have a issue that is probably listed somewhare on the wiki but you cannot fnd where use the [one page wiki](One-Page-Wiki). It is a concatenation of all the other pages to allow easy search using `ctrl-f`.
