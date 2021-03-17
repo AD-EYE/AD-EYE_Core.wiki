@@ -46,6 +46,20 @@ Check if you have all the nodes that should be running, use command rqt_graph fo
 
 From the Simulink side, enter the dynamic empty block in ego car, double click the  MuxState block and untick the position mode. 
 
+## Bug 3: RViz shows a wrong map 
+> What are the symptoms?
+
+The simulation has started On Rviz but it shows another road map and the car is not at the right start point. There is no blue planning path since the car is not at the right start position.
+
+> How to know if I have this specific issue?
+
+Rviz shows a road map but it is the wrong map. The car is not at the right start point.
+
+> How do I fix it?
+
+Update the `world_name` parameter in the launch files `my_map.launch` and `SSMP.launch` with the name of your world.
+
+
 
 
 
