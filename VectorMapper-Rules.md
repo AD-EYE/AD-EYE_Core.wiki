@@ -1,9 +1,4 @@
-﻿
-
-
-# How to use the VectorMapper
-
-Some rules need to be followed during the creation of the simulation world in order to ensure that it is supported by the vector mapper.
+﻿Some rules need to be followed during the creation of the simulation world in order to ensure that it is supported by the vector mapper.
  
 ## Rules relating to Road Network
 If your network is closed (if there are no road section not connected on one of their side), you need to have at least one crossroad in your map. If not, for some reason, autoware doesn't work.
