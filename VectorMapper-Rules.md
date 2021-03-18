@@ -3,7 +3,7 @@
 
 # How to use the VectorMapper
 
-The VectorMapper is coded in a way that brings flexibility to the maximum possible during the creation of the world/ road network. But there are some rules that need to be applied in order to have a decent representation of your simulated world under the Vector Map format. You'll find all of those rules right here.
+Some rules need to be followed during the creation of the simulation world in order to ensure that it is supported by the vector mapper.
  
 ## Rules relating to Road Network
 If your network is closed (if there are no road section not connected on one of their side), you need to have at least one crossroad in your map. If not, for some reason, autoware doesn't work.
