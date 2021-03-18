@@ -10,7 +10,7 @@ If your network is closed (if there are no road section not connected on one of 
 
 ### Available RoadType
 
-Every Road Type you can find on Prescan is supported by the VectorMapper.
+All road types in Prescan are supported by the VectorMapper.
 
 ### Roundabout
 
@@ -30,13 +30,6 @@ The rules are almost the same as the ones about roundabout:
 
 2. The end of the spiral road must be connected to the **origin point** of the next road (same idea as roundabouts).
 
-### X and Y Crossing
-
-You can do anything you want.
-
-### Lane Adapter Road
-
-You can use the Lane Adapter Road the way you want.
 
 ## Rules relating to Stop Lines and Traffic Lights
 
