@@ -12,6 +12,7 @@
 
 
 ## Bug 1: ROS has the wrong map loaded because another Roscore is running with old parameters
+
 > What are the symptoms?
 
 The simulation started (you see the car and sensor data in Rviz) and you have changed the `world_name` parameter in the launch files `my_map.launch` and `SSMP.launch`. The car is not moving and you get an error about the global planner being unable to find a path. In Rviz you do not see any vector map / point cloud map or you see the wrong one.
@@ -32,7 +33,11 @@ killall rosmaster #kills the roscore
 ```
 
 
+
+
+
 ## Bug 2: The car can't move because the position mode in Simulink is ticked.
+
 > Symptoms description
 
 The simulation started (you see the car and sensor data in Rviz) and you have changed the world_name parameter in the launch files my_map.launch and SSMP.launch. The car is not moving and you can see the blue planning path. The state of the car is forward.
@@ -46,7 +51,12 @@ Check if you have all the nodes that should be running, use command rqt_graph fo
 
 From the Simulink side, enter the dynamic empty block in ego car, double click the  MuxState block and untick the position mode. 
 
+
+
+
+
 ## Bug 3: RViz shows a wrong map 
+
 > What are the symptoms?
 
 The simulation has started On Rviz but it shows another road map and the car is not at the right start point. There is no blue planning path since the car is not at the right start position.
