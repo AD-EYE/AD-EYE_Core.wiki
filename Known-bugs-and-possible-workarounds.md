@@ -7,6 +7,7 @@
 | PreScan model table missing |  |  |  |  |  |
 | Error with array sizes | [4](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-4-ros-array-size-error) |  | [4](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-4-ros-array-size-error) |  |  |
 | Wrong map / no map displayed in Rviz |  |  | [1](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-1-ros-has-the-wrong-map-loaded-because-another-roscore-is-running-with-old-parameters), [3](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-3-rviz-shows-a-wrong-map) |  |  |
+| Wrong orientation of goal | [5](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-5-goal-has-a-wrong-orientation) | [5](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-5-goal-has-a-wrong-orientation) |  |  |  |
 
 
 
@@ -96,6 +97,23 @@ The parameters that need to be changed are:
 | sensor_msgs/Image | Encoding | 4 |
 | std_msgs/Float32MultiArray | Data | 57600 |
 
+
+
+
+
+## Bug 5: Goal has a wrong orientation
+
+> What are the symptoms?
+
+When you run the simulation you notice on Rviz that the blue path doesn't follow the road lane till the goal.
+
+> How to know if I have this specific issue?
+
+Rviz opens correctly and shows the car sensors and the car moves but the blue path to the goal is incorrect and doesn't follow the road lane.
+
+> How do I fix it?
+
+Make sure that the orientation of the goal that you set in the ROS Send Goal block is correct. In Prescan, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car's orientation only the Euler angle around z has should be non zero. To get the quaternions, check the following [website](https://quaternions.online/). Enter the x, y and z values as the Euler Angles and click on Apply Rotation to get the Quaternion values. To make sure that the goal orientation is correct, check that the blue path is drawn correctly on the road lane till the goal point.
 
 
 
