@@ -2,7 +2,7 @@
 
 | Symptom | Simulink  | PreScan  | ROS | Vector Map | Git |
 |---|---|---|---|---|---|
-| Car is not moving  | [2](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds/_edit#bug-2-the-car-cant-move-because-the-position-mode-in-simulink-is-ticked) |  | [1](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-1-ros-has-the-wrong-map-loaded-because-another-roscore-is-running-with-old-parameters), [3](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-3-rviz-shows-a-wrong-map)  |  |  |
+| Car is not moving  | [2](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-2-the-car-cant-move-because-the-position-mode-in-simulink-is-ticked) |  | [1](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-1-ros-has-the-wrong-map-loaded-because-another-roscore-is-running-with-old-parameters), [3](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-3-rviz-shows-a-wrong-map)  |  |  |
 | Simulink stuck on initialization |  |  |  |  |  |
 | PreScan model table missing |  |  |  |  |  |
 | Error with array sizes | [4](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-4-ros-array-size-error) |  | [4](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-4-ros-array-size-error) |  |  |
