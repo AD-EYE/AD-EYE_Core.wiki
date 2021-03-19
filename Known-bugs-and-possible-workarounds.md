@@ -73,6 +73,31 @@ Update the `world_name` parameter in the launch files `my_map.launch` and `SSMP.
 
 
 
+## Bug 4: ROS array size error
+
+> What are the symptoms?
+
+When you run a simulation for the first time you get an error saying "Error in port widths or dimensions. Output port X is a one dimensional vector with Y elements." "Error in port widths or dimensions. Input port Z is a one dimensional vector with W elements." where ports X and Z are connected.
+
+> How to know if I have this specific issue?
+
+Simulation stops due to the above error.
+
+> How do I fix it?
+
+Some of the messages sent in Simulink exceed the maximum array size and have to be manually modified the first time that the simulation is going to be executed in a computer.
+The message length can be modified in _tools_ > _Robotic Operating System_ > _Manage array sizes_.
+To modify the parameters, untick _Use default limits for this message types_.
+The parameters that need to be changed are:
+
+| Message type | Array property | Maximum length |
+| :-: | :-: | :-: |
+| sensor_msgs/Image | Data | 2073600 |
+| sensor_msgs/Image | Encoding | 4 |
+| std_msgs/Float32MultiArray | Data | 57600 |
+
+
+
 
 ***
 
