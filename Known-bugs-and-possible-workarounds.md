@@ -127,7 +127,7 @@ You have created the world in Prescan and are trying to generate the vector map 
 While you are trying to execute the command python3 main.py, you are getting an error as shown in the figure below.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known bugs and workarounds/vector map error message.png" width="650">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known bugs and workarounds/vector map error message.PNG" width="650">
 </p>
 
 
