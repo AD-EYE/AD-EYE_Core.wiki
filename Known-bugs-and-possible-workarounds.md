@@ -115,6 +115,27 @@ Rviz opens correctly and shows the car sensors and the car moves but the blue pa
 
 Make sure that the orientation of the goal that you set in the ROS Send Goal block is correct. In Prescan, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car's orientation only the Euler angle around z has should be non zero. To get the quaternions, check the following [website](https://quaternions.online/). Enter the x, y and z values as the Euler Angles and click on Apply Rotation to get the Quaternion values. To make sure that the goal orientation is correct, check that the blue path is drawn correctly on the road lane till the goal point.
 
+## Bug 6: Error while trying to generate the vector map.
+
+> What are the symptoms?
+
+You have created the world in Prescan and are trying to generate the vector map from the Ubuntu system. You have modified the variable PEX_FILE_LOCATION in the file main.py in AD-EYE_Core/Pex_Data_Extraction/pex2csv to add the path to the pex file that should be transformed into a vector map. But still the vector map is not generated. 
+
+> How to know if I have this specific issue?
+
+
+While you are trying to execute the command python3 main.py, you are getting an error as shown in the figure below.
+
+<p align="center">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known bugs and workarounds/vector map error message.png" width="650">
+</p>
+
+
+> How do I fix it?
+
+Ensure that you have followed the rules for creating the vector map given in https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/VectorMapper-Rules.Check whether the roads connected to roundabouts and spiral roads are aligned properly according to the rules.
+
+
 
 
 ***
