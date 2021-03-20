@@ -133,7 +133,8 @@ While you are trying to execute the command python3 main.py, you are getting an 
 
 > How do I fix it?
 
-Ensure that you have followed the rules for creating the vector map given in https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/VectorMapper-Rules.Check whether the roads connected to roundabouts and spiral roads are aligned properly according to the rules.
+Ensure that you have followed the rules for creating the vector map given in https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/VectorMapper-Rules. 
+Check whether the roads connected to roundabouts and spiral roads are aligned properly according to the rules.
 
 
 
@@ -144,7 +145,7 @@ Ensure that you have followed the rules for creating the vector map given in htt
 
 ## One Page Wiki
 
-If you have a issue that is probably listed somewhare on the wiki but you cannot fnd where use the [one page wiki](One-Page-Wiki). It is a concatenation of all the other pages to allow easy search using `ctrl-f`.
+If you have a issue that is probably listed somewhere on the wiki but you cannot find where use the [one page wiki](One-Page-Wiki). It is a concatenation of all the other pages to allow easy search using `ctrl-f`.
 Once you find the interesting part, the preceding underlined text indicates which pages it comes from.
 
 ## Useful links
