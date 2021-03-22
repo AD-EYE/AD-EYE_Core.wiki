@@ -106,26 +106,26 @@ The parameters that need to be changed are:
 
 > What are the symptoms?
 
-When you run the simulation you notice on Rviz that the blue path doesn't follow the road lane till the goal.
+When you run the simulation, you notice on Rviz that the blue path doesn't follow the road lane untill the goal.
 
 > How to know if I have this specific issue?
 
-Rviz opens correctly and shows the car sensors and the car moves but the blue path to the goal is incorrect and doesn't follow the road lane.
+Rviz opens correctly and shows the car sensors data and the car moves but the blue path to the goal is incorrect and doesn't follow the road lane near the goal.
 
 > How do I fix it?
 
-Make sure that the orientation of the goal that you set in the ROS Send Goal block is correct. In Prescan, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car's orientation only the Euler angle around z has should be non zero. To get the quaternions, check the following [website](https://quaternions.online/). Enter the x, y and z values as the Euler Angles and click on Apply Rotation to get the Quaternion values. To make sure that the goal orientation is correct, check that the blue path is drawn correctly on the road lane till the goal point.
+Make sure that the orientation of the goal that you set in the ROS Send Goal block is correct. In Prescan, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car orientation, only the Euler angle around z has should be non zero. To get the quaternions, check the following [website](https://quaternions.online/). Enter the x, y and z values as the Euler Angles and click on Apply Rotation to get the Quaternion values. To make sure that the goal orientation is correct, check that the blue path is drawn correctly on the road lane till the goal point.
 
 ## Bug 6: Error while trying to generate the vector map
 
 > What are the symptoms?
 
-You have created the world in Prescan and are trying to generate the vector map from the Ubuntu system. You have modified the variable PEX_FILE_LOCATION in the file main.py in AD-EYE_Core/Pex_Data_Extraction/pex2csv to add the path to the pex file that should be transformed into a vector map. But still the vector map is not generated. 
+You have created the world in Prescan and are trying to generate the vector map from the Ubuntu system. You have modified the variable `PEX_FILE_LOCATION` in the file `main.py` in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the pex file that should be transformed into a vector map. But still, the vector map is not generated. 
 
 > How to know if I have this specific issue?
 
 
-While you are trying to execute the command python3 main.py, you are getting an error as shown in the figure below.
+While you are trying to run the command `python3 main.py`, you are getting an error similar to the figure below.
 
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/vector_map_error_message.png" width="650">
