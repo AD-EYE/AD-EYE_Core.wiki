@@ -61,11 +61,11 @@ From the Simulink side, enter the dynamic empty block in ego car, double click t
 
 > What are the symptoms?
 
-The simulation has started On Rviz but it shows another road map and the car is not at the right start point. There is no blue planning path since the car is not at the right start position.
+The simulation has started and is visible in Rviz but it shows another road map. There is no blue planning path since the road map is not the good one.
 
 > How to know if I have this specific issue?
 
-Rviz shows a road map but it is the wrong map. The car is not at the right start point.
+Rviz shows a road map but it is the wrong map.
 
 > How do I fix it?
 
