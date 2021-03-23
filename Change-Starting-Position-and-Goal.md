@@ -40,9 +40,20 @@ To get the quaternions, check the following [website](https://quaternions.online
 
 ## To add a car:
 
-Select a new car from the left side (Library Elements).
+Select a new car from the left side (Library Elements) and Place it on the Build Aera.
 
-<p align="center">
 
-</p>
+## To add a new path:
 
+Select Inherited Path Definition.
+
+
+Draw the path manually on road.
+
+
+## Drag the car on the leftmost side of the path. 
+
+
+
+
+##  Now  
