@@ -17,11 +17,6 @@ The latest combination of versions that have been tested together.
 
 # Credentials
 
-## SketchUp
-
-
-    Username: naveenm@kth.se
-    Password:  Mechatronics1!
 
 ## Cities skylines: steam account
 
