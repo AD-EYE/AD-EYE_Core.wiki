@@ -36,4 +36,6 @@ To get the quaternions, check the following [website](https://quaternions.online
 </p>
 
 
+### Make the new car move following a predefined trajectory (read the PreScan manual about path and trajectories.
+
 
