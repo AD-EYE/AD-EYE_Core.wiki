@@ -56,4 +56,8 @@ Draw the path manually on road.
 
 
 
-##  Now  
+## Now trajecory will be assigned to the car and the path.
+
+Right click on the car and select object configuration. The trajectory and speed profile are shown in the following figure.
+
+Run a simulation
