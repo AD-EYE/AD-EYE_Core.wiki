@@ -15,7 +15,7 @@ To change starting point, drag and drop the main car at the desired position.
 </p>
 
 
-### To change the goal
+### To change the goal:
 
 Open the Simulink model and double click on the ego vehicle.
 
@@ -38,6 +38,11 @@ To get the quaternions, check the following [website](https://quaternions.online
 
 ## Make the new car move following a predefined trajectory (read the PreScan manual about path and trajectories.
 
-## Add a Car.
+## To add a car:
 
-Select a new car from Library Elements (the left side).
+Select a new car from the left side (Library Elements).
+
+<p align="center">
+
+</p>
+
