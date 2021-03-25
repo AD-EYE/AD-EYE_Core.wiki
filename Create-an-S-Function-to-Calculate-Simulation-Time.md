@@ -18,3 +18,7 @@ Adding to your project
 Code generation
 
 Opening on Linux(fix_path.py)
+
+Mention about prescanrun
+
+Possible error solved by restarting prescanrun(error pic in 20210325)
