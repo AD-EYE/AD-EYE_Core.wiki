@@ -15,4 +15,6 @@ Location
 
 Adding to your project 
 
- 
+Code generation
+
+Opening on Linux(fix_path.py)
