@@ -149,9 +149,14 @@ Try to open MATLAB through Start Button.
 > How do I fix it?
 
 There are two possible ways to solve this issue.
-1. Restart the system.
-2. 
+1. - Restart the system. If this method doesn't work then jump to the second possible way.
 
+2. - First, Browse to the following folder: ``` C:\Users\adeye\AppData\Roaming\MathWorks\MATLAB ```
+   - Second, Delete or rename the folder for your release of MATLAB, e.g R2020b. Do not remove any folder that ends with "_licenses".
+   - Third, Restart MATLAB.
+
+
+For more information, visit this website: ``` https://www.mathworks.com/matlabcentral/answers/97167-why-will-matlab-not-start-up-properly-on-my-windows-based-system#answer_106517 ```
 
 
 
