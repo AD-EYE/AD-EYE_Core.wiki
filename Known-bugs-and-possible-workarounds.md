@@ -9,7 +9,7 @@
 | Wrong map / no map displayed in Rviz |  |  | [1](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-1-ros-has-the-wrong-map-loaded-because-another-roscore-is-running-with-old-parameters), [3](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-3-rviz-shows-a-wrong-map) |  |  |
 | Wrong orientation of goal | [5](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-5-goal-has-a-wrong-orientation) | [5](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-5-goal-has-a-wrong-orientation) |  |  |  |
 | Error generating vector map |   | [6](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-6-Error-while-trying-to-generate-the-vector-map)|     | [6](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-6-Error-while-trying-to-generate-the-vector-map)|   |
-MATLAB doesn't open through PreScan | | [7](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-7-MATLAB-doesn't-open-through-PreScan-(Invoke-Simulation-Run-Mode))  | | |
+MATLAB doesn't open through PreScan | | [7](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-7-MATLAB-doesn't-open-through-PreScan)  | | |
 
 
 ## Bug 1: ROS has the wrong map loaded because another Roscore is running with old parameters
@@ -137,7 +137,7 @@ Ensure that you have followed the rules for creating the vector map given in htt
 Check whether the roads connected to roundabouts and spiral roads are aligned properly according to the rules.
 
 
-## Bug 7: MATLAB doesn't open through PreScan (Invoke Simulation Run Mode)
+## Bug 7: MATLAB doesn't open through PreScan
 
 ***
 
