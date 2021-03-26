@@ -11,7 +11,7 @@ The S-Function Builder integrates new or existing C or C++ code and creates a C 
 Double click to open the S-Function Builder-
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-an-S-Function/s_function_builder.png" width="500">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-an-S-Function/s_function_builder_image.png" width="500">
 </p>
 
 Specify a name for your S-Function that explains what it does, for example "sim_time_calc" for an S function that calculates the wall time of a simulation. Note that when you name an S-function, all functions in the S-Function Builder editor changes and the S-function name becomes a prefix to all wrapper functions.
