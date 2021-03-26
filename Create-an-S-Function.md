@@ -10,7 +10,7 @@ The S-Function Builder integrates new or existing C or C++ code and creates a C 
 
 Double click to open the S-Function Builder-
 
-<p align="centre">
+<p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-an-S-Function/s_function_builder.png" width="500">
 </p>
 
