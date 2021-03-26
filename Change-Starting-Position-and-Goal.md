@@ -38,12 +38,12 @@ To get the quaternions, check the following [website](https://quaternions.online
 
 ## Make the new car move following a predefined trajectory (read the PreScan manual about path and trajectories.
 
-## To add a car:
+### To add a car:
 
 Select a new car from the left side (Library Elements) and Place it on the Build Aera.
 
 
-## To add a new path:
+### To add a new path:
 
 Select Inherited Path Definition.
 
@@ -51,12 +51,12 @@ Select Inherited Path Definition.
 Draw the path manually on road.
 
 
-## Drag the car on the leftmost side of the path. 
+Drag the car on the leftmost side of the path. 
 
 
 
 
-## Now trajecory will be assigned to the car and the path.
+### Now trajecory will be assigned to the car and the path.
 
 Right click on the car and select object configuration. The trajectory and speed profile are shown in the following figure.
 
