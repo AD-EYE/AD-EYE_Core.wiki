@@ -1,0 +1,84 @@
+
+
+## Using Hercules
+
+#### Analysing and plotting directly
+```
+./hercules --granularity=1 --burndown --languages="python" /home/adeye/adeye_temp/AD-EYE_Core |  labours -m burndown-project
+```
+
+#### Analysing and saving the results
+```
+./hercules --granularity=1 --burndown --languages="python" --pb /home/adeye/adeye_temp/AD-EYE_Core >  analysis_results.pb
+```
+
+#### Combining saved results and saving the combination as pb
+```
+./hercules combine results1.pb results2.pb results3.pb > results123.pb
+```
+
+#### Combining saved results and plotting the combination
+./hercules combine results1.pb results2.pb results3.pb | labours -m burndown-project
+
+#### Plotting results save in pb format
+./hercules combine results.pb | labours -m burndown-project
+
+#### Skipping certain folders/files
+./hercules --burndown --first-parent --pb --skip-blacklist --blacklisted-prefixes="prefix to skip" /repo_folder | labours -f pb -m burndown-project
+
+### Plotting with better time resolution (must have analysis results comman piped)
+labours -m burndown-project --resample=month
+labours -m burndown-project --resample=raw #shows commit granularity
+
+
+
+
+# Cleaning the repositories from noise
+
+Some commit added a lot of lines of code that were not written but duplicated or added external projects. To remove this noise in the history the history must be rewritten to a clean state.
+
+Note: if the files to be removed still exists in the HEAD, they need to be removed in a new commit before the history can be rewritten
+
+
+## Removing files and folders (will remove just base on name, regardless of path)
+java -jar bfg-1.14.0.jar --delete-files file_name
+java -jar bfg-1.14.0.jar --delete-folders folder_name
+
+## Removing specific files (specifying the path)
+git filter-branch -f --tree-filter 'rm -f path_to_file_or_folder' HEAD
+
+## AD-EYE_Core
+###Folders to remove:
+mjpeg_server
+web_video_server
+robot_gui_bridge
+GUI_server
+experiments
+Data
+Prescan_models
+
+
+###Files to remove:
+SSMPset_2018-1-3--11-58-48.csv
+KTH_3D_KTH3d_20191008.org.dae
+TemplatePexFile.pex
+
+
+
+
+## Pex_Data_Extraction:
+###Folders to remove:
+Tests  (https://gits-15.sys.kth.se/AD-EYE/Pex_Data_Extraction/commit/c8ca858ca8686b058223983b38b4b56cbecf7eed)
+__pycache__ (https://gits-15.sys.kth.se/AD-EYE/Pex_Data_Extraction/commit/6465b42d8716809f129c3ef6ce89f3ef1eb74f32)
+csv
+
+
+###Files to remove (those files were duplicated from pex2csv folder): (command : git filter-branch -f --tree-filter 'rm -f preproc.py' HEAD)
+main.py
+path.py
+parse.py
+preproc.py
+road.py
+staticalobject.py
+utils.py
+vmap.py
