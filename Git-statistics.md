@@ -2,6 +2,8 @@
 
 ## Using Hercules
 
+Hercules (https://github.com/src-d/hercules#installation) is a tool that allows to extract statistics about a git repository and to plot them using the labours tool. 
+
 ##### Analysing and plotting directly
 ```
 ./hercules --granularity=1 --burndown --languages="python" /home/adeye/adeye_temp/AD-EYE_Core |  labours -m burndown-project
