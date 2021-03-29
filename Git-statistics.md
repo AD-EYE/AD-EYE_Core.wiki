@@ -48,14 +48,18 @@ Some commit added a lot of lines of code that were not written but duplicated or
 
 Note: if the files to be removed still exists in the HEAD, they need to be removed in a new commit before the history can be rewritten
 
+**Do not push the cleaned repository**
+
 
 #### Removing files and folders (will remove just base on name, regardless of path)
+[BFG](https://rtyley.github.io/bfg-repo-cleaner/) is a tool that  allows to rewrite history to remove files or folder based on name.
 ```
 java -jar bfg-1.14.0.jar --delete-files file_name
 java -jar bfg-1.14.0.jar --delete-folders folder_name
 ```
 
 #### Removing specific files (specifying the path)
+[filer-branch](https://docs.github.com/en/github/authenticating-to-github/removing-sensitive-data-from-a-repository) command allows to remove specific files or folders from history.
 ```
 git filter-branch -f --tree-filter 'rm -f path_to_file_or_folder' HEAD
 ```
