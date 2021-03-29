@@ -95,3 +95,17 @@ git filter-branch -f --tree-filter 'rm -f path_to_file_or_folder' HEAD
 * `staticalobject.py`
 * `utils.py`
 * `vmap.py`
+
+
+#### Finding what should be removed
+Plotting using labours with resampling option can help know when the noisy commit happened.
+
+The following script allows to find the biggest blobs in the history [(source)](https://stackoverflow.com/questions/10622179/how-to-find-identify-large-commits-in-git-history).
+```
+git rev-list --objects --all |
+  git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' |
+  sed -n 's/^blob //p' |
+  sort --numeric-sort --key=2 |
+  cut -c 1-12,41- |
+  $(command -v gnumfmt || echo numfmt) --field=2 --to=iec-i --suffix=B --padding=7 --round=nearest
+```
