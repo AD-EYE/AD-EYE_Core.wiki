@@ -10,8 +10,8 @@ When committing on the computer make sure to have updated the git config with yo
 
 |  Computer name | Operating system  | Teamviewer ID  | TeamViewer Password | User Password | VNC Password|
 |---|---|---|---|---|---|
-| adeye02w  | Windows  | Teamviewer ID: 417498483 (check with Maxime to know which OS is booted) | adeyeTeam-lic | adeye-lic |  |
-|   | Ubuntu  | Teamviewer ID: 783628171 (check with Maxime to know which OS is booted) | adeyeTeam-lic | adeye-lic |  |
+| adeye02w  | Windows  | Teamviewer ID: 417498483 (check with Maxime to know which OS is booted) | adeyeTeam-lic | adeye-lic02 |  |
+|   | Ubuntu  | Teamviewer ID: 783628171 (check with Maxime to know which OS is booted) | adeyeTeam-lic | adeye-lic02 |  |
 | adeye05  |  Ubuntu | Teamviewer ID: 1377374373  <br />  VNC: 130.237.59.134 | @dU05-eye | @deye_U05 | @d_U-05 |
 |   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.134 | ad-W05_eye | @deye_W05 |
 | adeye06  | Ubuntu  | Teamviewer ID: 1582648652 | adeyeU062021 | adcoreU06032021
