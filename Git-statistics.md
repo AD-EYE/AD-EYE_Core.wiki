@@ -115,7 +115,15 @@ git rev-list --objects --all |
 ```
 
 ### Using gitinspector
+Install with `sudo apt-get install gitsinspector`.
 
 ```
 gitinspector -l -r -m -T -f=",js,c,cpp,h,hpp,py,m" --format=htmlembedded > gitinspector_page.htm
+```
+
+### Using gitstats
+Insstall with `sudo apt-get install gitstats`.
+
+```
+gitstats git_directory output_directory
 ```
