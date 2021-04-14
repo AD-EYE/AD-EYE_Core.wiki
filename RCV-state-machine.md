@@ -2,7 +2,7 @@ The RCV state machine is entirely in `manager.py`.
 
 States numbers are defined to know which state the vehicle is in (since the features lists are not necessarily unique). 
 
-Features lists define which features are activated for each state as shown in the following code excerpt. Modifying these lists allows to change the features per state.
+Features lists in `manager.py` define which features are activated for each state as shown in the following code excerpt. Modifying these lists allows to change the features per state.
 
 ```
 INITIALIZING_FEATURES = [
