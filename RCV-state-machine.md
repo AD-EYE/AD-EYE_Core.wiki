@@ -4,8 +4,22 @@ States numbers are defined to know which state the vehicle is in (since the feat
 
 Features lists define which features are activated for each state as shown in the following code excerpt. Modifying these lists allows to change the features per state.
 
-    # FEATURES ORDER:         [RVIZ,     MAP,      SENSING,  LOCALIZATION, FAKE_LOCALIZATION, DETECTION, MISSION_PLANNING, MOTION_PLANNING, SWITCH,   SSMP, RECORDING]      # DISABLED = false = wait | ENABLED = True = run
-    INITIALIZING_STATE =      [True,    True,        False,         False,             False,     False,             True,           False,   True,   False,    False]
+```
+INITIALIZING_FEATURES = [
+        # "Recording",
+        "Map",
+        # "Sensing",
+        # "Localization",
+        # "Fake_Localization",
+        # "Detection",
+        # "Mission_Planning",
+        # "Motion_Planning",
+        "Switch",
+        # "SSMP",
+        "Rviz",
+        # "Experiment_specific_recording"
+    ]
+```
 
 
 
