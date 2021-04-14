@@ -1,6 +1,4 @@
-The RCV state machine is entirely in `manager.py`.
-
-States numbers are defined to know which state the vehicle is in (since the features lists are not necessarily unique). 
+The RCV state machine is entirely in `manager.py` in the class `ManagerStateMachine` where the states are defined in an enum.
 
 
 Features list containing the keyword `ALLOWED` in `manager.py` define which features can be started in that specific state (those features can be started from topic, gui or default feature lists).
