@@ -67,16 +67,16 @@ For the following topics the message type is alway `Float64MultiArray` (http://d
 
 ### Camera
 
-| Index | Parameter | Possible Values | Default Value |
-| -- | -- | -- | -- |
-| 0 | State | 0: Off, 1: Colored Patch | |
-| 1 | patch/start_x | integer, less than image x dimension | 200 |
-| 2 | path/start_y | integer, less than image y dimension | 100 |
-| 3 | patch/size_x | integer, less than image x dimension - start_x | 100 |
-| 4 | patch/size_y | integer, less than image y dimension - start_y | 150 |
-| 5 | patch/R | integer, <255 | 0 |
-| 6 | patch/G | integer, <255 | 0 |
-| 7 | patch/B | integer, <255 | 0 |
+| Index | Parameter | Possible Values | Default Value | Description |
+| -- | -- | -- | -- | -- |
+| 0 | State | 0: Off, 1: Colored Patch | | Which disturbance model will be used: Colored patch replaces all pixels in a specified rectangle by the specified color |
+| 1 | patch/start_x | integer, less than image x dimension | 200 | Start of the rectangle along x  (only active if state is Colored Patch) |
+| 2 | path/start_y | integer, less than image y dimension | 100 | Start of the rectangle along y  (only active if state is Colored Patch) |
+| 3 | patch/size_x | integer, less than image x dimension - start_x | 100 | Size of the rectangle along x, currently inactive  (only active if state is Colored Patch) |
+| 4 | patch/size_y | integer, less than image y dimension - start_y | 150 | Size of the rectangle along y, currently inactive  (only active if state is Colored Patch) |
+| 5 | patch/R | integer, <255 | 0 |  Color of the rectangle, Red channel  (only active if state is Colored Patch) |
+| 6 | patch/G | integer, <255 | 0 |  Color of the rectangle, Green channel  (only active if state is Colored Patch) |
+| 7 | patch/B | integer, <255 | 0 |  Color of the rectangle, Blue channel  (only active if state is Colored Patch) |
 
 
 
