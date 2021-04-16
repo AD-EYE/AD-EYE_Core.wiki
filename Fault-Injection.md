@@ -36,16 +36,16 @@ For the following topics the message type is alway `Float64MultiArray` (http://d
 
 ### Lidar
 
-| Index | Parameter | Possible Values | Default Value |
-| -- | -- | -- | -- |
-| 0 | State | 0: Off, 1: Random, 2: Rain Model | |
-| 1 | random/range_variance | >0 | 0.0001 |
-| 2 | random/theta_variance | >0 | 0.0001 |
-| 3 | rain/rain_intensity | >0 | 7.5 |
-| 4 | rain/a | | 0.01 |
-| 5 | rain/b | | 0.6 |
-| 6 | rain/reflectivity | 0<reflectivity<1 | 0.9 |
-| 7 | rain/max_range | >0 | 100 |
+| Index | Parameter | Possible Values | Default Value | Description |
+| -- | -- | -- | -- | -- |
+| 0 | State | 0: Off, 1: Random, 2: Rain Model | | Which disturbance model will be used: Random is Gaussian along the range and the polar angle, Rain Models follows specific equations. |
+| 1 | random/range_variance | >0 | 0.0001 | Variance of Gaussian noise on the range field (only active if state is Random) |
+| 2 | random/theta_variance | >0 | 0.0001 | Variance of Gaussian noise on the polar angle field (only active if state is Random) |
+| 3 | rain/rain_intensity | >0 | 7.5 | Rain intensity in mm/h (only active if state is Rain model)|
+| 4 | rain/a | | 0.01 | a (only active if state is Rain model) |
+| 5 | rain/b | | 0.6 | b (only active if state is Rain model)
+| 6 | rain/reflectivity | 0<reflectivity<1 | 0.9 | Objects reflectivity (only active if state is Rain model) |
+| 7 | rain/max_range | >0 | 100 | Maximum range of the Lidar sensor in nominal conditions (only active if state is Rain model) |
 
 ### GNSS
 
