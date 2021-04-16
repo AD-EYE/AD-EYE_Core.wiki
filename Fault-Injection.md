@@ -49,19 +49,21 @@ For the following topics the message type is alway `Float64MultiArray` (http://d
 
 ### GNSS
 
-| Index | Parameter | Possible Values | Default Value |
-| -- | -- | -- | -- |
-| 0 | State | 0: Off, 1: Gaussian Noise | |
-| 1 | noise_variance | >0 | 1 |
+| Index | Parameter | Possible Values | Default Value | Description |
+| -- | -- | -- | -- | -- |
+| 0 | State | 0: Off, 1: Gaussian Noise | | Which disturbance model will be used: Gaussian is along x, y and z |
+| 1 | noise_variance | >0 | 1 | Variance of the Gaussian along x, y and z (only active if state is Gaussian) |
+
 
 ### Radar
 
-| Index | Parameter | Possible Values | Default Value |
-| -- | -- | -- | -- |
-| 0 | State | 0: Off, 1: Gaussian Noise | |
-| 2 | range_variance | >0 | 1 |
-| 3 | theta_variance | >0 | 1 |
-| 4 | phi_variance | >0 | 1 |
+| Index | Parameter | Possible Values | Default Value | Description |
+| -- | -- | -- | -- | -- |
+| 0 | State | 0: Off, 1: Gaussian Noise | | Which disturbance model will be used: Gaussian is along the three spherical coordinates |
+| 2 | range_variance | >0 | 1 | Variance of the Gaussian along the range field (only active if state is Gaussian) |
+| 3 | theta_variance | >0 | 1 |Variance of the Gaussian along the polar angle (only active if state is Gaussian) |
+| 4 | phi_variance | >0 | 1 | Variance of the Gaussian along the azimuth angle (only active if state is Gaussian) |
+
 
 ### Camera
 
