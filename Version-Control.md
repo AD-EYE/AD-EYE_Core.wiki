@@ -45,7 +45,10 @@ After the pull request is created you will be able to see a diff between `dev` a
 
 ## Common git commands/cheatsheet
 The most common git commands are represented in the next diagram:
-[[Images/Git_Diagram.png]]
+
+<p align="center">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Git_Diagram.png" width="400">
+</p>
 
 Some other commands can be found [here](Git_hints)
 
