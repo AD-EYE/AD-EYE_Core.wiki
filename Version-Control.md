@@ -55,6 +55,10 @@ Some other commands can be found [here](Git_hints)
 A tutorial about git can be found [Here](https://marklodato.github.io/visual-git-guide/index-en.html)
 
 
+## Resolve conflicts with Simulink three-way merge
+
+
+
 ## Known possible problems
 
 #### Error when using the git token
