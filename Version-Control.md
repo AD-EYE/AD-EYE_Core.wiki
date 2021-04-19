@@ -57,6 +57,11 @@ A tutorial about git can be found [Here](https://marklodato.github.io/visual-git
 
 ## Resolve conflicts with Simulink three-way merge
 
+Three-Way Merge is to understand and resolve the differences between two conflicting Simulink design changes.
+
+#### Creating a conflict and merging
+1. The process begins with right-click anywhere on the current folder section and open `Branches`. 
+
 
 
 ## Known possible problems
