@@ -95,7 +95,7 @@ Three-Way Merge is to understand and resolve the differences between two conflic
 - Underneath, the Target panel shows the local file that you will merge changes into. The Merge tool already automerged the differences it can merge.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Git-Version-Control/three_way_merge.png" width="400">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Git-Version-Control/three_way_merge.PNG" width="400">
 </p>
 
 2. In the Target model panel, select a version to keep for each change by clicking the buttons in the Target pane. You can merge modified, added, or deleted nodes, and you can merge individual parameters. The Merge tool selects a choice for every difference it could resolve automatically. Review the selections and change them if you want. Look for warnings in the Conflicts column. Select a button to use Theirs, Base, or Mine for each conflicted item (see the colour symbol for each button section).
