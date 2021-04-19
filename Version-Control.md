@@ -60,7 +60,7 @@ A tutorial about git can be found [Here](https://marklodato.github.io/visual-git
 Three-Way Merge is to understand and resolve the differences between two conflicting Simulink design changes.
 
 #### Creating a conflict and merging
-1. The process begins with right-click anywhere on the current folder section and open `Branches`. 
+1. Open MATLAB, the process begins with right-click anywhere on the current folder section and open `Branches`. 
 
 
 
