@@ -8,11 +8,10 @@
 
 | Frame | Description |
 |-|-|
-|`world`|The global frame of reference|
-|`map`|A global used for the vector map and the pint cloud map.|
-|`mobility`|This frame is currently unused.|
-|`gps`|This frame is the one of the GNSS sensor.|
-|`base_link`|Car's frame positioned at the centerpoint between the two back wheels.|
+|`world`|Global frame of reference|
+|`map`|Global frame used for the vector map and the point cloud map.|
+|`gps`|GNSS sensor frame.|
+|`base_link`|Car's frame positioned at the center point between the two back wheels.|
 |`radar`|Radar sensor frame.|
 |`velodyne`|Lidar sensor frame.|
 |`camera_1`|Camera 1 sensor frame.|
