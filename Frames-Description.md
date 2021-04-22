@@ -1,7 +1,7 @@
-## Full frame tree (with fake localization)
+## Full frame tree (with NDT matching)
 
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeFull.png">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeFull.png" width="1400">
+<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/frame_tree_NDT.png">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/frame_tree_NDT.png" width="1400">
 </a>
 
 ## Nominal channel frames
@@ -19,16 +19,17 @@
 |`tl_camera`|Traffic light camera sensor frame.|
 
 ### With NDT matching
-Whith `ndt_matching` localization the `base_link` frame is connected to the `map` frame by the `/ndt_matching` node.
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalNDT.png">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalNDT.png" width="1400">
-</a>
+The `ndt_matching` nodes publishes the transform from `map` to `base_link`. This node is started in `my_localization.launch`.
+
+See the picture above for the full frame tree with NDT matching.
 
 
 ### With Fake Localization
-Whith `fake localization` the `base_link` frame is connected to the `gps` frame by the `/gps_to_base_link` node defined in the `my_fake_localization.launch` file.
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalFakeLoc.png">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeNominalFakeLoc.png" width="1400">
+The `fake_localizer` nodes publishes the transform from `map` to `base_link` under the name `ground_truth_localizer`. This node is started in `my_fake_localization.launch`.
+
+The following picture shows the full frame tree using fake localization.
+<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/frame_tree_fake_localization.png">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/frame_tree_fake_localization.png" width="1400">
 </a>
 
 ## Safety channel frames
