@@ -38,8 +38,8 @@ The safety channel defines two frames descried in the table below.
 
 | Frame | Description |
 |-|-|
-|`SSMP_map`|A global frame used for safety channel grid map.|
-|`SSMP_base_link`|The car frame according the the safety channel.|
+|`SSMP_map`|Global frame used for safety channel grid map.|
+|`SSMP_base_link`|Car frame according to the the safety channel.|
 
 <a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeSafetyChannel.png">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeSafetyChannel.png" width="800">
