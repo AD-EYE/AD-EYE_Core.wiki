@@ -13,7 +13,7 @@ Once the task is done create a pull request to dev.
 
 ### Compiling autoware
 
-while working on autoware you will need to recompile to see the result of your modifications.
+While working on autoware, compilation will be needed to see the result of the modifications.
 To do so use the following commands:
 ```
 cd
