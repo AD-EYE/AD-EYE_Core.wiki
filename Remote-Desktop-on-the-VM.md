@@ -19,3 +19,11 @@ The following commands allow to manually save the iptable rules:
 iptables-save > /etc/iptables/rules.v4
 ip6tables-save > /etc/iptables/rules.v6
 ```
+
+### Restoring Iptables rules
+If at some point the remote connection is not working anymore, the rules might have been lost (it seems to happen on startup). In that case the problem is solved by restoring them using the following commands:
+```
+sudo su
+iptables-restore < /etc/iptables/rules.v4
+exit
+```
