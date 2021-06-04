@@ -162,7 +162,7 @@ For more information, visit this website: ``` https://www.mathworks.com/matlabce
 ## Bug 8: Error while trying to generate compilation sheet on PreScan
 > What are the symptoms?
 
-On simulink, You can't generate compilation sheet.
+On simulink, you can't generate compilation sheet.
 
 > How to know if I have this specific issue?
 
