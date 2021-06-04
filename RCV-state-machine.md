@@ -1,11 +1,42 @@
-The RCV state machine is entirely in `manager.py`.
+The RCV state machine is entirely in `manager.py` in the class `ManagerStateMachine` where the states are defined in an enum.
 
-States numbers are defined to know which state the vehicle is in (since the features lists are not necessarily unique). 
 
-Features lists define which features are activated for each state as shown in the following code excerpt. Modifying these lists allows to change the features per state.
+Features list containing the keyword `ALLOWED` in `manager.py` define which features can be started in that specific state (those features can be started from topic, gui or default feature lists).
+Features lists containing the keyword `DEFAULT` define which features are activated automatically for each state as shown in the following code excerpt.
 
-    # FEATURES ORDER:         [RVIZ,     MAP,      SENSING,  LOCALIZATION, FAKE_LOCALIZATION, DETECTION, MISSION_PLANNING, MOTION_PLANNING, SWITCH,   SSMP, RECORDING]      # DISABLED = false = wait | ENABLED = True = run
-    INITIALIZING_STATE =      [True,    True,        False,         False,             False,     False,             True,           False,   True,   False,    False]
+The following code shows those two feature lists for the engages state.
+
+```
+    ENGAGED_DEFAULT_FEATURES = [
+        # "Recording",
+        "Map",
+        "Sensing",
+        # "Localization",
+        "Fake_Localization",
+        "Detection",
+        "Mission_Planning",
+        "Motion_Planning",
+        "Switch",
+        "SSMP",
+        "Rviz",
+        # "Experiment_specific_recording"
+    ]
+    ENGAGED_ALLOWED_FEATURES = [
+        "Recording",
+        "Map",
+        "Sensing",
+        "Localization",
+        "Fake_Localization",
+        "Detection",
+        "Mission_Planning",
+        "Motion_Planning",
+        "Switch",
+        "SSMP",
+        "Rviz",
+        "Experiment_specific_recording"
+    ]
+```
+
 
 
 

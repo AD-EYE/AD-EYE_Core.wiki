@@ -4,13 +4,12 @@
 |---|---|---|---|---|---|
 | Car is not moving  | [2](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-2-the-car-cant-move-because-the-position-mode-in-simulink-is-ticked) |  | [1](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-1-ros-has-the-wrong-map-loaded-because-another-roscore-is-running-with-old-parameters), [3](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-3-rviz-shows-a-wrong-map)  |  |  |
 | Simulink stuck on initialization |  |  |  |  |  |
-| PreScan model table missing |  |  |  |  |  |
+| PreScan model table missing | [8](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-8-error-while-trying-to-generate-compilation-sheet-on-PreScan) |  |  |  |  |
 | Error with array sizes | [4](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-4-ros-array-size-error) |  | [4](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-4-ros-array-size-error) |  |  |
 | Wrong map / no map displayed in Rviz |  |  | [1](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-1-ros-has-the-wrong-map-loaded-because-another-roscore-is-running-with-old-parameters), [3](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-3-rviz-shows-a-wrong-map) |  |  |
 | Wrong orientation of goal | [5](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-5-goal-has-a-wrong-orientation) | [5](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-5-goal-has-a-wrong-orientation) |  |  |  |
 | Error generating vector map |   | [6](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-6-Error-while-trying-to-generate-the-vector-map)|     | [6](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-6-Error-while-trying-to-generate-the-vector-map)|   |
-
-
+MATLAB doesn't open from PreScan | | [7](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-7-matlab-doesnt-open-from-prescan)  | | | |
 
 
 ## Bug 1: ROS has the wrong map loaded because another Roscore is running with old parameters
@@ -42,16 +41,16 @@ killall rosmaster #kills the roscore
 
 > Symptoms description
 
-The simulation started (you see the car and sensor data in Rviz) and you have changed the world_name parameter in the launch files my_map.launch and SSMP.launch. The car is not moving and you can see the blue planning path. The state of the car is forward.
+The simulation started (you see the car and sensor data in Rviz) and you have changed the world_name parameter in the launch files `my_map.launch` and `SSMP.launch`. The car is not moving and you can see the blue planning path. The state of the car is forward.
 
 
 > How to know if I have this specific issue?
 
-Check if you have all the nodes that should be running, use command rqt_graph for base map and one for your map and see if there are any differences. Run the command rosnode info /pure_pursuit and rostopic echo /TwistS. If the node works and you can see the message, you have this issue.
+Check if you have all the nodes that should be running, use command rqt_graph for base map and one for your map and see if there are any differences. Run the command `rosnode info /pure_pursuit` and `rostopic echo /TwistS`. If the node is alive and you can see message on `/TwistS`, you  are likely to have this issue.
 
 > How do I fix it?
 
-From the Simulink side, enter the dynamic empty block in ego car, double click the  MuxState block and untick the position mode. 
+From the Simulink side, enter the dynamic empty block in ego car, double click the `MuxState` block and untick the position mode. 
 
 
 
@@ -61,11 +60,11 @@ From the Simulink side, enter the dynamic empty block in ego car, double click t
 
 > What are the symptoms?
 
-The simulation has started On Rviz but it shows another road map and the car is not at the right start point. There is no blue planning path since the car is not at the right start position.
+The simulation has started and is visible in Rviz but it shows another road map. There is no blue planning path since the road map is not the good one.
 
 > How to know if I have this specific issue?
 
-Rviz shows a road map but it is the wrong map. The car is not at the right start point.
+Rviz shows a road map but it is the wrong map.
 
 > How do I fix it?
 
@@ -106,29 +105,29 @@ The parameters that need to be changed are:
 
 > What are the symptoms?
 
-When you run the simulation you notice on Rviz that the blue path doesn't follow the road lane till the goal.
+When you run the simulation, you notice on Rviz that the blue path doesn't follow the road lane untill the goal.
 
 > How to know if I have this specific issue?
 
-Rviz opens correctly and shows the car sensors and the car moves but the blue path to the goal is incorrect and doesn't follow the road lane.
+Rviz opens correctly and shows the car sensors data and the car moves but the blue path to the goal is incorrect and doesn't follow the road lane near the goal.
 
 > How do I fix it?
 
-Make sure that the orientation of the goal that you set in the ROS Send Goal block is correct. In Prescan, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car's orientation only the Euler angle around z has should be non zero. To get the quaternions, check the following [website](https://quaternions.online/). Enter the x, y and z values as the Euler Angles and click on Apply Rotation to get the Quaternion values. To make sure that the goal orientation is correct, check that the blue path is drawn correctly on the road lane till the goal point.
+Make sure that the orientation of the goal that you set in the ROS Send Goal block is correct. In Prescan, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car orientation, only the Euler angle around z has should be non zero. To get the quaternions, check the following [website](https://quaternions.online/). Enter the x, y and z values as the Euler Angles and click on Apply Rotation to get the Quaternion values. To make sure that the goal orientation is correct, check that the blue path is drawn correctly on the road lane till the goal point.
 
 ## Bug 6: Error while trying to generate the vector map
 
 > What are the symptoms?
 
-You have created the world in Prescan and are trying to generate the vector map from the Ubuntu system. You have modified the variable PEX_FILE_LOCATION in the file main.py in AD-EYE_Core/Pex_Data_Extraction/pex2csv to add the path to the pex file that should be transformed into a vector map. But still the vector map is not generated. 
+You have created the world in Prescan and are trying to generate the vector map from the Ubuntu system. You have modified the variable `PEX_FILE_LOCATION` in the file `main.py` in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the pex file that should be transformed into a vector map. But still, the vector map is not generated. 
 
 > How to know if I have this specific issue?
 
 
-While you are trying to execute the command python3 main.py, you are getting an error as shown in the figure below.
+While you are trying to run the command `python3 main.py`, you are getting an error similar to the figure below.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core.wiki/Known_bugs _and _workarounds/vector_map_error_message.png" width="650">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/vector_map_error_message.png" width="650">
 </p>
 
 
@@ -138,6 +137,49 @@ Ensure that you have followed the rules for creating the vector map given in htt
 Check whether the roads connected to roundabouts and spiral roads are aligned properly according to the rules.
 
 
+## Bug 7: MATLAB doesn't open from PreScan
+> What are the symptoms?
+
+When you need to open MATLAB & Simulink from PreScan by clicking on Invoke Simulation Run Mode.
+
+> How to know if I have this specific issue?
+
+Try to open MATLAB through Start Button.
+
+> How do I fix it?
+
+There are two possible ways to solve this issue.
+1. - Restart the system. If this method doesn't work then jump to the second possible way.
+
+2. - First, Browse to the following folder: ``` C:\Users\adeye\AppData\Roaming\MathWorks\MATLAB ```
+   - Second, Delete or rename the folder for your release of MATLAB, e.g R2020b. Do not remove any folder that ends with "_licenses".
+   - Third, Restart MATLAB.
+
+
+For more information, visit this website: ``` https://www.mathworks.com/matlabcentral/answers/97167-why-will-matlab-not-start-up-properly-on-my-windows-based-system#answer_106517 ```
+
+
+## Bug 8: Error while trying to generate compilation sheet on PreScan
+> What are the symptoms?
+
+On simulink, you can't generate compilation sheet.
+
+> How to know if I have this specific issue?
+
+Matlab send you the error as follow on the picture (it can also be in the terminal):
+
+<p align="center">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_error.JPG" width="350">
+</p>
+
+> How do I fix it?
+
+On Matlab, you have to go in the folder of the simulink file you are about to run. To do so, you just have to double click on the folder in the left section.
+
+
+<p align="center">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_resolution.png" width="650">
+</p>
 
 
 ***

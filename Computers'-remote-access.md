@@ -10,26 +10,31 @@ When committing on the computer make sure to have updated the git config with yo
 
 |  Computer name | Operating system  | Teamviewer ID  | TeamViewer Password | User Password | VNC Password|
 |---|---|---|---|---|---|
-| adeye02w  | Windows  | Teamviewer ID: 417498483 (check with Maxime to know which OS is booted) | adeyeTeam-lic | adeye-lic |  |
-|   | Ubuntu  | Teamviewer ID: 783628171 (check with Maxime to know which OS is booted) | adeyeTeam-lic | adeye-lic |  |
-| adeye05  |  Ubuntu | Teamviewer ID: 1377374373  <br />  VNC: 130.237.59.134 | U05@deye | @deyeU052021 | @deyeU05 |
-|   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.134 | W05@deye | adeyeW05 |
-| adeye06  | Ubuntu  | Teamviewer ID: 1582648652 | adeyeU06 | adcoreU062021
-|   | Windows (virtual machine)  | Teamviewer ID: 1798595751 <br/> Windows remote desktop IP: 130.237.59.135 | adeyeW06 | adcoreW062021
-| adeyelaptop  | Ubuntu  | Teamviewer ID: 556996451 | 2030ad-eye| adeye2030 |
-| adeye07  | Ubuntu  | Teamviewer ID: 656211214 | ad07eye| Uad07eye|
+| adeye02w  | Windows  | Teamviewer ID: 417498483 (check with Maxime to know which OS is booted) | adeyeTeam-lic | adeye-lic02 |  |
+|   | Ubuntu  | Teamviewer ID: 783628171 (check with Maxime to know which OS is booted) | adeyeTeam-lic | adeye-lic02 |  |
+| adeye05  |  Ubuntu | Teamviewer ID: 1377374373  <br />  VNC: 130.237.59.134 | @dU05-eye | @deye_U05 | @d_U-05 |
+|   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.134 | ad-W05_eye | @deye_W05 |
+| adeye06  | Ubuntu  | Teamviewer ID: 1582648652 <br/> VNC: 130.237.59.135 | adeyeU062021 | adcoreU06032021 | VaNdCeye06 |
+|   | Windows (virtual machine)  | Teamviewer ID: 1798595751 <br/> Windows remote desktop IP: 130.237.59.135 |  | adcoreW06
+| adeyelaptop  | Ubuntu  | Teamviewer ID: 556996451 | adeye2030| adeye2021 |
+| adeye07  | Ubuntu  | Teamviewer ID: 656211214 | adeyeTeam-07| Uad07eye| VaNdCeye07 |
 |   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.222 |  | winadeye07 |
-| adeye08  | Ubuntu  | Teamviewer ID: 658506035 | adeye08 | ad@eye@08@KTH
-|   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.235 | | adeye08
-
-- password: adeyeTeam
-- user password: adeye
+| adeye08  | Ubuntu  | Teamviewer ID: 658506035 | ad-eye08 | ad-eye@ad-core | ItRainsALot05 |
+|   | Windows (virtual machine)  | Windows remote desktop IP: 192.168.122.165 | | ad-eye08 |
 
 ## Setup
 
 #### Windows remote desktop
 To connect to the computer using remote desktop protocol you must be on KTH network. If working remotely, you need to use KTH VPN (https://www.lan.kth.se/vpn/) to access KTH network and then use remote desktop (RDP connections from outside of the network are blocked).
 
+##### Issue with the connection
+
+When the computer has been rebooted the port forwarding might not work anymore for the RDP connection to the Windows VM. In that case use the following commands:
+```
+sudo su
+iptables-restore < /etc/iptables/rules.v4
+exit
+```
 
 ## Known issues
 Sometimes, the connection to the virtual machine is not possible. In that case, try to restart it using the Ubuntu host. If after reboot the connection is still impossible, contact Maxime.
