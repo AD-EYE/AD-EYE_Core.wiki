@@ -159,7 +159,27 @@ There are two possible ways to solve this issue.
 For more information, visit this website: ``` https://www.mathworks.com/matlabcentral/answers/97167-why-will-matlab-not-start-up-properly-on-my-windows-based-system#answer_106517 ```
 
 
+## Bug 8: Error while trying to generate compilation sheet on PreScan
+> What are the symptoms?
 
+On simulink, You can't generate compilation sheet.
+
+> How to know if I have this specific issue?
+
+Matlab send you the error as follow on the picture (it can also be in the terminal):
+
+<p align="center">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_error.JPG" width="350">
+</p>
+
+> How do I fix it?
+
+On Matlab, you have to go in the folder of the simulink file you are about to run. To do so, you just have to double click on the folder in the left section. Normaly, it looks like what is shown in the picture above.
+
+
+<p align="center">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_resolution.png" width="450">
+</p>
 
 
 ***
