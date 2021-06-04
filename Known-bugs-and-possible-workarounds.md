@@ -169,7 +169,7 @@ On simulink, You can't generate compilation sheet.
 Matlab send you the error as follow on the picture (it can also be in the terminal):
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_error.JPG" width="650">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_error.JPG" width="450">
 </p>
 
 > How do I fix it?
@@ -178,7 +178,7 @@ On Matlab, you have to go in the folder of the simulink file you are about to ru
 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_resolution.JPG" width="650">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_resolution.png" width="650">
 </p>
 
 
