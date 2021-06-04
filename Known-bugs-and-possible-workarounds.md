@@ -178,7 +178,7 @@ On Matlab, you have to go in the folder of the simulink file you are about to ru
 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_resolution.png" width="450">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_resolution.png" width="650">
 </p>
 
 
