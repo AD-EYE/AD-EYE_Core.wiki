@@ -15,7 +15,7 @@ https://git-scm.com/downloads
 Once, GIT has been installed locally, you need to set it up before you can start creating repositories. For that first open the Git Bash (from the Start button).
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core.wiki/Images/Git-on-Windows/git_bash.png" width="500">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Git-on-Windows/git_bash.png" width="500">
 </p>
 
 **To Clone a Repository from GitHub: -**
