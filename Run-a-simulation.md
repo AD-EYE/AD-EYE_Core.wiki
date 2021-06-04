@@ -30,6 +30,10 @@ Before starting the simulation, the connection with the ROS master must be estab
 
 `rosinit('Name_of_the_host_computer')`
 
+You can use the name of the computer like so:
+
+`rosinit('adeye07u')`
+
 
 ## Stopping the simulation
 
