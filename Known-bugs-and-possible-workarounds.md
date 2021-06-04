@@ -174,7 +174,7 @@ Matlab send you the error as follow on the picture (it can also be in the termin
 
 > How do I fix it?
 
-On Matlab, you have to go in the folder of the simulink file you are about to run. To do so, you just have to double click on the folder in the left section. Normaly, it looks like what is shown in the picture above.
+On Matlab, you have to go in the folder of the simulink file you are about to run. To do so, you just have to double click on the folder in the left section.
 
 
 <p align="center">
