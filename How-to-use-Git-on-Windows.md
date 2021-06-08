@@ -1,10 +1,10 @@
-**GIT**
+### GIT
 
 To understand the basic workflow of GIT and GITHUB, you can follow this link.
 
 https://product.hubspot.com/blog/git-and-github-tutorial-for-beginners
 
-**GIT on Windows**
+### GIT on Windows
 
 If you haven’t installed GIT already you can do it using this link.
 
@@ -18,7 +18,7 @@ Once, GIT has been installed locally, you need to set it up before you can start
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/How-to-use-Git-on-Windows/git_bash.png" width="200">
 </p>
 
-**To Clone a Repository from GitHub: -**
+### To Clone a Repository from GitHub:
 
 Go to your repository on GitHub. In the top right above the list of files, open the Clone or download drop-down menu. Copy the URL for cloning over HTTPS.
 <p align="center">
@@ -37,9 +37,9 @@ The working directory should now have a copy of the repository from GitHub. It s
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/How-to-use-Git-on-Windows/cd_command.png" width="300">
 </p>
 
-**Configure GitHub Credentials**
+### Configure GitHub Identity
 
-Configure your local Git installation to use your GitHub credentials by entering the following
+Configure your local Git installation to use your GitHub mail and name by entering the following
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/How-to-use-Git-on-Windows/config_name.png" width="400">
 </p>
