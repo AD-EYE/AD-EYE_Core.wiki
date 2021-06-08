@@ -5,7 +5,7 @@ Install the add-on `ROS Toolbox interface for ROS Custom Messages` in Matlab. Th
 
 ### Creating the message package
 
-The package containing the messages needs to be created with the same folder name as the name present in `package.xml`. See adeye_msgs as an example: https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/d8aeb3ff2826c30b32db4d801bf91703460303cd/AD-EYE/ROS_Packages/src/adeye_msgs/package.xml.
+The package containing the messages needs to be created with the same folder name as the name present in `package.xml`. See [adeye_msgs as an example](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/d8aeb3ff2826c30b32db4d801bf91703460303cd/AD-EYE/ROS_Packages/src/adeye_msgs/package.xml).
 
 The package.xml needs to contain:
 ```
