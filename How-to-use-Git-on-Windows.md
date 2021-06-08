@@ -50,20 +50,16 @@ Configure your local Git installation to use your GitHub mail and name by enteri
 
 
 
-Make sure to replace “github_username” and “useremail_address” with your GitHub credentials.
+Make sure to replace “github_username” and “useremail_address” with your own.
 
 The links given below will help you understand the difference between local and global configuration.
 
 https://stackoverflow.com/a/66108560 
 https://www.atlassian.com/git/tutorials/setting-up-a-repository/git-config
 
-Note:- Sometimes a case may arise where you cannot configure your credentials. In that case use the following command 
-**git config --list** 
+Note:- Sometimes a case may arise where you cannot configure your name and mail. In that case use the following command 
+`git config --list`.
  
-This shows the credentials of the user for which the system is configured. If it doesnt match your credentials then use either of the following two commands
+This shows the indentity of the user that will appear with each commit. If it is not the good one, use one of the following two commands `git config --edit` or `git config --global --edit` to solve the issue.
 
-**git config --edit** or **git config --global --edit** to solve the issue.
-
-To know more about the git conventions and general rules go through the wiki page 
-
-https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Version-Control
+To know more about the git conventions and general rules go through the wiki page: https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Version-Control
