@@ -23,6 +23,9 @@ A class or function should always contain at least the tags **brief**, **param**
 Refer to this link: https://www.doxygen.nl/manual/docblocks.html#pythonblocks
 As for C++, a class or function should always contain at least the tags **brief**, **param** and **return**.
 
+#### JavaScript code
+Use the same template as C++
+
 
 ## Generating the documentation
 
