@@ -6,6 +6,7 @@
 * [Software](Software)  
 * [Conventions](Conventions)  
 * [Version control conventions](Version-Control)  
+* [Code Documentation](Code-Documentation) 
 * [Installation](Installation)
 
 
