@@ -28,9 +28,10 @@ Try to avoid merges. If one is required, a pull has probably been forgotten.
 #### Contribute/Edit code
  
 1. `git checkout intern_dev` switches to intern_dev branch 
-2. `git checkout -b <new-branch-name>` creates a new branch for your needs   
-3. Work on the branch and push branch upstream when ready  
-4. Create a pull request for the branch to be merged into `intern_dev`
+2. `git pull` updates the local intern_dev branch 
+3. `git checkout -b <new-branch-name>` creates a new branch   
+4. Work on the branch and push branch upstream when ready regularly
+5. Once the work is finished and tested, create a pull request for the branch to be merged into `intern_dev`
 
 One person is assigned weekly to the code reviews for the intern_dev branch.
 Then, every week Maxime will review the intern_dev branch and merge it into dev once approved.
