@@ -20,7 +20,7 @@ Try to avoid merges. If one is required, a pull has probably been forgotten.
 The most common git commands are represented in the next diagram:
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Git_Diagram.png" width="400">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Git-Commands/Git_Diagram.png" width="400">
 </p>
 
 Some other commands can be found [here](Git_hints)
