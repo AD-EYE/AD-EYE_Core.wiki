@@ -4,7 +4,7 @@
 
 # Step to follow to resolve the issue
 ### On linux
-- In the file /etc/hosts, make sure the name of the linux computer is link with the ip adresse 127.0.1.1. You can edit the file with the command `sudo gedit /etc/hosts`
+- In the file /etc/hosts, make sure linux computer name is link with the ip adresse 127.0.1.1. You can edit the file with the command `sudo gedit /etc/hosts`
 - Search for the IPv4 address of the computer. You can run `ifconfig` in a terminal
 - Reboot the computer
 ### On windows
