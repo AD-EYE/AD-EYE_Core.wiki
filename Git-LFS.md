@@ -1,4 +1,8 @@
-## Setting up and using Git LFS
+Git LFS is a Git extension that allows the storage of big files on a separate repository in a seamless manner. On the main repository those big files are replaced by pointers to the actual files.
+
+Git LFS keeps track of the files mentioned in the `.gitattributes` file.
+
+### Setting up and using Git LFS
 
 1. Download the Git LFS command line extension [here](https://git-lfs.github.com/).
 2. `git lfs install`
@@ -6,7 +10,7 @@
 4. `git add .gitattributes`
 5. Now add, commit and push normally
 
-## Setting up the git hooks for automatic unzipping of the W10 models archive
+### Setting up the git hooks for automatic unzipping of the W10 models archive
 
 Git version must be higher or equal to 2.9.
 
