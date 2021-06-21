@@ -1,3 +1,7 @@
+* [Git project conventions](Version-Control-Conventions)  
+* [Git LFS setup and usage](Git-LFS)  
+* [Mergin conflicting files in Simulink](Simulink-Merge-Conflicts)  
+
 ## General setup
 
 We use the *https* protocol to access the remote repository.
