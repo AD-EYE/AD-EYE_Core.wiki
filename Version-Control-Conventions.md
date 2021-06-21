@@ -10,8 +10,6 @@
 4. Work on the branch and push branch upstream when ready regularly
 5. Once the work is finished and tested, create a pull request for the branch to be merged into `intern_dev`
 
-One person is assigned weekly to the code reviews for the intern_dev branch.
-Then, every week Maxime will review the intern_dev branch and merge it into dev once approved.
 
 #### Pull requests creation
 
@@ -28,6 +26,19 @@ This template contains a list of things to be checked by the reviewer during the
 
 Some modifications might be required. In that case the reviewer can request changes.
 Once everything the reviewer has gone through the full review checklist and does not have any changes to request, they can approve the pull request and merge it.
+
+
+#### Weekly process
+
+Every week, one (or more) person is responsible for the `intern_dev` branch.
+That week, that person must:
+- review all the pull requests raised to `intern_dev`
+- merge the pull request to `intern_dev` once approved
+- raise a pull request from `intern_dev` to `dev` on *Friday* and notify Maxime
+- redistribute the requested changes by Maxime to the relevant code owners (if needed use git blame)
+- repeat this process until Maxime approves the pull request and synchronizes `intern_dev` and `dev`
+
+The Friday `intern_dev`-`dev` pull request is high priority and all people that have to make changes should put their current task on hold.
 
 
 
