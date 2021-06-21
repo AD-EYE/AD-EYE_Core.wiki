@@ -25,7 +25,7 @@ Before doing the pull request make sure that the feature you have implemented is
 
 After the pull request is created you will be able to see a diff between `dev` and the branch to be merged in `dev`. Check all the modified files and make sure that there is no unintended modification. If there is close the pull request and explain why as a comment.
 
-## Naming conventions
+## Branch Naming conventions
 
 A branch's name should never contain the name of its creator, but should explicitly refers to the work they're used for. You should use the following convention :
 
