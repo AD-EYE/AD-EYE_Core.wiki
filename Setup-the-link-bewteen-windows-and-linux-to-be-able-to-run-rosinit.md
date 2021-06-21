@@ -1,4 +1,4 @@
-# Step to setup
+# Step to follow
 ### On linux
 - In the file /etc/hosts, make sure the name of the linux computer is link with the ip adresse 127.0.1.1. You can edit the file with the command `sudo gedit /etc/hosts`
 - Search for the IPv4 address of the computer. You can run `ifconfig` in a terminal
