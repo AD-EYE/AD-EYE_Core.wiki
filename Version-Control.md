@@ -3,6 +3,9 @@
 We use the *https* protocol to access the remote repository.
 For authentication, the username is the KTH mail address and the password is use generated [*personal access token*](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token).
 
+Be careful when copying the token as it might give an error because of the line endings. It is strongly recommended to use the copy button next to token.
+
+
 ## General rules
 
 **Never use**:
@@ -34,9 +37,9 @@ Then, every week Maxime will review the intern_dev branch and merge it into dev 
 
 
 #### Branch protection
-Pushes to the master and dev branch are disabled.  
-All integration to `master` are done via pull requests assigned to Naveen.  
-All integration to `dev` are done via pull requests assigned to Maxime.  
+- Pushes to the master and dev branch are disabled.  
+- All integration to `master` are done via pull requests assigned to Naveen.  
+- All integration to `dev` are done via pull requests assigned to Maxime.  
 
 #### Pull requests
 
@@ -132,12 +135,6 @@ Three-Way Merge is to understand and resolve the differences between two conflic
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Git-Version-Control/accept_close.png" width="400">
 </p>
-
-## Known possible problems
-
-#### Error when using the git token
-Be careful when copying the token, it might give an error because of the line endings. There is a button next to it to directly copy it.
-
 
 ## Setting up and using Git LFS
 
