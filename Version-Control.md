@@ -5,7 +5,7 @@ For authentication, the username is the KTH mail address and the password is use
 
 ## General rules
 
-Never use:
+**Never use**:
 - `git add *`
 - the force, `-f`, option with `push`
 
