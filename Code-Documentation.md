@@ -34,7 +34,7 @@ To generate the documenttion navigate to `AD-EYE_Core/Documentation` and run the
 A folder called `html` should appear. Open `index.html` to see the documentation.
 
 ## Setting up your environment
-To install doxygen follow instructions, run sudo apt install doxygen on a terminal
+To install doxygen follow instructions, run `sudo apt install doxygen` on a terminal
 
 The following dependencies might be needed:
 ```
