@@ -4,7 +4,7 @@
 - Search for the IPv4 address of the computer. You can run `ifconfig` in a terminal
 - Reboot the computer
 ### On windows
-- In the file `C:\Windows\System32\drivers\etc\hosts`, in a new line write the IPv4 adress and the name of linux cumputer. For example: `130.237.57.244 linux-computer`. You need the administrator right to edit the file.
+- In the file `C:\Windows\System32\drivers\etc\hosts`, in a new line write the IPv4 adress and the name of linux cumputer. For example: `130.237.57.244 linux-computer`. You need the administrator's rights to edit the file.
 - Reboot the computer
 ### Error that can show up if computers aren't linked
 - In matlab, when you run `rosinit('name_of_the_linux_computer')`, this error can show up: 
