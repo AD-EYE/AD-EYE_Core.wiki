@@ -2,6 +2,8 @@ Git LFS is a Git extension that allows the storage of big files on a separate re
 
 Git LFS keeps track of the files mentioned in the `.gitattributes` file.
 
+[Read more abobut Git LFS](https://www.atlassian.com/git/tutorials/git-lfs)
+
 ### Setting up and using Git LFS
 
 1. Download the Git LFS command line extension [here](https://git-lfs.github.com/).
