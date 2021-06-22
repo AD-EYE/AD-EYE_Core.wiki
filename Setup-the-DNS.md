@@ -1,10 +1,10 @@
-# Errors that can be prompt if computers aren't linked
-- In Matlab, when you run `rosinit('name_of_the_linux_computer')`, this error can be prompt: 
+# Errors caused by the lack of proper DNS on a setup
+- In Matlab, when you run `rosinit('name_of_the_linux_computer')`, the following error happens: 
 `Cannot connect to ROS master at http://lenovo-laptop:11311. Check the specified address or hostname.`
 
-- In Linux terminal, after connecting Matlab, this type of message is prompt: `Couldn't find an AF_INET address for [DESKTOP-GN0SSH]`
+- In the Linux terminal, after connecting Matlab, this message is displayed: `Couldn't find an AF_INET address for [DESKTOP-GN0SSH]`
 
-# Step to follow to resolve the issue
+# Step to resolve the issue
 ### Find IPv4 address and computers name
 - On Linux, write `ifconfig` in a terminal to prompt the IPv4 address.
 - The name of the Linux computer is written in the terminal. If you want to change it, follow this step: 
