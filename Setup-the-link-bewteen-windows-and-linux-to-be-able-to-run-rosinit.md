@@ -2,6 +2,8 @@
 - In matlab, when you run `rosinit('name_of_the_linux_computer')`, this error can show up: 
 `Cannot connect to ROS master at http://lenovo-laptop:11311. Check the specified address or hostname.`
 
+- In linux termial, after connecting matlab, this type of message is prompt: `Couldn't find an AF_INET address for [DESKTOP-GN0SSH]`
+
 # Step to follow to resolve the issue
 ### On linux
 - In the file /etc/hosts, make sure linux computer name is link with the ip adresse 127.0.1.1. You can edit the file with the command `sudo gedit /etc/hosts`
