@@ -1,6 +1,6 @@
 ## Introduction
 
-To avoid identity theft on git when committing and pushing files, bash scripts have been created two different types of scripts have been created:
+To avoid identity theft on git when committing and pushing files, two differents types bash scripts have been created:
 - The first one clears the username and email on every AD-EYE's repositories. This script must be launch automatically at every login.
 - The second one set our name and email. It has to be launch manually.
 
