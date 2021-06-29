@@ -38,7 +38,7 @@ To start the different components several launch files were made. Those files co
 | Localization |
 | Fake_Localization |
 | Detection |
-| Mition_Planning |
+| Mission_Planning |
 | Motion_Planning |
 | Switch |
 | SSMP |
