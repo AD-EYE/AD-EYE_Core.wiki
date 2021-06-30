@@ -8,7 +8,7 @@ Open PreScan GUI and open a PreScan simulation world (for example: W01_BASE_Map 
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_changePosition.png" width="500">
 </p>
 
-To change starting point, drag and drop the main car at the desired position.
+To change the starting position, drag and drop the ego vehicle to the desired position.
 
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_newPosition.png" width="500">
