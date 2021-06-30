@@ -1,7 +1,9 @@
 [AD-EYE](https://www.adeye.se/) is a platform for Automated Driving, primarily for the purposes of functional safety.
 
 
-[[Images/AD-EYE_Overview.jpg]]
+<p align="center">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/AD-EYE_Overview.jpg" width="500">
+</p>
 
 
 **Buidling Blocks:**
