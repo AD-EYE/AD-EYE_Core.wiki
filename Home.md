@@ -2,7 +2,7 @@
 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/AD-EYE_Overview.jpg" width="500">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/AD-EYE_Overview.png" width="500">
 </p>
 
 
