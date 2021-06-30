@@ -1,10 +1,6 @@
 [AD-EYE](https://www.adeye.se/) is a platform for Automated Driving, primarily for the purposes of functional safety.
 
 
-<p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/AD-EYE_Overview.png" width="500">
-</p>
-
 
 **Buidling Blocks:**
 1. ROS (middleware)
