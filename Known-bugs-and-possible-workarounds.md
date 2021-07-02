@@ -39,7 +39,7 @@ killall rosmaster #kills the roscore
 
 ## Bug 2: The car can't move because the position mode in Simulink is ticked.
 
-> Symptoms description
+> What are the symptoms?
 
 The simulation started (you see the car and sensor data in Rviz) and you have changed the world_name parameter in the launch files `my_map.launch` and `SSMP.launch`. The car is not moving and you can see the blue planning path. The state of the car is forward.
 
