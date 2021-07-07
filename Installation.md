@@ -7,6 +7,7 @@ ___
 * [Install Matlab](Install-Matlab)  
 * [Install PreScan](Install-PreScan)  
 * [PreScan Code Generator](PreScan-Code-Generator)
+* [Generate the custome ROS messages in Matlab](Custom-ROS-messages-in-Matlab)
 
 #### Linux
 * [Configure PC name and user](Configure-PC-name-and-user-account)  
