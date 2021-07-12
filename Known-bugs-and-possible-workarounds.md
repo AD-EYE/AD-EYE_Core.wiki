@@ -187,20 +187,19 @@ On Matlab, you have to go in the folder of the simulink file you are about to ru
 
 > What are the symptoms ?
 
-An error occur while running the simulation.
-
-> How to know if I have this specific issue?
-
-Simulink send you the error as follow on the picture :
+While running the mapping experiment, Simulink prints the following error stating that the pcd file cannot be opened:
 
 <p align="center">
 <img src="https://gits-15.sys.kth.se/buhot/Documents/blob/master/Simulink_issue.png" width="600">
 </p>
 
+> How to know if I have this specific issue?
+
+The `Pointcloud_Files` folder does not exists in your simulation world folder.
 
 > How do I fix it?
 
-You have to create a folder named `Pointcloud_Files` with the same path as the `mapping` folder to generate the pcd files.
+Create a folder named `Pointcloud_Files` with the same path as the `mapping` folder to generate the pcd files.
 
 ***
 
