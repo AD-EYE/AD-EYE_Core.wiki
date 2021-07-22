@@ -9,7 +9,7 @@ Be careful when copying the token as it can cause an error with line endings. It
 * [Git commands](Git-Commands)  
 * [Git project conventions](Version-Control-Conventions)  
 * [Git LFS setup and usage](Git-LFS)  
-* [Mergin conflicting files in Simulink](Simulink-Merge-Conflicts)  
+* [Merging conflicting files in Simulink](Simulink-Merge-Conflicts)  
 
 
 
