@@ -1,4 +1,4 @@
-![](OpenScenario_Diagram.png)
+[[Images/OpenScenario_Diagram.png]]
 
 * **OpenScenarioMod.m:** Creates multiple .xosc files when a [x,y,z] (x is the first value of the array, z the end, y the step value.) object is detected. Then creates multiple .xosc files based on this array. _Inputs:_ name_experiment (name of the original .xosc file).  _Outputs:_ listOfNames (array with the names of the created .xosc files).
 
