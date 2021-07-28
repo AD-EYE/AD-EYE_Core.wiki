@@ -10,9 +10,13 @@ The MATLAB application directory should be `C:\Program Files\MATLAB\R2019a`
 ![](https://gits-15.sys.kth.se/melissac/Picture/blob/master/Matlab%20application%20directory.PNG)
 
 The experiments directory should be set to `AD-EYE_Core\AD-EYE\Experiments`.
+![](https://gits-15.sys.kth.se/melissac/Picture/blob/master/Experiment%20directory.PNG)
+
+The scenario extraction should be unticked.
+![](https://gits-15.sys.kth.se/melissac/Picture/blob/master/Untick%20extraction.PNG)
 
 License string: 26000@licensa.iip.kth.se
-
+![](https://gits-15.sys.kth.se/melissac/Picture/blob/master/License%20string.PNG)
 
 
 ***
