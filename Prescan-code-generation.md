@@ -2,6 +2,10 @@
 
 ### 1. Install Prescan: (might be already installed)
 
+First, you can verify if you have already installed Prescan on your computer.
+```
+ls /usr/local
+```
 You can choose in these folders and sub-folders the version you are looking for. But we recommend using the version 2020.4.
 
 https://kth.app.box.com/folder/53896402743
@@ -15,6 +19,7 @@ To execute it, go in the right path then:
 chmod +x Simcenter-Prescan-2020.4.0-lin64.sh 
 sudo ./Simcenter-Prescan-2020.4.0-lin64.sh
 ```
+You can verify once more with `ls /usr/local`
 
 - Windows:
 
@@ -88,7 +93,7 @@ EXPERIMENT_NAME="W01_Base_Map_TCP"
 
 Then correct the `PRESCANRUN_PATH` line below with your Prescan's version (2020.1 or 2020.3 or 2020.4).
 
-Below the line `original_path=(pwd)`, add the line: _(in function of your version, see [above](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/_new#2-edit-prescanrun))_
+Below the line `original_path=(pwd)`, add the line: _(in function of your version, see [above](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Prescan-code-generation#2-edit-prescanrun))_
 ```
 export SPLM_TASS_LICENSE_SERVER=26000@licensa.iip.kth.se
 ```
@@ -115,7 +120,7 @@ rosrun packageImageRviz myServer
 
 3. Run the PreScan generated code (which includes the rosbridge TCP client):
 
-Go in the path where you downloaded [this](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/_new#3-modify-build_and_run_experimentsh).
+Go in the path where you downloaded [this](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Prescan-code-generation#3-modify-build_and_run_experimentsh).
 
 Then in /prescan_code_generation-master/scripts
 
