@@ -45,7 +45,7 @@ First, enable IOMMU by modifying the GRUB config: `sudo nano /etc/default/grub`
 
 and edit it to match: 
 - `GRUB_CMDLINE_LINUX_DEFAULT="amd_iommu=on iommu=pt kvm_amd.npt=1"` if you run on an AMD CPU
-- `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash intel_iommu=on vfio_iommu_type1.allow_unsafe_interrupts=1 pcie_acs_override=downstream` if you run on an Intel CPU
+- `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash intel_iommu=on vfio_iommu_type1.allow_unsafe_interrupts=1 pcie_acs_override=downstream"` if you run on an Intel CPU
 
 afterwards use: `sudo update-grub` and reboot your system.
 
