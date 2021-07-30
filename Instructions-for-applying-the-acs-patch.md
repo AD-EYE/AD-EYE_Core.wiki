@@ -65,4 +65,11 @@ Computer Specifications
 Tutorial: https://www.youtube.com/watch?v=JBEzshbGPhQ (guide for ACS Kernel patch)
 
 
+Issue Building Autoware
+-------------------------
+
+If there is an issue while trying to build autoware that mentions a missing `ligEGL.so` reinstall the graphics driver, reboot and build Autoware again.
+
+
+
 
