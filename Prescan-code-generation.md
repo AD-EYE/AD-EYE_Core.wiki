@@ -39,6 +39,8 @@ sudo nano /etc/systemd/system/deploymentservice.service
 
 **On Prescan 2020.4:** `SPLM_TASS_LICENSE_SERVER=28000@licensb.iip.kth.se`
 
+- Don't forget to update the version in the ExecStart line.
+
 The service definition should look similar to the following:
 
 ```
