@@ -35,7 +35,7 @@ sudo nano /etc/systemd/system/deploymentservice.service
 
 **On Prescan 2020.1:** `MADLIC_LICENSE_FILE=26000@licensa.iip.kth.se`
 
-**On Prescan 2020.3:** `SPLM_TASS_LICENSE_SERVER=26000@licensa.iip.kth.se`
+**On Prescan 2020.3:** `SPLM_TASS_LICENSE_SERVER=28000@licensb.iip.kth.se`
 
 **On Prescan 2020.4:** `SPLM_TASS_LICENSE_SERVER=28000@licensb.iip.kth.se`
 
