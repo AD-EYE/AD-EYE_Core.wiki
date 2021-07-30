@@ -16,7 +16,6 @@ ___
 * [Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)  
 * [Install VectorMapper](Install-VectorMapper)
 
-[Setup host names](Setup host names)
 ___
 ## One Computer Setup
 
