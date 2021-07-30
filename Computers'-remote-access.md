@@ -26,6 +26,7 @@ When committing on the computer make sure to have updated the git config with yo
 | HK6 | Ubuntu | Teamviewer ID: 809346577 | adcoreHK6 | adcoreHK6 |
 |     | Windows |                         |           | adcoreHK6 |
 |lenovo_laptop| Ubuntu |                         |           | adeyeadeye |
+|old-adeye01|Ubuntu|  |   |Odeye_U01|
 
 ## Setup
 
