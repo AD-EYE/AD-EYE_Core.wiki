@@ -63,7 +63,7 @@ WantedBy=multi-user.target
 ```
 sudo systemctl daemon-reload
 sudo systemctl restart deploymentservice.service
-sudo systemctl status deploymentservice.service
+sudo systemctl status deploymentservice.service # just to see if the service is working properly
 ```
 
 - Enable the service on startup
