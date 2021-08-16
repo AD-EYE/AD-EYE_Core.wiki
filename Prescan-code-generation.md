@@ -27,7 +27,7 @@ _[not yet determined]_
 
 ### 2. Edit Prescanrun:
 
- - Verify that the environment variable which defines the Prescan License server is included in the service definition, otherwise include it. Additionally, make sure that the username in the service definition is not "prescan", it should be the default username in the computer.
+ - Verify that the environment variable which defines the Prescan License server is included in the service definition, otherwise include it.
 
 ```
 sudo nano /etc/systemd/system/deploymentservice.service
@@ -38,6 +38,8 @@ sudo nano /etc/systemd/system/deploymentservice.service
 **On Prescan 2020.3:** `SPLM_TASS_LICENSE_SERVER=28000@licensb.iip.kth.se`
 
 **On Prescan 2020.4:** `SPLM_TASS_LICENSE_SERVER=28000@licensb.iip.kth.se`
+
+- Additionally, make sure that the username in the service definition is not "prescan", it should be the default username in the computer.
 
 - Don't forget to update the version in the ExecStart line.
 
