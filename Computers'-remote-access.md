@@ -27,6 +27,7 @@ When committing on the computer make sure to have updated the git config with yo
 | HK8 | Ubuntu |  |  | adcoreHK8 |
 |     | Windows |                         |           | adcoreHK6 |
 |lenovo_laptop| Ubuntu |                         |           | adeyeadeye |
+| | Windows |                         |           | adlenovoeye|
 |old-adeye01|Ubuntu|  |   |Odeye_U01|
 
 ## Setup
