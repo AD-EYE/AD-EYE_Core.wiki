@@ -15,7 +15,7 @@ When committing on the computer make sure to have updated the git config with yo
 | adeye05  |  Ubuntu | Teamviewer ID: 1377374373| @dU05-eye | @deye_U05 | persona |
 |   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.134 | ad-W05_eye | @deye_W05 |
 | adeye06  | Ubuntu  | Teamviewer ID: 1582648652 | adeyeU062021 | adcoreU06032021 | VaNdCeye06 |
-|   | Windows (virtual machine)  | Teamviewer ID: 1798595751 <br/> Windows remote desktop IP: 130.237.59.165 | teamAdeye06 | adcoreW06 |
+|   | Windows (virtual machine)  | Teamviewer ID: 1798595751 <br/> Windows remote desktop IP: 130.237.59.135 | teamAdeye06 | adcoreW06 |
 | adeye07  | Ubuntu  | Teamviewer ID: 656211214 | adeyeTeam-07| Uad07eye| Uad07eye |
 |   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.222 |  | winadeye07 |
 | adeye08  | Ubuntu  | Teamviewer ID: 658506035 | ad-eye08 | ad-eye@ad-core | ItRainsALot05 |
