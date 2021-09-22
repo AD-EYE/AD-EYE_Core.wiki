@@ -140,7 +140,7 @@ IP addresses used in this example:
 ### Saving the firewall rules
 
 <details>
-  <summary>Reusing the recommended rule is recomended, click here to expand if this is the section you are looking for</summary>
+  <summary>Reusing the recommended rules is recomended with the services to load them, click here to expand if this is the section you are looking for</summary>
 
 The previous commands set up the port forwarding but do not make it persistent. To do so run `sudo apt-get install iptables-persistent`. During the installation the user will be prompted to save the rules. Choose yes for both IP v4 and v6.
 
@@ -153,10 +153,12 @@ ip6tables-save > /etc/iptables/rules.v6
 exit
 ```
 
+However, on startup libvirtd will modify the iptables rules and those modifications can be conflicting with the port forwarding (despite `iptables-persistent`). That is why a service was created to reload the rules every minutes thus bypassing the startup conflict with libvirts.
+
 
 </details>
 
-### Restoring Iptables rules
+### Restoring Iptables rules manually
 If at some point the remote connection is not working anymore, the rules might have been lost. In that case the problem is solved by restoring them using the following commands:
 ```
 sudo su
