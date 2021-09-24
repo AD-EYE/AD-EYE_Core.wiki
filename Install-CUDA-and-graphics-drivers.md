@@ -192,4 +192,4 @@ If either the compilation or the ``deviceQuery`` program fail then there is an i
 source: https://xcat-docs.readthedocs.io/en/stable/advanced/gpu/nvidia/verify_cuda_install.html
 
 ***
-##### Next step: [Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)<br/>Back to the overview: [Installation](Installation)
+##### Next step: [Install Caffe](Install-Caffe)<br/>Back to the overview: [Installation](Installation)
