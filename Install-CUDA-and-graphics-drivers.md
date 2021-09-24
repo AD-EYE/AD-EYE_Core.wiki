@@ -11,7 +11,7 @@ Disable Nouveau (default graphic driver on Ubuntu)
    ```
    Save it (`sudo` privilege may be required).
 
-2. Execute `sudo update-initramfs -u` and reboot system.
+2. Run `sudo update-initramfs -u` and reboot system.
 
 
 Install NVIDIA GPU Driver
@@ -20,7 +20,7 @@ Download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Do
 
 1. If graphical login-screen appears, press `[Alt] + [Ctrl] + [F1]` and login in the tty.
 
-2. Run `sudo service lightdm stop` to kill X server temporarily.
+2. Run `sudo service lightdm stop` to kill the X server temporarily.
 
 3. Remove all nvidia packages: `sudo apt-get remove --purge nvidia*`.
 
