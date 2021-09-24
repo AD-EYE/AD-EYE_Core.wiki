@@ -16,24 +16,26 @@ git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
 
 3. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
 
-4. Compile Caffe:
+4. Comment out `-gencode arch=compute_20,code=sm_20 \` in Makefile.config.
+_NOTE: Removing the next line containing "...compute_20..." may also be necessary._
+Run the following commands:
+
+```bash
+sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
+sudo apt-get install libgflags-dev libgoogle-glog-dev liblmdb-dev
+``` 
+
+5. Compile Caffe:
 ```bash
 make && make distribute
 ```
 
-5. Add the following line to the .bashrc file:
+6. Add the following line to the .bashrc file:
 ```bash
 export LD_LIBRARY_PATH=/home/adeye/ssdcaffe/build/lib:$LD_LIBRARY_PATH
 ```
 
-Once compiled, run from the terminal, or launch from RunTimeManager:
 
-```bash
-roslaunch vision_ssd_detect vision_ssd_detect network_definition_file:=/PATH/TO/deploy.prototxt pretrained_model_file:=/PATH/TO/model.caffemodel
-```
-Remember to modify the launch file located inside
-`AUTOWARE_BASEDIR/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/launch/vision_ssd_detect.launch`
-and point the network and pre-trained models to your paths.
 
 Source: http://caffe.berkeleyvision.org/installation.html#compilation
 
@@ -50,14 +52,7 @@ Open the file `$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/deploy.prototxt`
 
 Source: https://github.com/autowarefoundation/autoware/blob/master/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/README.md
 
-### Modifications
-Comment out `-gencode arch=compute_20,code=sm_20 \` in Makefile.config.
-_NOTE: Removing the next line containing "...compute_20..." may also be necessary._
 
-```bash
-sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
-sudo apt-get install libgflags-dev libgoogle-glog-dev liblmdb-dev
-```
 
 ### Make: protoc issue:
 Problem:
@@ -169,7 +164,19 @@ https://github.com/autowarefoundation/autoware/issues/1020
 
 
 
-## Launch file params
+## Autoware details
+
+#### Run the node
+Once compiled, run from the terminal, or launch from RunTimeManager:
+
+```bash
+roslaunch vision_ssd_detect vision_ssd_detect network_definition_file:=/PATH/TO/deploy.prototxt pretrained_model_file:=/PATH/TO/model.caffemodel
+```
+Remember to modify the launch file located inside
+`AUTOWARE_BASEDIR/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/launch/vision_ssd_detect.launch`
+and point the network and pre-trained models to your paths.
+
+#### Launch file params
 
 |Parameter| Type| Description|Default|
 ----------|-----|--------|---|
