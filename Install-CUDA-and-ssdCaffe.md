@@ -11,24 +11,24 @@ Disable Nouveau (default graphic driver on Ubuntu)
    ```
    Save it (`sudo` privilege may be required).
 
-2. Execute `$sudo update-initramfs -u` and reboot system.
+2. Execute `sudo update-initramfs -u` and reboot system.
 
 
 Install NVIDIA GPU Driver
 -------------------------
-(You can download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Download/index.aspx>)
+Download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Download/index.aspx>
 
-1. If graphical login-screen appears, press `[Alt] + [Ctrl] + [F1]` and login by virtual console (CUI environment).
+1. If graphical login-screen appears, press `[Alt] + [Ctrl] + [F1]` and login in the tty.
 
-2. Execute `$sudo service lightdm stop` to kill X server temporarily.
+2. Run `sudo service lightdm stop` to kill X server temporarily.
 
-3. Remove all nvidia packages: `$sudo apt-get remove --purge nvidia*`.
+3. Remove all nvidia packages: `sudo apt-get remove --purge nvidia*`.
 
-4. Execute `$sudo sh NVIDIA-*.run`  or `$sudo sh NVIDIA-*.run --no-opengl-files` (on laptops that have both integrated graphic card and NVIDIA-GPU).
+4. Run `sudo sh NVIDIA-*.run`  or `$sudo sh NVIDIA-*.run --no-opengl-files` (on laptops that have both integrated graphic card and NVIDIA-GPU).
 
     _NOTE:_
     **DO NOT run the NVIDIA configuration for X windowing system at the end of the installation of the GPU driver on laptop**,
-    since your integrated graphic card will be used to display the desktop.
+    since the integrated graphic card will be used to display the desktop.
     The NVIDIA card will run whenever needed automatically.
 
 5. Reboot system
@@ -36,25 +36,25 @@ Install NVIDIA GPU Driver
 
 Install CUDA
 ------------
-(You can download the CUDA installer later (.run file) from <https://developer.nvidia.com/cuda-downloads>. Take a version <= 10.0 to avoid issues with autoware)
+Download a CUDA installer (.run file) from <https://developer.nvidia.com/cuda-downloads> with a version <= 10.0 to avoid issues with autoware.
 
-1. Execute `$sudo sh cuda_***.run`
-   You don't have to install GPU driver contained in CUDA installer as you have already installed the latest one in the previous section.
+1. Run `sudo sh cuda_***.run`
+   Do not install GPU driver contained in CUDA installer since you have already installed the latest one in the previous section.
 
-2. Once the installation completes, export PATH and LD_LIBRARY_PATH according to the installer message.
+2. Once the installation completes, export `PATH` and `LD_LIBRARY_PATH` according to the installer message.
    EX.
-   open `~/.bashrc` with your favorite text editor and add these two lines:
+   open `~/.bashrc` and add these two lines:
    ```bash
    export PATH=/usr/local/cuda/bin:$PATH
    export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
    ```
 
-Some additional packages may be required in order to fully compile CUDA samples:
-`$sudo apt-get install freeglut3-dev build-essential libx11-dev libxmu-dev libxi-dev libgl1-mesa-glx libgl1-mesa-dev`
+Some additional packages may be required in order to compile the CUDA samples:
+`sudo apt-get install freeglut3-dev build-essential libx11-dev libxmu-dev libxi-dev libgl1-mesa-glx libgl1-mesa-dev`
 
 If you receive a compiler error such as `/usr/bin/ld: cannot find -lGL`, this command may resolve it:
 ```bash
-$sudo ln -s /usr/lib/libGL.so.1 /usr/lib/libGL.so
+sudo ln -s /usr/lib/libGL.so.1 /usr/lib/libGL.so
 ```
 
 Source: https://github.com/autowarefoundation/autoware/wiki/NVIDIA-Driver
