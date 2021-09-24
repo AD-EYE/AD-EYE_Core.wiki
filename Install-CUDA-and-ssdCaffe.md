@@ -81,7 +81,7 @@ Install SSDCAFE
 
 
 2. Clone the SSD Caffe fork in your home directory (CMake files will be looking for it there).
-```
+```bash
 git clone -b ssd https://github.com/weiliu89/caffe.git ssdcaffe
 cd ssdcaffe
 git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
@@ -90,19 +90,19 @@ git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
 3. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
 
 4. Compile Caffe:
-```
+```bash
 make && make distribute
 ```
 
 5. Add the following line to the .bashrc file:
-```
+```bash
 export LD_LIBRARY_PATH=/home/adeye/ssdcaffe/build/lib:$LD_LIBRARY_PATH
 ```
 
 Once compiled, run from the terminal, or launch from RunTimeManager:
 
-```
-% roslaunch vision_ssd_detect vision_ssd_detect network_definition_file:=/PATH/TO/deploy.prototxt pretrained_model_file:=/PATH/TO/model.caffemodel
+```bash
+roslaunch vision_ssd_detect vision_ssd_detect network_definition_file:=/PATH/TO/deploy.prototxt pretrained_model_file:=/PATH/TO/model.caffemodel
 ```
 Remember to modify the launch file located inside
 `AUTOWARE_BASEDIR/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/launch/vision_ssd_detect.launch`
@@ -167,13 +167,13 @@ Your machine may report the following error when compiling Caffe even though `li
 This is because of change of default path and name of `hdf5` head files and libraries in Ubuntu 15.10. To solve this problem, we can simply modify `Makefile` files.
 
 Append `/usr/include/hdf5/serial/` to `INCLUDE_DIRS` at line 92 in `Makefile.config`.
-```
+```patch
 --- INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include
 +++ INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include /usr/include/hdf5/serial/
 ```
 
 Modify `hdf5_hl` and `hdf5` to `hdf5_serial_hl` and `hdf5_serial` at line 181 in `Makefile`
-```
+```patch
 --- LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_hl hdf5
 +++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial
 ```
@@ -183,7 +183,7 @@ Source: https://gist.github.com/wangruohui/679b05fcd1466bb0937f#fix-hdf5-naming-
 ### Fix "undefined reference to boost:: ..."
 
 Just add `boost_regex` to the `LIBRARY` line (line 181) in `Makefile`.
-```
+```patch
 --- LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial
 +++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial
 ```
@@ -211,7 +211,7 @@ Which can be fixed by adding `opencv_imgcodecs` to the _LIBRARIES_
 ### Fix "numpy/arrayobject.h: No such file or directory"
 
 Add to `Makefile.config` the path where numpy is installed line 64. In my case, I had to do the following change:
-```
+```patch
 --- PYTHON_INCLUDE := /usr/include/python2.7 \
 		/usr/lib/python2.7/dist-packages/numpy/core/include \
 +++ PYTHON_INCLUDE := /usr/include/python2.7 \
@@ -229,7 +229,7 @@ In some cases, the library `libcaffe.so.1.0.0-rc3` is not found at execution tim
 
 In the bashrc file, in addition to the CUDA path in the LD_LIBRARY_PATH variable, add the path to the file `libcaffe.so.1.0.0-rc3` and separate the two paths with a colon. For me, it was:
 
-```
+```bash
 export LD_LIBRARY_PATH=/usr/local/cuda/lib64:/home/adeye/ssdcaffe/build/lib:$LD_LIBRARY_PATH
 ```
 
