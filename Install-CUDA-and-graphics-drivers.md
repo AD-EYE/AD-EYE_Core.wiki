@@ -130,15 +130,17 @@ Check the CUDA Toolkit version:
 Verify the ability to compile cuda samples:
 
 ```bash
-        cd ~/
-        apt-get install cuda-samples-10-0 -y #if not installed
-        cd /usr/local/cuda-10.0/samples
-        make
+cd ~/
+apt-get install cuda-samples-10-0 -y #if not installed
+cd /usr/local/cuda-10.0/samples
+make
 ```
 
 Run CUDA GPU jobs by executing the ``deviceQuery`` program:
 
-
+<details>
+  <summary>Click to see the command and the expected result</summary>
+  
     $ '/usr/local/cuda-10.0/samples/bin/x86_64/linux/release/deviceQuery' 
          /usr/local/cuda-10.0/samples/bin/x86_64/linux/release/deviceQuery Starting...
 
@@ -184,6 +186,7 @@ Run CUDA GPU jobs by executing the ``deviceQuery`` program:
 
          deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 10.2, CUDA Runtime Version = 10.0, NumDevs = 1
          Result = PASS
+</details>
 
 
 
