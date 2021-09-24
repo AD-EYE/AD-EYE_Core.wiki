@@ -28,4 +28,4 @@ http://wiki.ros.org/kinetic/Installation/Ubuntu
 
 
 ***
-##### Next step: [Install CUDA and ssdCaffe](Install-CUDA-and-ssdCaffe)<br/>Back to the overview: [Installation](Installation)
+##### Next step: [Install CUDA and graphics drivers](Install-CUDA-and-graphics-drivers) <br/>Back to the overview: [Installation](Installation)
