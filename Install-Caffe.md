@@ -167,6 +167,10 @@ https://github.com/autowarefoundation/autoware/issues/1020
 ## Autoware details
 
 #### Run the node
+
+
+<details>
+  <summary>Click to expand</summary>
 Once compiled, run from the terminal, or launch from RunTimeManager:
 
 ```bash
@@ -175,8 +179,12 @@ roslaunch vision_ssd_detect vision_ssd_detect network_definition_file:=/PATH/TO/
 Remember to modify the launch file located inside
 `AUTOWARE_BASEDIR/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/launch/vision_ssd_detect.launch`
 and point the network and pre-trained models to your paths.
+</details>
 
 #### Launch file params
+
+<details>
+  <summary>Click to expand</summary>
 
 |Parameter| Type| Description|Default|
 ----------|-----|--------|---|
@@ -187,7 +195,7 @@ and point the network and pre-trained models to your paths.
 |`pretrained_model_file`|*String*|Path to the pcaffemodel file|`$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/VGG_VOC0712_SSD_512x512_iter_120000.caffemodel`|
 |`camera_id`|*String*|Camera ID to subscribe, i.e. `camera0`|`/`|
 |`image_src`|*String*|Name of the image topic that should be subscribe to|`/image_raw`|
-
+</details>
 
 ***
 ##### Next step: [Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)  <br/>Back to the overview: [Installation](Installation)
