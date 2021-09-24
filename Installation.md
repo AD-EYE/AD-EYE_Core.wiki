@@ -13,6 +13,7 @@ ___
 * [Configure PC name and user](Configure-PC-name-and-user-account)  
 * [Install ROS Kinetic](Install-ROS-Kinetic)  
 * [Install CUDA and graphics drivers](Install-CUDA-and-graphics-drivers)  
+* [Install Caffe](Install-Caffe)
 * [Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)  
 * [Install VectorMapper](Install-VectorMapper)
 
