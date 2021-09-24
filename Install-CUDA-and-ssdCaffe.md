@@ -316,11 +316,12 @@ Check the CUDA Toolkit version:
 
 Verify the ability to compile cuda samples:
 
+```bash
         cd ~/
         apt-get install cuda-samples-10-0 -y #if not installed
         cd /usr/local/cuda-10.0/samples
         make
-
+```
 
 Run CUDA GPU jobs by executing the ``deviceQuery`` program:
 
