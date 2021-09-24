@@ -113,13 +113,13 @@ and point the network and pre-trained models to your paths.
 
 |Parameter| Type| Description|Default|
 ----------|-----|--------|---|
-|`use_gpu`|*Bool* |Whether to use or not GPU acceleration.|`true`|
+|`use_gpu`|*Bool* |Whether to use GPU acceleration.|`true`|
 |`gpu_device_id`|*Integer*|ID of the GPU to be used.|`0`|
 |`score_threshold`|*Double*|Value between 0 and 1. Defines the minimum score value to filter detections.|`0.5`|
-|`network_definition_file`|*String*|Path to the prototxt file .|`$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/deploy.prototxt`|
-|`pretrained_model_file`|*String*|Path to the prototxt file .|`$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/VGG_VOC0712_SSD_512x512_iter_120000.caffemodel`|
+|`network_definition_file`|*String*|Path to the prototxt file|`$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/deploy.prototxt`|
+|`pretrained_model_file`|*String*|Path to the pcaffemodel file|`$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/VGG_VOC0712_SSD_512x512_iter_120000.caffemodel`|
 |`camera_id`|*String*|Camera ID to subscribe, i.e. `camera0`|`/`|
-|`image_src`|*String*|Name of the image topic to subscribe to|`/image_raw`|
+|`image_src`|*String*|Name of the image topic that should be subscribe to|`/image_raw`|
 
 Source: http://caffe.berkeleyvision.org/installation.html#compilation
 
