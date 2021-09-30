@@ -9,6 +9,8 @@ Hercules (https://github.com/src-d/hercules#installation) is a tool that allows 
 ./hercules --granularity=1 --burndown --languages="python" /home/adeye/adeye_temp/AD-EYE_Core |  labours -m burndown-project
 ```
 
+The language can be replace by `c++` or by `matlab`.
+
 ##### Analysing and saving the results
 ```
 ./hercules --granularity=1 --burndown --languages="python" --pb /home/adeye/adeye_temp/AD-EYE_Core >  analysis_results.pb
