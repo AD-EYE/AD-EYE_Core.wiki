@@ -8,7 +8,7 @@ In order to have a coherent codebase despite a large number of people working on
 | C++ | http://wiki.ros.org/CppStyleGuide |
 | Python | follow C++ conventions: http://wiki.ros.org/CppStyleGuide |
 | Javascript | http://wiki.ros.org/JavaScriptStyleGuide |
-| Matlab | https://www.ee.columbia.edu/~marios/matlab/MatlabStyle1p5.pdf |
+| Matlab | https://www.ee.columbia.edu/~marios/matlab/MatlabStyle1p5.pdf (for functions use camelCase)|
 
 
 Naming checklist:
