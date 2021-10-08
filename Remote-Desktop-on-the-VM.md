@@ -105,9 +105,10 @@ The `.service` and `.timer` files need to be placed in `/etc/systemd/system/` an
 
 ```
 sudo systemctl enable load_iptables_rules.timer
+sudo systemctl enable load_iptables_rules.service
 ```
 
-This command makes the system start the timer service on startup. Once the timmer triggers, it calls `load_iptables_rules.service` which in turn loads the iptables rules.
+This command makes the system start the timer and the service service on startup. Once the timmer triggers, it calls `load_iptables_rules.service` which in turn loads the iptables rules.
 
 The iptables rules need to be placed at `/etc/iptables/rules.v4`. This can be done with the following command:
 
