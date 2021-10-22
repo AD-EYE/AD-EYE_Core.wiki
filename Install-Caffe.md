@@ -16,16 +16,27 @@ cd ssdcaffe
 git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
 ```
 
-3. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
+3. Delete out `-gencode arch=compute_20,code=sm_20 \` and `-gencode arch=compute_20,code=sm_21 \` in Makefile.config and do the following modifications:
+Append `/usr/include/hdf5/serial/` to `INCLUDE_DIRS` at line 92 in `Makefile.config`.
+```patch
+--- INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include
++++ INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include /usr/include/hdf5/serial/
+```
 
-4. Comment out `-gencode arch=compute_20,code=sm_20 \` in Makefile.config.
-_NOTE: Removing the next line containing "...compute_20..." may also be necessary._
-Run the following commands:
+Modify `hdf5_hl` and `hdf5` to `hdf5_serial_hl` and `hdf5_serial` at line 181 in `Makefile`
+```patch
+--- LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_hl hdf5
++++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial
+```
+
+Finally, run the following commands:
 
 ```bash
 sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
 sudo apt-get install libgflags-dev libgoogle-glog-dev liblmdb-dev
 ``` 
+
+4. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
 
 5. Compile Caffe:
 ```bash
