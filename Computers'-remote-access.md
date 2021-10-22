@@ -35,14 +35,6 @@ When committing on the computer make sure to have updated the git config with yo
 #### Windows remote desktop
 To connect to the computer using remote desktop protocol you must be on KTH network. If working remotely, you need to use KTH VPN (https://www.lan.kth.se/vpn/) to access KTH network and then use remote desktop (RDP connections from outside of the network are blocked).
 
-##### Issue with the connection
-
-When the computer has been rebooted the port forwarding might not work anymore for the RDP connection to the Windows VM. In that case use the following commands:
-```
-sudo su
-iptables-restore < /etc/iptables/rules.v4
-exit
-```
 
 ## Known issues
 Sometimes, the connection to the virtual machine is not possible. In that case, try to restart it using the Ubuntu host. If after reboot the connection is still impossible, contact Maxime.
