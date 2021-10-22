@@ -39,7 +39,7 @@ Get all the Autoware repositories
 
 ##### Install dependencies using rosdep
 
-    rosdep update
+    rosdep update --rosdistro=kinetic
     rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 
 ##### Compile the workspace
