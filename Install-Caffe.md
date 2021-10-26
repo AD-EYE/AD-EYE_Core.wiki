@@ -16,7 +16,7 @@ cd ssdcaffe
 git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
 ```
 
-3. Delete out `-gencode arch=compute_20,code=sm_20 \` and `-gencode arch=compute_20,code=sm_21 \` in Makefile.config and add `-gencode arch=compute_75,code=sm_75 \` if using a RTX 2080 (the codes can be found [here](https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/)).
+3. Delete out `-gencode arch=compute_20,code=sm_20 \` and `-gencode arch=compute_20,code=sm_21 \` in Makefile.config and add `-gencode arch=compute_75,code=sm_75 \` if using a RTX 2080 (the codes matching different GPU achitectures can be found [here](https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/)).
 Append `/usr/include/hdf5/serial/` to `INCLUDE_DIRS` at line 92 in `Makefile.config`.
 ```patch
 --- INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include
