@@ -43,7 +43,7 @@ sudo apt-get install libgflags-dev libgoogle-glog-dev liblmdb-dev
 make && make distribute
 ```
 
-6. Add the following line to the .bashrc file:
+6. Add the following line to the `~/.bashrc` file:
 ```bash
 export LD_LIBRARY_PATH=/home/adeye/ssdcaffe/build/lib:$LD_LIBRARY_PATH
 ```
