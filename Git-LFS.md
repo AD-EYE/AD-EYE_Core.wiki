@@ -7,8 +7,8 @@ Git LFS keeps track of the files mentioned in the `.gitattributes` file.
 ### Setting up and using Git LFS
 
 #### For Ubuntu & Windows: 
-1. Download the Git LFS command line extension [here](https://git-lfs.github.com/).
-2. `git lfs install
+1. Download and install the Git LFS command line extension from [here](https://git-lfs.github.com/)
+2. Then use the command `git lfs install`
 
 #### Continue following steps if using Windows:
 3. If any file needs to be added use `git lfs track "W10_KTH_overhaul.zip"` with the file that LFS will manage
