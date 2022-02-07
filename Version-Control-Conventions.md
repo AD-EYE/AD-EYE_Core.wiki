@@ -44,7 +44,7 @@ The Friday `intern_dev`-`dev` pull request is high priority and all people that 
 
 ## Branch Naming conventions
 
-A branch's name should never contain the name of its creator, but should explicitly refers to the work they're used for. You should use the following convention :
+A branch's name should never contain the name of its creator, but should explicitly refers to the work they're used for. You should use the following convention:
 
 - `feature/...` indicates the new feature you're working on
 
@@ -52,8 +52,14 @@ A branch's name should never contain the name of its creator, but should explici
 
 - `refactor/...` indicates what you're modifying
 
-A commit name should be explicit, and never exceed a sentence.
+The name of the branch itself must describe the feature well and follow the snakecase convention. More on [this article](https://deepsource.io/blog/git-branch-naming-conventions/). 
+A few examples are listed below:
+- Let's say you are working on a branch where you plan to add a panel that represents the linear velocity of the car. Then, a good branch name is `linear_velocity_pannel`
+- Imagine you want to debug a detection module to classifying objects from camera images. A branch name for this case could be `camera_object_detector`
 
+You can see that the the titles are short, but descriptive. Each word is separated with an underscore `_` and all written in lowercase.     
+
+A commit name should be explicit, and never exceed a sentence.
 
 ## Branch protection
 - Pushes to the master and dev branch are disabled.  
