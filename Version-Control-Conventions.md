@@ -15,7 +15,7 @@
 
 Before doing the pull request make sure that the feature you have implemented is functional and that it does not interfere with the platform (it does not break existing features). `W01_Base_Map` should always be functional and all the launch files should point to that map when creating the pull request.
 
-During the pull request creation use the [**pull request template**](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/dev/PULL_REQUEST_TEMPLATE.md).
+During the pull request creation use the [**pull request template**](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/dev/PULL_REQUEST_TEMPLATE.md) and fill it in (leave the review part to the reviewer).
 
 After the pull request is created, you will be able to see a diff between both branches. Check all the modified files and make sure that there is no unintended modification. If there is close the pull request and explain why as a comment.
 
