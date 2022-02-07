@@ -52,12 +52,12 @@ A branch's name should **never contain the name of its creator**, but should exp
 
 - `refactor/...` indicates what you're modifying
 
-The name of the branch itself must describe the feature well and follow the **snakecase convention**. 
+The name of the branch itself must describe the feature well and follow the **snakecase convention** (words separated by underscores, `_`, all written in lowercase). 
 A few examples are listed below:
 - Let's say you are working on a branch where you implement a new functionality for the GUI: to add a panel that represents the linear velocity of the car. Then, a good branch name is `feature/linear_velocity_pannel`
 - Imagine you want to fix a bug in the detection module classifying objects from camera images. A branch name for this case could be `bugfix/camera_object_detector`
 
-You can see that the the titles are short, but descriptive. Each word is separated with an underscore `_` and all written in lowercase.     
+The titles are short, but descriptive.     
 
 A commit name should be explicit, and never exceed a sentence.
 
