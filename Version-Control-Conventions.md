@@ -17,15 +17,15 @@ Before doing the pull request make sure that the feature you have implemented is
 
 During the pull request creation use the [**pull request template**](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/dev/PULL_REQUEST_TEMPLATE.md) and fill it in (leave the review part to the reviewer).
 
-After the pull request is created, you will be able to see a diff between both branches. Check all the modified files and make sure that there is no unintended modification. If there is close the pull request and explain why as a comment.
+After the pull request is created, you will be able to see a diff between both branches. Check all the modified files and make sure that there is no unintended modification.
 
 #### Pull requests review
 
 All the pull requests should contain the [**pull request template**](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/dev/PULL_REQUEST_TEMPLATE.md).
 This template contains a list of things to be checked by the reviewer during the review process.
 
-Some modifications might be required. In that case the reviewer can request changes.
-Once everything the reviewer has gone through the full review checklist and does not have any changes to request, they can approve the pull request and merge it.
+Some modifications might be required. In that case, the reviewer can request changes.
+Once the reviewer has gone through the full review checklist and does not have any changes to request, they can approve the pull request and merge it.
 
 
 #### Weekly process
