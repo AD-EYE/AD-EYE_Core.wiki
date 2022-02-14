@@ -11,7 +11,7 @@
 | Error generating vector map |   | [6](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-6-Error-while-trying-to-generate-the-vector-map)|     | [6](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-6-Error-while-trying-to-generate-the-vector-map)|   |  |
 MATLAB doesn't open from PreScan | | [7](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-7-matlab-doesnt-open-from-prescan)  | | | |  |
 | Error generating pointcloud map | [9](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-9-Error-while-trying-to-generate-the-pointcloud-map) |  |  |  |  |  |
-| Issue with pip
+| Issue with pip | [10](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-10:-Issue-with-pip,-the-pip-version-is-too-recent) |  |  |  |  |  |
 
 
 ## Bug 1: ROS has the wrong map loaded because another Roscore is running with old parameters
@@ -202,9 +202,34 @@ The `Pointcloud_Files` folder does not exists in your simulation world folder.
 
 Create a folder named `Pointcloud_Files` with the same path as the `mapping` folder to generate the pcd files.
 
+
+
+
+## Bug 10: Issue with pip, the pip version is too recent
+
+> What are the symptoms ?
+
+You get an error while trying to use pip.
+
+> How to know if I have this specific issue?
+
+You get the same error as shown on this picture:
+<p align="center">
+<img src="https://gits-15.sys.kth.se/buhot/Documents/blob/master/pip_issue.png" width="600">
+</p>
+
+> How do I fix it?
+
+Pip latest version uses "f-strings" which is only supported  in python 3.6 and above. 
+To fix it, you can download pip [here](https://bootstrap.pypa.io/pip/) for the version of python you are using. The setup script should be ran with `python get-pip.py` for Python 2 or `python3 get-pip.py` for Python 3. It will install pip and the problem should be solved.
+
+
+
+
+
+
+
 ***
-
-
 
 ## One Page Wiki
 
