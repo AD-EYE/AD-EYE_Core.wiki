@@ -191,7 +191,7 @@ On Matlab, you have to go in the folder of the simulink file you are about to ru
 While running the mapping experiment, Simulink prints the following error stating that the pcd file cannot be opened:
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/buhot/Documents/blob/master/Simulink_issue.png" width="600">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/Simulink_issue.png" width="600">
 </p>
 
 > How to know if I have this specific issue?
