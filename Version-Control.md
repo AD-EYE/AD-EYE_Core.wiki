@@ -7,7 +7,7 @@ Be careful when copying the token as it can cause an error with line endings. It
 ## Pages regarding Git
 
 * [Git commands](Git-Commands)  
-* [Git project conventions](Version-Control-Conventions)  
+* [Git project process](Version-Control-Process)  
 * [Git LFS setup and usage](Git-LFS)  
 * [Merging conflicting files in Simulink](Simulink-Merge-Conflicts)  
 
