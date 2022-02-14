@@ -7,7 +7,7 @@
 1. `git checkout intern_dev` switches to intern_dev branch 
 2. `git pull` updates the local intern_dev branch 
 3. `git checkout -b <new-branch-name>` creates a new branch   
-4. Work on the branch and push branch upstream when ready regularly
+4. Work on the branch (`git add` and `git commit`) and push branch upstream when ready regularly
 5. Once the work is finished and tested, create a pull request for the branch to be merged into `intern_dev`
 
 
