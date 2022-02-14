@@ -23,33 +23,50 @@ To generate documentation for the code the comments should follow the guidelines
 ## Folder conventions
 
 ### Experiments folders
-For experiments everything should be in `AD-EYE_Core/AD-EYE/Experiments` as in the following example.
-The two important points are the **folder naming and structure** and the **Prescan experiment names**.
+For experiments everything should be in `AD-EYE_Core/AD-EYE/Experiments` as the following example showing what files are on Git.
+The two important points are:
+- the **folder naming and structure** 
+- the **Prescan experiment names**.
 
 ```bash
-W01_Base_Map
+AD-EYE_Core/AD-EYE/Experiments/W01_Base_World
 ├── Mapping
-│   ├── W01_Base_Map_cs_hws.mat
-│   ├── W01_Base_Map_cs.slx
-│   ├── W01_Base_Map_cs.slxc
-│   └── W01_Base_Map.pex
+│   ├── Resources
+│   │   └── LightMap
+│   │       ├── GeneralLight.exr
+│   │       └── GeneralLight.png
+│   ├── W01_Base_World_cs_hws.mat
+│   ├── W01_Base_World_cs.slx
+│   └── W01_Base_World.pex
+├── OpenSCENARIO
+│   ├── Resources
+│   │   └── LightMap
+│   │       ├── GeneralLight.exr
+│   │       └── GeneralLight.png
+│   ├── W01_Base_World_cs_hws.mat
+│   ├── W01_Base_World_cs.slx
+│   └── W01_Base_World.pex
 ├── Pointcloud_Files
-│   ├── pcd10220632.pcd
-│   ├── pcd10225742.pcd
+│   ├── pcd10220632.pcd
+│   ├── pcd10225742.pcd
+│   ├── ...
 ├── Simulation
-│   ├── W01_Base_Map_cs_hws.mat
-│   ├── W01_Base_Map_cs.slx
-│   ├── W01_Base_Map_cs.slxc
-│   └── W01_Base_Map.pex
+│   ├── Resources
+│   │   └── LightMap
+│   │       ├── GeneralLight.exr
+│   │       └── GeneralLight.png
+│   ├── W01_Base_World_cs_hws.mat
+│   ├── W01_Base_World_cs.slx
+│   └── W01_Base_World.pex
 └── Vector_Map_Files
-    ├── dtlane.csv
-    ├── lane.csv
-    ├── line.csv
-    ├── node.csv
-    ├── point.csv
-    ├── roadedge.csv
-    ├── signaldata.csv
-    ├── stopline.csv
-    ├── vector.csv
-    └── whiteline.csv
+    ├── dtlane.csv
+    ├── lane.csv
+    ├── line.csv
+    ├── node.csv
+    ├── point.csv
+    ├── roadedge.csv
+    ├── signaldata.csv
+    ├── stopline.csv
+    ├── vector.csv
+    └── whiteline.csv
 ```
