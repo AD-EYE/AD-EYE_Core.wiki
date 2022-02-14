@@ -215,7 +215,7 @@ You get an error while trying to use pip.
 
 You get the same error as shown on this picture:
 <p align="center">
-<img src="https://gits-15.sys.kth.se/buhot/Documents/blob/master/pip_issue.png" width="600">
+<img src="https://gits-15.sys.kth.se/buhot/Documents/blob/master/Known-bugs-and-possible-workarounds/pip_issue.png" width="600">
 </p>
 
 > How do I fix it?
