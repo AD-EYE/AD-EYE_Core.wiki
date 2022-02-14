@@ -42,7 +42,7 @@ To get the quaternions, check the following [website](https://quaternions.online
 
 Select a new car from the left side (Library Elements) and Place it on the Build Aera.
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_To_Add_a_Car.png" width="500">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_To_Add_a_Car.png" width="200">
 </p>
 
 
@@ -52,7 +52,7 @@ Select a new car from the left side (Library Elements) and Place it on the Build
 Select Inherited Path Definition.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_Select_Inherited_Path_Definition.png" width="500">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_Select_Inherited_Path_Definition.png" width="200">
 </p>
 
 Draw the path manually on road.
