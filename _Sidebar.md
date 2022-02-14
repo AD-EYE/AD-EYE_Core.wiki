@@ -5,7 +5,7 @@
 * [Computers' remote access](Computers'-remote-access)  
 * [Software](Software)  
 * [Conventions](Conventions)  
-* [Version control conventions](Version-Control)  
+* [Version control](Version-Control)  
 * [Code Documentation](Code-Documentation) 
 * [Installation](Installation)
 
