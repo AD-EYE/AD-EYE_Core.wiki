@@ -1,4 +1,4 @@
-## Visual Studio Code
+## IDE: Visual Studio Code
 
 The IDE recommended is VSCode and can be downloaded [here](https://code.visualstudio.com/download).
 
@@ -25,7 +25,7 @@ After installing the ROS extension, go to the setting and set the distribution t
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Tools-Setup/ros_distro.jpg" width="650">
 
 
-## clang-format
+## C++ formatter: clang-format
 
 clang-format should be installed using the following command:
 
