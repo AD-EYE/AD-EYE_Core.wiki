@@ -22,6 +22,7 @@ https://marketplace.visualstudio.com/items?itemName=ms-iot.vscode-ros
 
 After installing the ROS extension, go to the setting and set the distribution to `kinetic`.
 
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Tools-Setup/ros_distro.jpg" width="650">
 
 
 ## clang-format
@@ -43,10 +44,13 @@ After that, every time the command `git commit` is ran, the terminal should disp
 
 ### Setting up VSCode to use clang-format
 
-The setting in VSCode should be set as on the following picture.
+The setting in VSCode should be set as on the following picture:
+
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Tools-Setup/clang_settings.jpg" width="650">
 
 The code can then be automatically formatted using `ctrl + shift + i`.
 
 If VSCode ask which formatter should be use, choose C/C++ as shown in the following picture:
 
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Tools-Setup/default_formatter.jpg" width="650">
 
