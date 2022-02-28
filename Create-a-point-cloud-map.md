@@ -23,7 +23,7 @@ The following windows should appear and the World position mode can be selected 
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/world_position.png" width="600">
 </p>
 
-Click `ok` and make sure that in the property editor on the right side the field `Angles` is set to False as in the following picture.
+Click `ok` and make sure that in the property editor on the right side the field `Angles` is set to **False** (see below). 
 
 <p align="center">
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/property_editor.png" width="300">
