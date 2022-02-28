@@ -10,6 +10,7 @@ Be careful when copying the token as it can cause an error with line endings. It
 * [Git project process](Version-Control-Process)  
 * [Git LFS setup and usage](Git-LFS)  
 * [Merging conflicting files in Simulink](Simulink-Merge-Conflicts)  
+* [Redoing git history](Git-redoing-history-in-a-non-destructive-way)
 
 
 
