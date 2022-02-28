@@ -1,4 +1,4 @@
-Sometimes one needs to redo the history of the branch without changing the history in Github (i.e., changing the commits messages already in the server). Note that you should never amend the commits in Github, as the purpose of the repository is to keep the history intact. 
+Sometimes one needs to redo the history of the branch without changing the history already in Github (i.e., changing the commits messages already in the server). Note that **you should never amend the commits in Github**, as the purpose of the repository is to keep the history intact. 
 
 Below you can find two examples where this situation arises: 
 * Changing between AD-EYE computers requires updating the git credentials, in particular the name and email of the developer. When this does not happen, the branch ends up having git commits with the wrong developer name. 
