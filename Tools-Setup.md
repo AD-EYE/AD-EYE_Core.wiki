@@ -20,7 +20,7 @@ https://marketplace.visualstudio.com/items?itemName=ms-python.python
 
 https://marketplace.visualstudio.com/items?itemName=ms-iot.vscode-ros
 
-After installing the ROS extension, go to the setting and set the distribution to `kinetic`.
+After installing the ROS extension, go to its settings and set the distribution to `kinetic`.
 
 <img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Tools-Setup/ros_distro.jpg" width="650">
 
