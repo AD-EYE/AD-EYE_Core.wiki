@@ -6,12 +6,21 @@ Below you can find two examples where this situation arises:
 
 Therefore, one way to solve this issue is 
 * Go back in history to a previous commit where the issue started using the following command:
+
 `git reset --soft a5bb4a58f213ec4d2783f83e1c321b5387c1845c`
+
 where `a5bb4a58f213ec4d2783f83e1c321b5387c1845c` is the commit ID (that can be checked with the `git log`). 
+
 * Create a new branch from that point in history: 
+
 `git checkout -b <new_branch>`
+
 * Delete any files from the git repository (but not from the computer!): 
+
 `git rm --cached File`
-* Start committing files:
+
+* Start committing desired files and writing new (desired) history:
+
 `git add <just the needed files>`
+
 `git commit`
