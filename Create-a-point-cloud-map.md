@@ -52,5 +52,5 @@ Make sure to set the end of the simulation in Simulink according to the time req
 
 The pcd files will be saved in the experiment directory.
 
-Make sure that the pcd files are not containing only zero. This issue can happen if the property angles of the Pointcloud sensor is set to True in PreScan while the output mode is set to World Position. If that happens change the output mode to Range and back to World position through the oject configuration window (not the property editor!)
+Make sure that the pcd files are not containing only zero. This issue can happen if the property angles of the Pointcloud sensor is set to True in PreScan while the output mode is set to World Position. If that happens change the output mode to Range and back to World position through the object configuration window (not the property editor!).
 
