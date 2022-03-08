@@ -9,7 +9,7 @@ Therefore, one way to solve this issue is
 
 `git reset --soft a5bb4a58f213ec4d2783f83e1c321b5387c1845c`
 
-where `a5bb4a58f213ec4d2783f83e1c321b5387c1845c` is the commit ID (that can be checked with the `git log`). 
+where `a5bb4a58f213ec4d2783f83e1c321b5387c1845c` is the commit_ID (that can be checked with the `git log`). 
 
 * Create a new branch from that point in history: 
 
