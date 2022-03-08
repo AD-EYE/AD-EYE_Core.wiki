@@ -14,5 +14,5 @@ In between the high and low threshold, the state remains the same as the previou
 ### Class Diagram
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Fault-Monitors/faultmonitors.drawio.png" width="650">
+<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Fault-Monitors/faultmonitors.drawio.png" width="850">
 </p>
