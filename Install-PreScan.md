@@ -20,7 +20,7 @@ The scenario extraction should be unticked.
 
 ![](https://gits-15.sys.kth.se/melissac/Picture/blob/master/Untick%20extraction.PNG)
 
-License string: 26000@licensa.iip.kth.se
+License string: 28000@licensb.iip.kth.se
 
 ![](https://gits-15.sys.kth.se/melissac/Picture/blob/master/License%20string.PNG)
 
