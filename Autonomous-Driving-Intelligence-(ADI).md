@@ -23,7 +23,7 @@ A deeper description of the **detection** stack can be found [here](Detection).
 
 The safety channel was entirely developed at KTH. Its role is to monitor the nominal channel and to make sure it stays within its operational envelope.
 
-It has a basic perception stack that uses a euclidean clustering node on the Lidar's data and adds the hull of of the detected clusters to a layer of the gridmap. This gridmap is then flattened and used by the safe stop motion planner (SSMP).
+It has a basic perception stack that uses a euclidean clustering node on the Lidar's data and adds the hull of of the detected clusters to a layer of the gridmap. The safety supervisor uses [fault monitors](Fault-monitors) to monitor different types of faults. This gridmap is then flattened and used by the safe stop motion planner (SSMP).
 
 
 ## ROS structure and features
