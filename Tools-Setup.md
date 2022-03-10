@@ -37,7 +37,7 @@ The installation can be verified with `clang-format --version`.
 
 ### Setting up the git hook to autoformat on commit
 
-Make sure your version of git is higher than 2.10 (`git --version`). If it is not, update it.
+Make sure your version of git is higher than 2.10 (`git --version`). If it is not, [update it](Update-git-on-Ubuntu).
 
 Then use the following command inside the repository `git config core.hooksPath .githooks`.
 After that, every time the command `git commit` is ran, the terminal should display *Pre-commit hook: formatting using clang-format*.
