@@ -1,4 +1,4 @@
-The four installation files are in the box folder: https://kth.app.box.com/folder/53896402743. They must be placed on the desktop and the .exe one should be ran.
+The four installation files are in the box folder: https://kth.app.box.com/folder/53896402743. They need to be extracted and the .exe one should be ran.
 
 The user defined library folder directory should be set to `AD_EYE_Core\Prescan_models`.
 
