@@ -42,6 +42,8 @@ Get all the Autoware repositories
     rosdep update --rosdistro=kinetic
     rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 
+NOTE: If one gets issues rosdep, due to an outdated version of rospkg, an update can be made using pip `pip install rospkg==required_version`
+
 ##### Compile the workspace
 
 The compilation must be done in `AD-EYE_Core/autoware.ai`.
