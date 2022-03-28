@@ -2,7 +2,6 @@
 * [Home Page](home)
 
 ## Info
-* [Computers' remote access](Computers'-remote-access)  
 * [Software](Software)  
 * [Conventions](Conventions)  
 * [Version control (git)](Version-Control)  
