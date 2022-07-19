@@ -2,7 +2,7 @@
 
 
 
-**Buidling Blocks:**
+**Building Blocks:**
 1. ROS (middleware)
 2. PreScan
 3. Autoware (nominal channel)
