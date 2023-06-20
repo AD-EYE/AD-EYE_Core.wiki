@@ -15,18 +15,18 @@ Under the actors look for the ego vehicle (Eg: In this case BMW_X5_SUV_1). In th
 The Pointcloud sensors must have their output modes set to **WorldPosition**. To do this right click on the PointCloud sensor and open the object configuration. 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/object_configuration.png" width="400">
+<img src="Images/Create-a-point-cloud-map/object_configuration.png" width="600">
 </p>
 The following windows should appear and the World position mode can be selected in the Basic tab:
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/world_position.png" width="600">
+<img src="Images/Create-a-point-cloud-map/world_position.png" width="800">
 </p>
 
 Click `ok` and make sure that in the property editor on the right side the field `Angles` is set to **False** (see below). 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/property_editor.png" width="300">
+<img src="Images/Create-a-point-cloud-map/property_editor.png" width="400">
 </p>
 
 
@@ -34,7 +34,7 @@ Click `ok` and make sure that in the property editor on the right side the field
 The (ego) vehicle should follow a path along which it will save measurements as exemplified in the following picture:
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/Point_cloud_1.png" width="600">
+<img src="Images/Create-a-point-cloud-map/Point_cloud_1.png" width="800">
 </p>
 
 The path should be cover as much of the map as possible. Overlaps are not an issue but unnecessarily make the point cloud map bigger. The frequency of the simulation and the speed of the ego vehicle should be set so that there is roughly one measurement each 8 meters (the easiest way to do so is to set the speed profile to constant at 8 m/s and the frame rate of the sensors to 1Hz).
@@ -47,7 +47,7 @@ Make sure to set the end of the simulation in Simulink according to the time req
 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Create-a-point-cloud-map/Point_cloud_2.png" width="450">
+<img src="Images/Create-a-point-cloud-map/Point_cloud_2.png" width="650">
 </p>
 
 The pcd files will be saved in the experiment directory.
