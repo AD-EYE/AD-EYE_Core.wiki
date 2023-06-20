@@ -17,6 +17,6 @@ Once cloned, a folder should be created inside `AD-EYE_Core.wiki/Images` with th
 Add your pictures in that folder, add the changes on git, commit and push.The link to the pictures can now be added in the page. Using html allows to set the size of the picture with the following code:
 ```
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Change-Starting-Position-and-Goal/PreScan_changePosition.png" width="500">
+<img src="Images/Change-Starting-Position-and-Goal/PreScan_changePosition.png" width="500">
 </p>
 ```

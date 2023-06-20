@@ -129,7 +129,7 @@ You have created the world in Prescan and are trying to generate the vector map 
 While you are trying to run the command `python3 main.py`, you are getting an error similar to the figure below.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/vector_map_error_message.png" width="650">
+<img src="Images/Known-bugs-and-possible-workarounds/vector_map_error_message.png" width="650">
 </p>
 
 
@@ -171,7 +171,7 @@ On simulink, you can't generate compilation sheet.
 Matlab send you the error as follow on the picture (it can also be in the terminal):
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_error.JPG" width="350">
+<img src="Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_error.JPG" width="350">
 </p>
 
 > How do I fix it?
@@ -180,7 +180,7 @@ On Matlab, you have to go in the folder of the simulink file you are about to ru
 
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_resolution.png" width="650">
+<img src="Images/Known-bugs-and-possible-workarounds/generate_compilation_sheet_resolution.png" width="650">
 </p>
 
 
@@ -191,7 +191,7 @@ On Matlab, you have to go in the folder of the simulink file you are about to ru
 While running the mapping experiment, Simulink prints the following error stating that the pcd file cannot be opened:
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/Simulink_issue.png" width="600">
+<img src="Images/Known-bugs-and-possible-workarounds/Simulink_issue.png" width="600">
 </p>
 
 > How to know if I have this specific issue?
@@ -215,7 +215,7 @@ You get an error while trying to use pip.
 
 You get the same error as shown on this picture:
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Known-bugs-and-possible-workarounds/pip_issue.png" width="600">
+<img src="Images/Known-bugs-and-possible-workarounds/pip_issue.png" width="600">
 </p>
 
 > How do I fix it?

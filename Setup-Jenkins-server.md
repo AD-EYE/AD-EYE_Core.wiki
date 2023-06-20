@@ -29,7 +29,7 @@ Now, to open Jenkins you can browse to http://localhost:8080
 
 ***
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Jenkins_screenshots/Unlock_Jenkins.png" width="700">
+<img src="Images/Jenkins_screenshots/Unlock_Jenkins.png" width="700">
 </p>
 To unlock Jenkins, you should copy and paste the password found with the following command:
 

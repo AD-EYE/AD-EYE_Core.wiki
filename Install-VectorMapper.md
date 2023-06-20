@@ -32,7 +32,7 @@ This will clone the `Pex_Data_Extraction` (vector mapper) repository which is a 
 Run the vector mapper on W01_base_map following the instructions [here.](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Create-a-vector-map)
 If there was no error the folder `AD-EYE_Core/Pex_Data_Extraction/pex2csv/csv` should now contain ten files.
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/vector_mapper_csv_files.png" width="550">
+<img src="Images/vector_mapper_csv_files.png" width="550">
 </p> 
 
 If the folder is not there and the execution of main.py end with an error then the folder needs to be created by hand.

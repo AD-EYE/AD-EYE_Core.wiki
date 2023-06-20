@@ -12,11 +12,11 @@ When the counter reaches a low threshold, what is monitored is considered as non
 In between the high and low threshold, the state remains the same as the previous iteration.
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Fault-Monitors/fault_monitor_counter.png" width="450">
+<img src="Images/Fault-Monitors/fault_monitor_counter.png" width="450">
 </p>
 
 ### Class Diagram
 
 <p align="center">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Fault-Monitors/faultmonitors.drawio.png" width="850">
+<img src="Images/Fault-Monitors/faultmonitors.drawio.png" width="850">
 </p>

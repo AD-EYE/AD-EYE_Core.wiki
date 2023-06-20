@@ -1,7 +1,7 @@
 ## Full frame tree (with NDT matching)
 
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/frame_tree_NDT.png">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/frame_tree_NDT.png" width="1400">
+<a href="Images/Frames-Description/frame_tree_NDT.png">
+<img src="Images/Frames-Description/frame_tree_NDT.png" width="1400">
 </a>
 
 ## Nominal channel frames
@@ -28,8 +28,8 @@ See the picture above for the full frame tree with NDT matching.
 The `fake_localizer` nodes publishes the transform from `map` to `base_link` under the name `ground_truth_localizer`. This node is started in `my_fake_localization.launch`.
 
 The following picture shows the full frame tree using fake localization.
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/frame_tree_fake_localization.png">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/frame_tree_fake_localization.png" width="1400">
+<a href="Images/Frames-Description/frame_tree_fake_localization.png">
+<img src="Images/Frames-Description/frame_tree_fake_localization.png" width="1400">
 </a>
 
 ## Safety channel frames
@@ -41,6 +41,6 @@ The safety channel defines two frames descried in the table below.
 |`SSMP_map`|Global frame used for safety channel grid map.|
 |`SSMP_base_link`|Car frame according to the the safety channel.|
 
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeSafetyChannel.png">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/Frames-Description/FrameTreeSafetyChannel.png" width="800">
+<a href="Images/Frames-Description/FrameTreeSafetyChannel.png">
+<img src="Images/Frames-Description/FrameTreeSafetyChannel.png" width="800">
 </a>

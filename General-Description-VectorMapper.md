@@ -13,8 +13,8 @@ knowledge about the VM format that is not in this wiki, feel free to complete it
  
 ## The Format
 
-<a href="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/csvFiles_Diagram.png">
-<img src="https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Images/csvFiles_Diagram.png" width="700">
+<a href="Images/csvFiles_Diagram.png">
+<img src="Images/csvFiles_Diagram.png" width="700">
 </a>
 
 
