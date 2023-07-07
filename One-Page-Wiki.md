@@ -309,7 +309,7 @@ A deeper description of the **detection** stack can be found [here](Detection).
 
 The safety channel was entirely developed at KTH. Its role is to monitor the nominal channel and to make sure it stays within its operational envelope.
 
-It has a basic perception stack that uses a euclidean clustering node on the Lidar's data and adds the hull of of the detected clusters to a layer of the gridmap. This gridmap is then flattened and used by the safe stop motion planner (SSMP).
+It has a basic perception stack that uses a euclidean clustering node on the Lidar's data and adds the hull of of the detected clusters to a layer of the gridmap. The safety supervisor uses [fault monitors](Fault-monitors) to monitor different types of faults. This gridmap is then flattened and used by the safe stop motion planner (SSMP).
 
 
 ## ROS structure and features
@@ -324,7 +324,7 @@ To start the different components several launch files were made. Those files co
 | Localization |
 | Fake_Localization |
 | Detection |
-| Mition_Planning |
+| Mission_Planning |
 | Motion_Planning |
 | Switch |
 | SSMP |
@@ -336,7 +336,7 @@ The manager node is in charge of starting and stopping those features according 
 
 ## Model of the Platform
 
-To see a representation of the system refer to [https://gits-15.sys.kth.se/AD-EYE/ADI_Capella](https://gits-15.sys.kth.se/AD-EYE/ADI_Capella) where the whole platform has been modeled.
+To see a representation of the system, refer to [https://gits-15.sys.kth.se/AD-EYE/ADI_Capella](https://gits-15.sys.kth.se/AD-EYE/ADI_Capella) where the whole platform has been modeled.
 
 This model can be compared  with what is running in real time using the `rqt_graph` command (see [here](http://wiki.ros.org/rqt_graph) for more information).
 
@@ -485,13 +485,13 @@ Open PreScan GUI and open a PreScan simulation world (for example: W01_BASE_Map 
 <p align="center">
 </p>
 
-To change starting point, drag and drop the main car at the desired position.
+To change the starting position, drag and drop the ego vehicle to the desired position.
 
 <p align="center">
 </p>
 
 
-### To change the goal
+### To change the goal:
 
 Open the Simulink model and double click on the ego vehicle.
 
@@ -509,8 +509,40 @@ To get the quaternions, check the following [website](https://quaternions.online
 </p>
 
 
+## Make the new car move following a predefined trajectory (read the PreScan manual about path and trajectories.
+
+### To add a car:
+
+Select a new car from the left side (Library Elements) and Place it on the Build Aera.
+<p align="center">
+</p>
 
 
+
+### To add a new path:
+
+Select Inherited Path Definition.
+
+<p align="center">
+</p>
+
+Draw the path manually on road.
+
+
+Drag the car on the leftmost side of the path. 
+<p align="center">
+</p>
+
+
+
+### Now trajecory will be assigned to the car and the path.
+
+Right click on the car and select object configuration. The trajectory and speed profile are shown in the following figure.
+
+<p align="center">
+</p>
+
+Run a simulation
 
 ___
 <ins>
@@ -565,7 +597,7 @@ Code-Documentation.md
 
 ## Documentating the code
 
-The documentation tool used is doxygen.
+The documentation tool used is **doxygen**.
 
 #### C++ code
 
@@ -583,10 +615,39 @@ To document the source files tags need to be used in the comments
 
 A class or function should always contain at least the tags **brief**, **param** and **return** (if the function is not a void).
 
+
+See an example here: https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/dev/AD-EYE/ROS_Packages/src/AD-EYE/src/experimentC.cpp#L40
+
+```
+       /*!
+        * \brief Constructor
+        * \param nh A reference to the ros::NodeHandle initialized in the main function.
+        * \details Initializes the node and its components such the as subscriber /current_velocity.
+        */
+        ExperimentC(ros::NodeHandle nh): ExperimentRecording(nh), nh_(nh), point_cloud_to_occupancy_grid_(nh, true), rate_(20)
+        {
+            ...
+        }
+```
+
+
 #### Python Code
 
 Refer to this link: https://www.doxygen.nl/manual/docblocks.html#pythonblocks
 As for C++, a class or function should always contain at least the tags **brief**, **param** and **return**.
+
+See an example here: https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/dev/AD-EYE/ROS_Packages/src/AD-EYE/src/base_map_goal_loop_sender.py#L31
+
+```
+    ##A method for publishing new goals.
+    #@param self The object pointer
+    #@param index The index (Integer) for the new goal in the list of goals
+    def publishNewGoal(self,index):   
+        ...
+```
+
+#### JavaScript code
+Use the same template as C++
 
 
 ## Generating the documentation
@@ -596,7 +657,7 @@ To generate the documenttion navigate to `AD-EYE_Core/Documentation` and run the
 A folder called `html` should appear. Open `index.html` to see the documentation.
 
 ## Setting up your environment
-To install doxygen follow instructions on: https://www.doxygen.nl/manual/install.html
+To install doxygen follow instructions, run `sudo apt install doxygen` on a terminal
 
 The following dependencies might be needed:
 ```
@@ -620,49 +681,6 @@ The variable `SOURCE_BROWSER` allows to show the line number and file where the 
     -   https://www.youtube.com/watch?v=YxmdCxX9dMk
     -   https://www.youtube.com/watch?v=TtRn3HsOm1s
 
-
-___
-<ins>
-Computers'-remote-access.md
-</ins>
-
-
-
-## Booking rules
-
-Prior to any usage please book the computer on: https://www.clustermarket.com/
-
-When committing on the computer make sure to have updated the git config with your own name and email adress and use a generated token.
-
-
-## Loging IDs:
-
-|  Computer name | Operating system  | Teamviewer ID  |
-|---|---|---|
-| adeye02w  | Windows  | Teamviewer ID: 417498483 |
-| adeye05  |  Ubuntu | Teamviewer ID: 1377374373 |
-|   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.134 |
-| adeye06  | Ubuntu  | Teamviewer ID: 1582648652 |
-|   | Windows (virtual machine)  | Teamviewer ID: 1798595751 |
-| adeyelaptop  | Ubuntu  | Teamviewer ID: 556996451 |
-| adeye07  | Ubuntu  | Teamviewer ID: 656211214 |
-|   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.222 |
-| adeye08  | Ubuntu  | Teamviewer ID: 658506035 |
-|   | Windows (virtual machine)  | Windows remote desktop IP: 130.237.59.235 |
-
-- password: adeyeTeam
-- user password: adeye
-
-## Setup
-
-#### Windows remote desktop
-To connect to the computer using remote desktop protocol you must be on KTH network. If working remotely, you an use KTH VPN to access KTH network and then use remote desktop.
-
-#### VNC
-To use VNC or Windows Remote desktop you need to be connected to the KTH network. This can be done from anywhere using KTH VPN.
-
-## Known issues
-Sometimes the connection to the virtual machine is not possible. In that case try to restart it using the Ubuntu host. If, after reboot, it is still impossible to connect contact Maxime.
 
 ___
 <ins>
@@ -712,7 +730,7 @@ Conventions.md
 </ins>
 
 
-In order to have a coherent codebase despite a large number of people working on the project, the conventions presented on this page need to be followed.
+In order to have a coherent project despite a large number of people working on it, the conventions presented on this page need to be followed.
 
 
 ## Coding conventions
@@ -720,8 +738,9 @@ In order to have a coherent codebase despite a large number of people working on
 | Language | link |
 | -- | -- |
 | C++ | http://wiki.ros.org/CppStyleGuide |
-| Python | http://wiki.ros.org/PyStyleGuide |
+| Python | follow C++ conventions: http://wiki.ros.org/CppStyleGuide |
 | Javascript | http://wiki.ros.org/JavaScriptStyleGuide |
+| Matlab | https://www.ee.columbia.edu/~marios/matlab/MatlabStyle1p5.pdf (for functions use camelCase)|
 
 
 Naming checklist:
@@ -732,41 +751,154 @@ Naming checklist:
 
 To generate documentation for the code the comments should follow the guidelines under the section **Documenting the code** [here](Code-Documentation).
 
+## Git conventions
+
+### Branch Naming conventions
+
+A branch's name should **never contain the name of its creator**, but should explicitly refers to the work they're used for. You should use the following **prefixes**:
+
+- `feature/...` indicates the new feature you're working on
+
+- `bugfix/...` indicates the bug you're trying to fix
+
+- `refactor/...` indicates what you're modifying
+
+The name of the branch itself must describe the feature well and follow the **snakecase convention** (words separated by underscores, `_`, all written in lowercase). 
+A few examples are listed below:
+- Let's say you are working on a branch where you implement a new functionality for the GUI: to add a panel that represents the linear velocity of the car. Then, a good branch name is `feature/linear_velocity_pannel`
+- Imagine you want to fix a bug in the detection module classifying objects from camera images. A branch name for this case could be `bugfix/camera_object_detector`
+
+The titles are short, but descriptive.     
+
+### Commits
+
+A commit name should be explicit, and never exceed a sentence.
+It should be phrased in past sense such as "Added trajectory markers".
 
 ## Folder conventions
 
 ### Experiments folders
-For experiments everything should be in `AD-EYE_Core/AD-EYE/Experiments` as in the following example.
-The two important points are the **folder naming and structure** and the **Prescan experiment names**.
+For experiments everything should be in `AD-EYE_Core/AD-EYE/Experiments` as the following example showing what files are on Git.
+The two important points are:
+- the **folder naming and structure** 
+- the **Prescan experiment names**.
 
 ```bash
-W01_Base_Map
+AD-EYE_Core/AD-EYE/Experiments/W01_Base_World
 ├── Mapping
-│   ├── W01_Base_Map_cs_hws.mat
-│   ├── W01_Base_Map_cs.slx
-│   ├── W01_Base_Map_cs.slxc
-│   └── W01_Base_Map.pex
+│   ├── Resources
+│   │   └── LightMap
+│   │       ├── GeneralLight.exr
+│   ├── W01_Base_World_cs_hws.mat
+│   ├── W01_Base_World_cs.slx
+│   └── W01_Base_World.pex
+├── OpenSCENARIO
+│   ├── Resources
+│   │   └── LightMap
+│   │       ├── GeneralLight.exr
+│   ├── W01_Base_World_cs_hws.mat
+│   ├── W01_Base_World_cs.slx
+│   └── W01_Base_World.pex
 ├── Pointcloud_Files
-│   ├── pcd10220632.pcd
-│   ├── pcd10225742.pcd
+│   ├── pcd10220632.pcd
+│   ├── pcd10225742.pcd
+│   ├── ...
 ├── Simulation
-│   ├── W01_Base_Map_cs_hws.mat
-│   ├── W01_Base_Map_cs.slx
-│   ├── W01_Base_Map_cs.slxc
-│   └── W01_Base_Map.pex
+│   ├── Resources
+│   │   └── LightMap
+│   │       ├── GeneralLight.exr
+│   ├── W01_Base_World_cs_hws.mat
+│   ├── W01_Base_World_cs.slx
+│   └── W01_Base_World.pex
 └── Vector_Map_Files
-    ├── dtlane.csv
-    ├── lane.csv
-    ├── line.csv
-    ├── node.csv
-    ├── point.csv
-    ├── roadedge.csv
-    ├── signaldata.csv
-    ├── stopline.csv
-    ├── vector.csv
-    └── whiteline.csv
+    ├── dtlane.csv
+    ├── lane.csv
+    ├── line.csv
+    ├── node.csv
+    ├── point.csv
+    ├── roadedge.csv
+    ├── signaldata.csv
+    ├── stopline.csv
+    ├── vector.csv
+    └── whiteline.csv
 ```
 
+
+___
+<ins>
+Create-an-S-Function.md
+</ins>
+
+
+An S-function is a computer language description of a Simulink block written in MATLAB, C, C++, or Fortran. S-functions are dynamically linked subroutines that the MATLAB execution engine can automatically load and execute.
+
+S-functions define how a block works during different parts of simulation, such as initialization, update, derivatives, outputs and termination. In every step of a simulation, a method is invoked by the simulation engine to fulfill a specific task. 
+
+## Creating an S function
+
+To create an S function, open a blank Simulink model and add the **S-Function Builder** block from the Library Browser.
+
+The S-Function Builder integrates new or existing C or C++ code and creates a C MEX S-function from specifications you provide. Instances of the S-Function Builder block also serve as wrappers for generated S-functions in Simulink models. When simulating a model containing instances of an S-Function Builder block, Simulink software invokes the generated S-function in order to call your C or C++ code in the instance's mdlStart, mdlOutputs, mdlDerivatives, mdlUpdate and mdlTerminate methods.
+
+Double click to open the S-Function Builder-
+
+<p align="center">
+</p>
+
+Specify a name for your S-Function that explains what it does, for example "sim_time_calc" for an S function that calculates the wall time of a simulation. Note that when you name an S-function, all functions in the S-Function Builder editor changes and the S-function name becomes a prefix to all wrapper functions.
+
+The code is written in the S-Function Builder under the different tabs such as **Libraries**, **Start**, **Outputs** and **Terminate** and then **Build** generates the code that we want to run at different stages of simulation in the different functions.
+
+## Explaining the different parts of an S-Function using the example of an S-Function that calculates the wall time of a simulation
+
+### 1. Libraries 
+
+Here you can enter any library/object or source files used by the S-Function. You can also specify any necessary include files or define global variables that will be used in the Start, Output and Terminate methods.
+
+In our example, we specify the header files for printing on Windows and Linux as well as the global variables that will be used in the other wrapper functions.
+
+### 2. Start 
+
+This tab can be used for one-time initialization and memory allocation.
+
+In our example, we obtain the simulation start time using the gettimeofday() function. We also set the values of the variables that should be set at the start of the simulation such as the total duration, previous step duration, maximum and minimum step duration.
+
+### 3. Outputs
+
+Here you enter the C-code that does the computation or call your algorithm.
+
+In our example, we obtain the simulation end time using gettimeofday() function and then calculate the simulation time by subtracting end time and start time. We also calculate the step duration between 2 iterations and also the maximum and minimum step duration.
+
+### 4. Terminate
+
+This section is used to perform operations required at the end of the simulation.
+
+In our example, we print the different values that we have calculated in the Outputs tab.
+
+### 5. Build
+
+Once you write the code in the different tabs you can generate the code in the wrapper files by clicking on **Build** on the top right corner. Build generates the following files-
+1. s_function_name.c
+
+This file consists of the different mdl functions such as _mdlStart()_, _mdlOutputs()_ and _mdlTerminate()_. Inside these mdl functions the wrapper functions such as _s_function_name_Start_wrapper()_, _s_function_name_Outputs_wrapper()_ and _s_function_name_Terminate_wrapper()_ are called. 
+
+2. s_function_name_wrapper.c
+
+This files contains the code generated from the S-Function Builder. Hence, it also contains the function definitions of _s_function_name_Start_wrapper()_, _s_function_name_Outputs_wrapper()_ and _s_function_name_Terminate_wrapper()_ functions.
+
+3. s_function_name.tlc
+
+This file consists of the functions that will be used during code generation.
+
+## Adding an S_Function to your Experiment
+
+To do this, you simply have to copy paste the S-Function from the model that contains the S-Function into your model. When you run your simulation, the S-Function will also run during the different stages that it has been called in.
+
+## Code generation
+
+To generate code and run the S-Function on Linux, follow this [link](https://gits-15.sys.kth.se/AD-EYE/prescan_code_generation/wiki/Simulink-and-Prescan-blocks).
+
+If you face any issues regarding Prescanrun, refer to this [link](https://gits-15.sys.kth.se/AD-EYE/prescan_code_generation/wiki/Prescanrun)
 
 ___
 <ins>
@@ -797,19 +929,19 @@ The following windows should appear and the World position mode can be selected 
 <p align="center">
 </p>
 
-Click ok and make sure that in the property editor on the right side the field Angle is set to False as in the following picture.
+Click `ok` and make sure that in the property editor on the right side the field `Angles` is set to **False** (see below). 
 
 <p align="center">
 </p>
 
 
 
-The vehicles should follows a path along which it will save measurements as shown in the following picture:
+The (ego) vehicle should follow a path along which it will save measurements as exemplified in the following picture:
 
 <p align="center">
 </p>
 
-The path should be cover as much of the map as possible. Overlaps are not an issue but unnecessarily make the point cloud map bigger. The frequency of the simulation and the speed of the ego vehicle should be set so that there is roughly one measurement each 5 meters (the easiest way to do so is to set the speed profile to constant at 5m/s and the frame rate of the sensors to 1Hz).
+The path should be cover as much of the map as possible. Overlaps are not an issue but unnecessarily make the point cloud map bigger. The frequency of the simulation and the speed of the ego vehicle should be set so that there is roughly one measurement each 8 meters (the easiest way to do so is to set the speed profile to constant at 8 m/s and the frame rate of the sensors to 1Hz).
 
 
 # Simulink
@@ -823,7 +955,7 @@ Make sure to set the end of the simulation in Simulink according to the time req
 
 The pcd files will be saved in the experiment directory.
 
-Make sure that the pcd files are not containing only zero. This issue can happen if the property angles of the Pointcloud sensor is set to True in PreScan while the output mode is set to World Position. If that happens change the output mode to Range and back to World position through the oject configuration window (not the property editor!)
+Make sure that the pcd files are not containing only zero. This issue can happen if the property angles of the Pointcloud sensor is set to True in PreScan while the output mode is set to World Position. If that happens change the output mode to Range and back to World position through the object configuration window (not the property editor!).
 
 
 
@@ -835,7 +967,7 @@ Create-a-vector-map.md
 
 ## Execution
 
-Modify the variable **PEX_FILE_LOCATION** in the file **main.py** in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the pex file that should be transformed into a vector map.
+Modify the variable **PEX_FILE_LOCATION** in the file **main.py** (Use the Ubuntu system) in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the pex file that should be transformed into a vector map.
 Set the variable **OnlyVisualisation** on **False**.
 
 ```
@@ -845,7 +977,10 @@ python3 main.py
 
 A window should pop up and show the generated map. Check that the map is coherent. If not, there might be some vector mapping rules that were not respected (see this [page](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/VectorMapper-Rules)).
 
-If everything is good, the vector maps files are in `AD-EYE_Core/Pex_Data_Extraction/pex2csv/csv` and should be moved to `/AD-EYE_Core/AD-EYE/Experiments/name_of_the_world/Vector_Map_Files`.
+If everything is good, the vector maps files are in the folder defined by the variable `VECTORMAP_FILES_FOLDER` (by default, `AD-EYE_Core/Pex_Data_Extraction/pex2csv/csv`) and should be moved to `/AD-EYE_Core/AD-EYE/Experiments/name_of_the_world/Vector_Map_Files`.
+
+<p align="center">
+</p>
 
 ## Visualisation of an existing vector map 
 
@@ -1003,9 +1138,9 @@ Some parameters can be specified in the OpenScenario file but will only generate
 
 | Parameter | Representation |
 | -- | -- |
-| speed | {start,step,end} |
-| rain intensity | {value;value,...} |
-| reflectivity | {start,step,end} |
+| speed | `{start,step,end}` |
+| rain intensity | `{value;value,...}` |
+| reflectivity | `{start,step,end}` |
 
 
 ___
@@ -1033,6 +1168,57 @@ let them be visible in Simulink (see Wiki -> Execution-> Run a simulation ).
 
 *  Save the Simulink file. 
 
+
+___
+<ins>
+Custom-ROS-messages-in-Matlab.md
+</ins>
+
+
+### Installing the Matlab add-on
+
+Install the add-on `ROS Toolbox interface for ROS Custom Messages` in Matlab. That add-on enables the creation of custom ROS messages in Matlab.
+
+
+### Creating the message package
+
+The package containing the messages needs to be created with the same folder name as the name present in `package.xml`. See [adeye_msgs as an example](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/d8aeb3ff2826c30b32db4d801bf91703460303cd/AD-EYE/ROS_Packages/src/adeye_msgs/package.xml).
+
+The `package.xml` file must contain:
+```
+<buildtool_depend>catkin</buildtool_depend>
+<build_depend>message_generation</build_depend>
+<run_depend>message_runtime</run_depend>
+```
+
+With eventually, based on the message dependencies:
+```
+<build_depend>std_msgs</build_depend>
+<build_depend>geometry_msgs</build_depend>
+```
+
+### Generating the Matlab representations of the messages
+
+Use the commands `rosgenmsg('path_to_msg_package')` where `path_to_msg_package` is the path to the folder one level above the message package (`C:\Users\adeye\AD-EYE_Core\AD-EYE\ROS_Packages\src` in our case).
+
+
+
+### Setting up Matlab to find the generated messages
+
+Then add the generated folder to the Matlab path:
+```
+addpath('C:\Users\adeye\AD-EYE_Core\AD-EYE\ROS_Packages\src\matlab_gen\msggen')
+savepath
+```
+
+Add the jar files to the java path:
+```
+cd(prefdir)
+edit('javaclasspath.txt')
+```
+And add the path to the jar file representing the message (`C:\Users\adeye\AD-EYE_Core\AD-EYE\ROS_Packages\src\matlab_gen\jar\adeye_msgs-0.0.1.jar` for adeye_msgs)
+
+**Source**: https://se.mathworks.com/matlabcentral/answers/634969-why-do-i-get-the-error-cannot-find-a-matlab-message-class-for-type-package-type-for-my-custom
 
 ___
 <ins>
@@ -1096,15 +1282,27 @@ Editing-the-Wiki.md
 </ins>
 
 
+## Formatting
 
+Refer to these pages for information about formatting: 
+- https://gist.github.com/jerblack/10231747
+- https://guides.github.com/pdfs/markdown-cheatsheet-online.pdf
 
-Refer to this page for information about formatting: https://gist.github.com/jerblack/10231747
+Do not hesitate to look how the pages of the wiki were mades.
 
 ## Adding picture to the wiki
 
-The wiki is a repository you can clone it using `git clone https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core.wiki.git`.
+The wiki is a repository and can be cloned using `git clone https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core.wiki.git`.
 
-**Do not clone it inside the main repository**
+**The wiki could not be cloned inside the main repository!**
+
+Once cloned, a folder should be created inside `AD-EYE_Core.wiki/Images` with the same name as the page the pictures will be added to (check the name of the page in the address bar when on the page the picture will be added. For example, https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Autonomous-Driving-Intelligence-(ADI) leads to the folder `Autonomous-Driving-Intelligence-(ADI)`)
+
+Add your pictures in that folder, add the changes on git, commit and push.The link to the pictures can now be added in the page. Using html allows to set the size of the picture with the following code:
+```
+<p align="center">
+</p>
+```
 
 ___
 <ins>
@@ -1253,7 +1451,7 @@ Fault-Injection.md
 </ins>
 
 
-## Sensor disturbances
+# Sensor disturbances
 
 The fault injection under the form of sensor disturbances takes place in the Simulink model.
 The blocks that have a light blue color perform this task. They have a `On/Off` input (or `On/Random/Rain` for the Lidars).
@@ -1261,27 +1459,106 @@ The blocks that have a light blue color perform this task. They have a `On/Off` 
 <p>
 </p>
 
-This input is connected to a `ROS Listen Fault Injection` block that allows to control the disturbances from ROS. The input to the `ROS Listen Fault Injection` is the default value that will be overridden if a message is received on the fault injection topics.
+This input is connected to a `ROS Listen Fault Injection` block that allows to control the disturbances from ROS. The input to the `ROS Listen Fault Injection` are the default values that will be overridden if a message is received on the fault injection topics.
 
 <p>
 </p>
 
-For Test Automation, to control disturbances, this default value needs to be set by the Test Automation and no message should be sent on the fault injection topics.
+For Test Automation, to control disturbances, this default values needs to be set by the Test Automation and no message should be sent on the fault injection topics.
+
+## Topics for disturbances control
 
 
-| Sensor | Fault Injection Topic | Values |
-|---|---|---|
-| Lidar 1 | `/fault_injection/lidar1` | 0: off, 1: random, 2: rain |
-| Lidar 2 | `/fault_injection/lidar2` | 0: off, 1: random, 2: rain |
-| Lidar 3 | `/fault_injection/lidar3` | 0: off, 1: random, 2: rain |
-| Lidar 4 | `/fault_injection/lidar4` | 0: off, 1: random, 2: rain |
-| GNSS | `/fault_injection/gnss` | 0: off, 1: gaussian |
-| Camera 1 | `/fault_injection/camera1` | 0: off, 1: black patch |
-| Camera 2 | `/fault_injection/camera2` | 0: off, 1: black patch |
-| TL camera | `/fault_injection/tl_camera` | 0: off, 1: black patch |
-| Radar | `/fault_injection/radar` | 0: off, 1: on |
+For the following topics the message type is alway `Float64MultiArray` (http://docs.ros.org/en/jade/api/std_msgs/html/msg/Float64MultiArray.html). The content of these arrays is detailed in the next section, **Parameters arrays descriptions**.
 
-## Killing nodes
+| Sensor | Fault Injection Topic | 
+|---|---|
+| Lidar 1 | `/fault_injection/lidar1` |
+| Lidar 2 | `/fault_injection/lidar2` |
+| Lidar 3 | `/fault_injection/lidar3` |
+| Lidar 4 | `/fault_injection/lidar4` |
+| GNSS | `/fault_injection/gnss` |
+| Camera 1 | `/fault_injection/camera1` |
+| Camera 2 | `/fault_injection/camera2` |
+| TL camera | `/fault_injection/tl_camera` |
+| Radar | `/fault_injection/radar` |
+
+## Parameters arrays descriptions
+
+### Lidar
+
+| Index | Parameter | Possible Values | Default Value | Description |
+| -- | -- | -- | -- | -- |
+| 0 | State | 0: Off, 1: Random, 2: Rain Model | | Which disturbance model will be used: Random is Gaussian along the range and the polar angle, Rain Models follows specific equations. |
+| 1 | random/range_variance | >0 | 0.0001 | Variance of Gaussian noise on the range field (only active if state is Random) |
+| 2 | random/theta_variance | >0 | 0.0001 | Variance of Gaussian noise on the polar angle field (only active if state is Random) |
+| 3 | rain/rain_intensity | >0 | 7.5 | Rain intensity in mm/h (only active if state is Rain model)|
+| 4 | rain/a | | 0.01 | a (only active if state is Rain model) |
+| 5 | rain/b | | 0.6 | b (only active if state is Rain model)
+| 6 | rain/reflectivity | 0<reflectivity<1 | 0.9 | Objects reflectivity (only active if state is Rain model) |
+| 7 | rain/max_range | >0 | 100 | Maximum range of the Lidar sensor in nominal conditions (only active if state is Rain model) |
+
+### GNSS
+
+| Index | Parameter | Possible Values | Default Value | Description |
+| -- | -- | -- | -- | -- |
+| 0 | State | 0: Off, 1: Gaussian Noise | | Which disturbance model will be used: Gaussian is along x, y and z |
+| 1 | noise_variance | >0 | 1 | Variance of the Gaussian along x, y and z (only active if state is Gaussian) |
+
+
+### Radar
+
+| Index | Parameter | Possible Values | Default Value | Description |
+| -- | -- | -- | -- | -- |
+| 0 | State | 0: Off, 1: Gaussian Noise | | Which disturbance model will be used: Gaussian is along the three spherical coordinates |
+| 2 | range_variance | >0 | 1 | Variance of the Gaussian along the range field (only active if state is Gaussian) |
+| 3 | theta_variance | >0 | 1 |Variance of the Gaussian along the polar angle (only active if state is Gaussian) |
+| 4 | phi_variance | >0 | 1 | Variance of the Gaussian along the azimuth angle (only active if state is Gaussian) |
+
+
+### Camera
+
+| Index | Parameter | Possible Values | Default Value | Description |
+| -- | -- | -- | -- | -- |
+| 0 | State | 0: Off, 1: Colored Patch | | Which disturbance model will be used: Colored patch replaces all pixels in a specified rectangle by the specified color |
+| 1 | patch/start_x | integer, less than image x dimension | 200 | Start of the rectangle along x  (only active if state is Colored Patch) |
+| 2 | path/start_y | integer, less than image y dimension | 100 | Start of the rectangle along y  (only active if state is Colored Patch) |
+| 3 | patch/size_x | integer, less than image x dimension - start_x | 100 | Size of the rectangle along x, currently inactive  (only active if state is Colored Patch) |
+| 4 | patch/size_y | integer, less than image y dimension - start_y | 150 | Size of the rectangle along y, currently inactive  (only active if state is Colored Patch) |
+| 5 | patch/R | integer, <255 | 0 |  Color of the rectangle, Red channel  (only active if state is Colored Patch) |
+| 6 | patch/G | integer, <255 | 0 |  Color of the rectangle, Green channel  (only active if state is Colored Patch) |
+| 7 | patch/B | integer, <255 | 0 |  Color of the rectangle, Blue channel  (only active if state is Colored Patch) |
+
+
+
+# Killing nodes
+
+___
+<ins>
+Fault-monitors.md
+</ins>
+
+
+### Purpose
+
+The purpose of the fault monitors is to detect and monitor faults. A common interface has been implemented so that no matter the fault monitored, the usage is the same.
+
+### Implementation
+
+To avoid flickering output, the fault monitor follows the logics of a counter that:
+- is incremented when a test is failed
+- is decremented when a test succeeds
+When the counter reaches a high threshold, what is monitored is considered as faulty.
+When the counter reaches a low threshold, what is monitored is considered as non faulty.
+In between the high and low threshold, the state remains the same as the previous iteration.
+
+<p align="center">
+</p>
+
+### Class Diagram
+
+<p align="center">
+</p>
 
 ___
 <ins>
@@ -1565,7 +1842,7 @@ Frames-Description.md
 </ins>
 
 
-## Full frame tree (with fake localization)
+## Full frame tree (with NDT matching)
 
 </a>
 
@@ -1573,11 +1850,10 @@ Frames-Description.md
 
 | Frame | Description |
 |-|-|
-|`world`|The global frame of reference|
-|`map`|A global used for the vector map and the pint cloud map.|
-|`mobility`|This frame is currently unused.|
-|`gps`|This frame is the one of the GNSS sensor.|
-|`base_link`|Car's frame positioned at the centerpoint between the two back wheels.|
+|`world`|Global frame of reference|
+|`map`|Global frame used for the vector map and the point cloud map.|
+|`gps`|GNSS sensor frame.|
+|`base_link`|Car's frame positioned at the center point between the two back wheels.|
 |`radar`|Radar sensor frame.|
 |`velodyne`|Lidar sensor frame.|
 |`camera_1`|Camera 1 sensor frame.|
@@ -1585,12 +1861,15 @@ Frames-Description.md
 |`tl_camera`|Traffic light camera sensor frame.|
 
 ### With NDT matching
-Whith `ndt_matching` localization the `base_link` frame is connected to the `map` frame by the `/ndt_matching` node.
-</a>
+The `ndt_matching` nodes publishes the transform from `map` to `base_link`. This node is started in `my_localization.launch`.
+
+See the picture above for the full frame tree with NDT matching.
 
 
 ### With Fake Localization
-Whith `fake localization` the `base_link` frame is connected to the `gps` frame by the `/gps_to_base_link` node defined in the `my_fake_localization.launch` file.
+The `fake_localizer` nodes publishes the transform from `map` to `base_link` under the name `ground_truth_localizer`. This node is started in `my_fake_localization.launch`.
+
+The following picture shows the full frame tree using fake localization.
 </a>
 
 ## Safety channel frames
@@ -1599,8 +1878,8 @@ The safety channel defines two frames descried in the table below.
 
 | Frame | Description |
 |-|-|
-|`SSMP_map`|A global frame used for safety channel grid map.|
-|`SSMP_base_link`|The car frame according the the safety channel.|
+|`SSMP_map`|Global frame used for safety channel grid map.|
+|`SSMP_base_link`|Car frame according to the the safety channel.|
 
 </a>
 
@@ -1610,48 +1889,51 @@ Function-Walkthrough.md
 </ins>
 
 
-* **OpenScenarioMod.m:** Creates multiple .xosc files when a [x,y,z] (x is the first value of the array, z the end, y the step value.) object is detected. Then creates multiple .xosc files based on this array. _Inputs:_ name_experiment (name of the original .xosc file).  _Outputs:_ listOfNames (array with the names of the created .xosc files).
+<p align="center">
+</p>
 
-* **API_main.m:** Main function which calls the other function to create the OpenSCENARIO dynamics. _Inputs:_ name_ego (the name of the ego vehicle in Prescan), name_experiment (name of the Prescan experiment) and name_experiment_template (name .xosc file).  _Outputs:_ -.
+* `OpenScenarioMod.m`: Creates multiple .xosc files when a [x,y,z] (x is the first value of the array, z the end, y the step value.) object is detected. Then creates multiple .xosc files based on this array. _Inputs:_ name_experiment (name of the original .xosc file).  _Outputs:_ listOfNames (array with the names of the created .xosc files).
 
-* **xml2struct.m:** Function which creates a structure from a XML type file. _Inputs:_ XML file. _Outputs:_ structure array.
+* `API_main.m:` Main function which calls the other function to create the OpenSCENARIO dynamics. _Inputs:_ name_ego (the name of the ego vehicle in Prescan), name_experiment (name of the Prescan experiment) and name_experiment_template (name .xosc file).  _Outputs:_ -.
 
-* **struct2xml.m:** Function which creates a XML type file from a structure array. _Inputs:_ structure array. _Outputs:_ XML file.
+* `xml2struct.m:` Function which creates a structure from a XML type file. _Inputs:_ XML file. _Outputs:_ structure array.
 
-* **slblocks.m:** Function to make a library visible in the Simulink Library Browser. _Inputs:_ -. _Outputs:_ -.
+* `struct2xml.m:` Function which creates a XML type file from a structure array. _Inputs:_ structure array. _Outputs:_ XML file.
 
-* **delete_files.m:** Function which deletes old files which do not have the OpenSCENARIO changes in them. _Inputs:_ folder_name (the name of newly created folder), name_experiment (name of the Prescan experiment).  _Outputs:_ -.
+* `slblocks.m:` Function to make a library visible in the Simulink Library Browser. _Inputs:_ -. _Outputs:_ -.
 
-* **initialize_actors.m:** Function which calls parameter_sweep_initalPositions.m based on the object type. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment). _Outputs:_ Struct_OpenSCENARIO, Struct_pex , models.
+* `delete_files.m:` Function which deletes old files which do not have the OpenSCENARIO changes in them. _Inputs:_ folder_name (the name of newly created folder), name_experiment (name of the Prescan experiment).  _Outputs:_ -.
 
-* **parameter_sweep_initalPositions.m:** Function which changed the initial positions of the actors in the .pex file. _Inputs:_ Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment), k (value dependent on the object type in Prescan), i (for loop index) . _Outputs:_ Struct_pex (structure made from .pex file of the Prescan experiment). 
+* `initialize_actors.m:` Function which calls parameter_sweep_initalPositions.m based on the object type. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment). _Outputs:_ Struct_OpenSCENARIO, Struct_pex , models.
 
-* **parameter_sweep_vehicle.m:** Function which changes vehicle parameters **(not used).** 
+* `parameter_sweep_initalPositions.m:` Function which changed the initial positions of the actors in the .pex file. _Inputs:_ Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment), k (value dependent on the object type in Prescan), i (for loop index) . _Outputs:_ Struct_pex (structure made from .pex file of the Prescan experiment). 
 
-* **parameter_sweep_pedestrian.m:** Function which changes pedestrian parameters **(not used).**
+* `parameter_sweep_vehicle.m:` Function which changes vehicle parameters **(not used).**
 
-* **parameter_sweep_bicycle.m:** Function which changes bicycle parameters **(not used).** 
+* `parameter_sweep_pedestrian.m:` Function which changes pedestrian parameters **(not used).**
 
-* **weather_conditions.m:** Function which changes the the weather conditions of the Prescan experiment. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment). _Outputs:_ Struct_pex , models.
+* `parameter_sweep_bicycle.m:` Function which changes bicycle parameters **(not used).** 
 
-* **trajectory_declaring.m:** Function which creates a variable which contains all the trajectory information. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file).  _Outputs:_ trajectory_variable (variable containing trajectory information).
+* `weather_conditions.m:` Function which changes the the weather conditions of the Prescan experiment. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), Struct_pex (structure made from .pex file of the Prescan experiment). _Outputs:_ Struct_pex , models.
 
-* **initial_velocity_declaring.m:** Function which creates a variable which contains all the initial velocity information. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file).  _Outputs:_ Velocity_variable (variable containing initial velocity information).
+* `trajectory_declaring.m:` Function which creates a variable which contains all the trajectory information. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file).  _Outputs:_ trajectory_variable (variable containing trajectory information).
 
-* **trajectory_counter.m:** Function which creates two variable which contain the number of lateral and longitudinal trajectories. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), trajectory_variable (variable containing trajectory information).  _Outputs:_ Lateral_events (number of lateral trajectories), Longitudinal_event (number of longitudinal trajectories). 
+* `initial_velocity_declaring.m:` Function which creates a variable which contains all the initial velocity information. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file).  _Outputs:_ Velocity_variable (variable containing initial velocity information).
 
-* **simulink_ego.m:** Function which adds the main ROS blocks to the ego vehicle in Simulink from the ROS_lib library, it also adjusts the constant R (rainfall rate, see Prescan manual p. 497). _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), name_ego (the name of the ego vehicle in Prescan), Struct_pex (structure made from .pex file of the Prescan experiment).  _Outputs:_ -. 
+* `trajectory_counter.m:` Function which creates two variable which contain the number of lateral and longitudinal trajectories. _Inputs:_ models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), trajectory_variable (variable containing trajectory information).  _Outputs:_ Lateral_events (number of lateral trajectories), Longitudinal_event (number of longitudinal trajectories). 
 
-* **trajectory_labels.m:** Function which adds labels to SELF_Demux in Simulink per declared actor in the .xosc file. _Inputs:_ Velocity_variable (variable containing initial velocity information), models (structure made from .pb file of the Prescan experiment), name_simulink (the name of the Simulink file in of the Prescan experiment). _Outputs:_ -. 
+* `simulink_ego.m:` Function which adds the main ROS blocks to the ego vehicle in Simulink from the ROS_lib library, it also adjusts the constant R (rainfall rate, see Prescan manual p. 497). _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), name_ego (the name of the ego vehicle in Prescan), Struct_pex (structure made from .pex file of the Prescan experiment).  _Outputs:_ -. 
 
-* **initial_velocity_dynamics.m:** Function which adds a constant velocity block in Dynamics_Empty in Simulink per declared actor in the .xosc file. _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), Velocity_variable (variable containing initial velocity information). _Outputs:_ -. 
+* `trajectory_labels.m:` Function which adds labels to SELF_Demux in Simulink per declared actor in the .xosc file. _Inputs:_ Velocity_variable (variable containing initial velocity information), models (structure made from .pb file of the Prescan experiment), name_simulink (the name of the Simulink file in of the Prescan experiment). _Outputs:_ -. 
 
-* **trajectory_dynamics.m:** Function which adds trajectories in Dynamics_Empty in Simulink per declared actor in the .xosc file. _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), trajectory_variable (variable containing trajectory information), Lateral_events (number of lateral trajectories), Longitudinal_event (number of longitudinal trajectories),name_ego (the name of the ego vehicle in Prescan). _Outputs:_ -. 
+* `initial_velocity_dynamics.m:` Function which adds a constant velocity block in Dynamics_Empty in Simulink per declared actor in the .xosc file. _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), Velocity_variable (variable containing initial velocity information). _Outputs:_ -. 
+
+* `trajectory_dynamics.m:` Function which adds trajectories in Dynamics_Empty in Simulink per declared actor in the .xosc file. _Inputs:_ name_simulink (the name of the Simulink file in of the Prescan experiment), models (structure made from .pb file of the Prescan experiment), Struct_OpenSCENARIO (structure made from .xosc file), trajectory_variable (variable containing trajectory information), Lateral_events (number of lateral trajectories), Longitudinal_event (number of longitudinal trajectories),name_ego (the name of the ego vehicle in Prescan). _Outputs:_ -. 
 
 
 ___
 <ins>
-General-Description-VM.md
+General-Description-VectorMapper.md
 </ins>
 
 
@@ -1670,9 +1952,8 @@ knowledge about the VM format that is not in this wiki, feel free to complete it
  
 ## The Format
 
+</a>
 
-<p align="center">
-</p>
 
 
 The VectorMap format defines the road network by breaking down lanes and road edges with Points, which are basically x,y,z coordinate.
@@ -1699,23 +1980,17 @@ To better understand the VectorMap format, you'll find here an example showcasin
 ## The Code
 
 
-The VectorMapper was originally coded by a group of students from ESKH using Python. Since then, two members of the Ad-Eye team
-work with the code to expand its functionality: Jose MGS and Nicolas H. 
 
-To generate the CSV file that defines your simulated road network, the first thing you need to do is to give the right path to the VectorMapper so that
-it can localize the Pex file describing the simulated world created in Prescan. Then, you just need to use the main.py file in Pex Extraction Data folder.
+To generate the CSV file refer to https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Create-a-vector-map
 
-When you do that, the first module which dives into action is the Parse module. The Parse module's job is to go and get the relevant
+The first module of the Vector Mapper is the **Parse** module. The Parse module's job is to go and get the relevant
 information in the PEX File that defines the Road Network (and the entire Simulated World) created in Prescan. Using the Road and 
-the Statical Object Modules, that define each road types/statical objects that you can find in Prescan using the geometry and some mathematical functions
+the Static Object Modules, that define each road types/static objects that you can find in Prescan using the geometry and some mathematical functions
 defined in the Path and the Utils Modules, the Parse module will output a Road list containing every Road defined with the relevant 
 geometrical parameters that make the Road Network of our simulated world.
 
-That List is then given to the PreProc Module, which will break the roads into lanes, edges and so on. Then those are fed to the last module,
-the Vmap Module, that actually "translate" those lanes and edges and center lines in the VectorMap format and export all of those informations in the CSV files.
-
-So to sum up, you give the localization of the Pex File containing the RoadNetwork you want to put under the VectorMap format, launch the Main.py and you'll get the
-CSV files that define your RN in the Vector Map format, alongside a previsualization of the RN using the matplot library of Python.
+That List is then given to the **PreProc** Module, which will break the roads into lanes, edges and so on. Then those are fed to the last module,
+the **Vmap** Module, that actually "translate" those lanes and edges and center lines in the VectorMap format and export all of those informations in the CSV files.
 
 
 
@@ -1728,43 +2003,864 @@ If that happens, the modifications to fix the vector mapper are to be done in `p
 
 ___
 <ins>
+Git-Commands.md
+</ins>
+
+
+## Command rules
+
+**Never use**:
+- `git add *`
+- the force, `-f`, option with `push`
+
+Avoid using:
+- `git add -a`
+- `git add .`
+
+Always make sure you know what you are staging (`git add`) and committing (`git commit`). In case of doubt use `git status` and, eventually, go back to the git tutorial.
+
+Try to avoid merges. If one is required, a pull has probably been forgotten.
+
+
+
+
+
+## Common git commands/cheatsheet
+The most common git commands are represented in the next diagram:
+
+<p align="center">
+</p>
+
+Some other commands can be found [here](Git_hints)
+
+A tutorial about git can be found [Here](https://marklodato.github.io/visual-git-guide/index-en.html)
+
+
+
+
+
+___
+<ins>
+Git-LFS.md
+</ins>
+
+
+Git LFS is a Git extension that allows the storage of big files on a separate repository in a seamless manner. On the main repository those big files are replaced by pointers to the actual files.
+
+Git LFS keeps track of the files mentioned in the `.gitattributes` file.
+
+[Read more about Git LFS](https://www.atlassian.com/git/tutorials/git-lfs)
+
+### Setting up and using Git LFS
+
+#### For Ubuntu & Windows: 
+1. Download and install the Git LFS command line extension from [here](https://git-lfs.github.com/)
+2. Use `git lfs install` in your directory
+
+#### Continue following steps if using Windows:
+3. If any file needs to be added use `git lfs track "W10_KTH_overhaul.zip"` with the file that LFS will manage
+4. `git add .gitattributes`
+5. Now add, commit and push normally
+
+### Setting up the git hooks for automatic unzipping of the W10 models archive
+
+Git version must be higher or equal to 2.9.
+
+`git config core.hooksPath .githooks`
+
+___
+<ins>
+Git-statistics.md
+</ins>
+
+
+
+
+## Using Hercules
+
+Hercules (https://github.com/src-d/hercules#installation) is a tool that allows to extract statistics about a git repository and to plot them using the labours tool. 
+
+##### Analysing and plotting directly
+```
+./hercules --granularity=1 --burndown --languages="python" /home/adeye/adeye_temp/AD-EYE_Core |  labours -m burndown-project
+```
+
+The language can be replace by `c++` or by `matlab`.
+
+##### Analysing and saving the results
+```
+./hercules --granularity=1 --burndown --languages="python" --pb /home/adeye/adeye_temp/AD-EYE_Core >  analysis_results.pb
+```
+
+##### Combining saved results and saving the combination as pb
+```
+./hercules combine results1.pb results2.pb results3.pb > results123.pb
+```
+
+##### Combining saved results and plotting the combination
+```
+./hercules combine results1.pb results2.pb results3.pb | labours -m burndown-project
+```
+
+##### Plotting results save in pb format
+```
+./hercules combine results.pb | labours -m burndown-project
+```
+
+##### Skipping certain folders/files
+```
+./hercules --burndown --first-parent --pb --skip-blacklist --blacklisted-prefixes="prefix to skip" /repo_folder | labours -f pb -m burndown-project
+```
+
+##### Plotting with better time resolution (must have analysis results comman piped)
+```
+labours -m burndown-project --resample=month
+labours -m burndown-project --resample=raw #shows commit granularity
+```
+
+
+___
+## Cleaning the repositories from noise
+
+Some commit added a lot of lines of code that were not written but duplicated or added external projects. To remove this noise in the history the history must be rewritten to a clean state.
+
+Note: if the files to be removed still exists in the HEAD, they need to be removed in a new commit before the history can be rewritten
+
+**Do not push the cleaned repository**
+
+
+#### Removing files and folders (will remove just base on name, regardless of path)
+[BFG](https://rtyley.github.io/bfg-repo-cleaner/) is a tool that  allows to rewrite history to remove files or folder based on name.
+```
+java -jar bfg-1.14.0.jar --delete-files file_name
+java -jar bfg-1.14.0.jar --delete-folders folder_name
+```
+
+#### Removing specific files (specifying the path)
+[filer-branch](https://docs.github.com/en/github/authenticating-to-github/removing-sensitive-data-from-a-repository) command allows to remove specific files or folders from history.
+```
+git filter-branch -f --tree-filter 'rm -f path_to_file_or_folder' HEAD
+```
+
+### AD-EYE_Core
+##### Folders to remove:
+* `mjpeg_server`
+* `web_video_server`
+* `robot_gui_bridge`
+* `GUI_server`
+* `experiments`
+* `Data`
+* `Prescan_models`
+
+
+##### Files to remove:
+* `SSMPset_2018-1-3--11-58-48.csv`
+* `KTH_3D_KTH3d_20191008.org.dae`
+* `TemplatePexFile.pex`
+
+
+
+
+### Pex_Data_Extraction:
+##### Folders to remove:
+* `Tests`  (https://gits-15.sys.kth.se/AD-EYE/Pex_Data_Extraction/commit/c8ca858ca8686b058223983b38b4b56cbecf7eed)
+* `__pycache__` (https://gits-15.sys.kth.se/AD-EYE/Pex_Data_Extraction/commit/6465b42d8716809f129c3ef6ce89f3ef1eb74f32)
+* `csv`
+
+
+##### Files to remove (those files were duplicated from pex2csv folder): (command : git filter-branch -f --tree-filter 'rm -f preproc.py' HEAD)
+* `main.py`
+* `path.py`
+* `parse.py`
+* `preproc.py`
+* `road.py`
+* `staticalobject.py`
+* `utils.py`
+* `vmap.py`
+
+
+#### Finding what should be removed
+Plotting using labours with resampling option can help know when the noisy commit happened.
+
+The following script allows to find the biggest blobs in the history [(source)](https://stackoverflow.com/questions/10622179/how-to-find-identify-large-commits-in-git-history).
+```
+git rev-list --objects --all |
+  git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' |
+  sed -n 's/^blob //p' |
+  sort --numeric-sort --key=2 |
+  cut -c 1-12,41- |
+  $(command -v gnumfmt || echo numfmt) --field=2 --to=iec-i --suffix=B --padding=7 --round=nearest
+```
+
+### Using gitinspector
+Install with `sudo apt-get install gitsinspector`.
+
+```
+gitinspector -l -r -m -T -f=",js,c,cpp,h,hpp,py,m" --format=htmlembedded > gitinspector_page.htm
+```
+
+### Using gitstats
+Insstall with `sudo apt-get install gitstats`.
+
+```
+gitstats git_directory output_directory
+```
+
+___
+<ins>
 Home.md
 </ins>
 
 
-[AD-EYE](https://www.adeye.se/) is a platform for Automated Driving, primarily for the purposes of functional safety.
+# AD-EYE
 
+Welcome to the [AD-EYE](https://www.adeye.se/) project documentation repository. 
 
+AD-EYE is a platform for Automated Driving that started in the Mechatronics Unit at KTH, primarily for the purposes of functional safety. 
 
+The main building blocks behind the software are: 
 
-**Buidling Blocks:**
 1. ROS (middleware)
-2. PreScan
-3. Autoware (nominal channel)
+2. Prescan (car simulator)
+3. Autoware (nominal channel of the autonomous driving stack)
 
-**Useful Links:**
+This repository is a collaborative effort from multiple people who worked in the project at KTH.
 
-* Box folder: [https://kth.app.box.com/folder/53895848591](https://kth.app.box.com/folder/53895848591)
-* Trello: [https://trello.com/b/kBRz7fwb/ad-eye](https://trello.com/b/kBRz7fwb/ad-eye)
+NOTE: Pay attention that not all information in this wiki is up to date. If you find any mispelling, broken links or new ways/methods to solve a problem, please raise an issue or pull request for further discussion &/or analysis. Make sure to follow the provided guidelines [ADD WIKI GUIDELINES HERE]. 
 
-**Platform Capabilities:**
-
-* [Test automation](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Run-a-test-automation-experiment) 
-* [OpenSCENARIO support](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/OpenScenario) 
-* Reusable scenario database
-* Code re-usability
-* Safety checks
-* Easy configuration
-* [Fault Injection](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Fault-Injection)
-* [Doxygen code documentation](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Code-Documentation) 
-
-**Contact persons:**
-
-* Maxime Sainte Catherine: maximesc@kth.se
-* Naveen Mohan: naveenm@kth.se
+## Useful Links
 
 
+- Box folder: [https://kth.app.box.com/folder/53895848591](https://kth.app.box.com/folder/53895848591)
+- Trello: [https://trello.com/b/kBRz7fwb/ad-eye](https://trello.com/b/kBRz7fwb/ad-eye)
 
+## (Main) Contacts
+
+- Naveen Mohan: naveenm@kth.se
+- Konstatin Tyurin : konstaty@kth.se
+
+---
+
+## Platform Capabilities
+
+- [Test automation](https://github.com/AD-EYE/WIKI/wiki/Run-a-test-automation-experiment) 
+- [OpenSCENARIO support](https://github.com/AD-EYE/WIKI/wiki/OpenSCENARIO) 
+- Reusable scenario database
+- Code re-usability
+- Safety checks
+- Easy configuration
+- [Fault Injection](https://github.com/AD-EYE/WIKI/wiki/Fault-Injection)
+- [Doxygen code documentation](https://github.com/AD-EYE/WIKI/wiki/Code-Documentation) 
+
+---
+
+
+## Directory
+
+### Information
+
+- [Information about AD-EYE](Autonomous-Driving-Intelligence-(ADI))
+- [Information about autoware.ai](Working-on-autoware)
+
+### Getting Started
+ 
+- [Run single simulation](Run-a-simulation): Try out AD-EYE by running a simple simulation. 
+
+### One-computer Set-up Guides
+
+- [Set-up one computer w/ Ubuntu + Windows VM](One-Computer-Setup)
+- [Cloning the VM](Cloning-the-VM)
+- [Instructions for Applying the ACS Patch](Instructions-for-applying-the-acs-patch)
+- [Remote Desktop on the VM](Remote-Desktop-on-the-VM)
+
+### AD-EYE Instalation Set-up Guides
+
+#### Windows: 
+- [Install Prescan](Install-PreScan)
+- [Install MATLAB](Install-Matlab)
+
+#### Ubuntu: 
+- [Configure PC name and user](Configure-PC-name-and-user-account)
+- [Install ROS Kinetic](Install-ROS-Kinetic)
+- [Install NVIDIA drivers + CUDA](Install-CUDA-and-graphics-drivers): This guides shows how to install NVIDIA drivers on Ubuntu and CUDA.
+- [Install SSDCaffe](Install-Caffe): This guides shows how to configure SSDCaffe (a library for training and inference of Deep Neural Networks).
+- [Install Autoware & AD-EYE](Install-Autoware-and-AD-EYE): Download & set-up AD-EYE in your local computer. 
+- [Install VectorMapper](Install-VectorMapper)
+
+### AD-EYE Software
+
+- [Custom ROS messages in Matlab](Custom-ROS-messages-in-Matlab)
+- [Detection](Detection)
+- [Fault Injection](Fault-Injection)
+- [Fault Monitors](Fault-Monitors)
+- [Frame Description](Frame-Description)
+- [Software](Software)
+
+### Software Engineering Guides 
+
+- [Code Documentation](Code-Documentation)
+- [Convention](Conventions)
+- [Tools Setup](Tools-Setup)
+- [Version Control Process](Version-Control-Process)
+- [Version Control](Version-Control)
+- [C++ Node Architecture](nodeArchitectureCPP)
+
+#### Git
+- [How to use Git on Windows](How-to-use-Git-on-Windows)
+- [Git Commands](Git-Commands)
+- [Git LFS](Git-LFS)
+- [Git Statistics](Git-statistics)
+- [Redoing Git History](Redoing-Git-History)
+
+ 
+### Vector Mapping
+
+- [Create a vector map](Create-a-vector-map)
+- [Files Walkthrough](Files-Walkthrough)
+- [General Description VectorMapper](General-Description-VectorMapper)
+- [Raw Documents](Raw-documents)
+- [Vector Mapper](Vector-Mapper)
+- [Vector Mapper Rules](VectorMapper-Rules)
+
+### OpenSCENARIO
+
+- [Function Walkthrough](Function-Walkthrough)
+- [OpenSCENARIO](OpenSCENARIO)
+- [Run a test automation experiment](Run-a-test-automation-experiment)
+- [Running an OpenScenario](Running-an-OpenScenario)
+
+### NVIDIA Drive PX2 Guides
+
+- [NVIDIA Drive PX2 (DPX2)](NVIDIA-Drive-PX2-Hardware): This guide contains specifications of the NVIDIA Drive PX2 HW.  
+- [Reset DPX2 to factory settings](Reset-DPX2): List of steps to reset DPX2 to factory settings.  
+- [Install Autoware DPX2](Install-Autoware-PX2): List of steps to install and set up Autoware.ai on the drive PX2. **NOTE: Acording to the guide, this has not been tested since 2019.**  
+- [Install AD-EYE on DPX2](Install-AD-EYE-on-DPX2): List of steps to install and set up AD-EYE (w/ Autoware) on the drive PX2. It also contains encountered bugs and possible workarounds. 
+
+### FAQ
+
+- [Bug Autoware](BugAutoware)
+- [Known bugs and possible workarounds](Known-bugs-and-possible-workarounds)
+- [ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)
+- [Setup the DNS on a setup](Setup-the-DNS-on-a-setup)
+
+### Other Pages
+
+#### Creating from real world data
+
+- [Create a point cloud map from a rosbag](pointcloud_map_from_rosbag)  
+- [Create map from OpenStreetMap](Create-map-from-OpenStreetMap)  
+- [Add roads and actors to Pex file](Add-road-and-actors-to-Pex-file)  
+
+
+#### Working with City skylines
+
+- [Extraction of 3d models from Cities Skylines](Extraction-of-3d-models-from-Cities-Skylines-game-and-incorporation-in-PreScan)  
+- [Modding Cities Skylines game](Modding-Cities-Skylines-game)  
+
+#### Other
+
+- [ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)  
+- [Video creation](Video-creation)
+- [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe) 
+- [Store static objects layer in a file](Store-static-grid-map-layer-in-file)
+
+- [One Page Wiki](One-Page-Wiki)
+
+
+___
+<ins>
+How-to-use-Git-on-Windows.md
+</ins>
+
+
+### GIT
+
+To understand the basic workflow of GIT and GITHUB, you can follow this link.
+
+https://product.hubspot.com/blog/git-and-github-tutorial-for-beginners
+
+### GIT on Windows
+
+If you haven’t installed GIT already you can do it using this link.
+
+https://git-scm.com/downloads
+
+(Make sure you work with the latest version)
+
+Once, GIT has been installed locally, you need to set it up before you can start creating repositories. For that first open the Git Bash (from the Start button).
+
+<p align="center">
+</p>
+
+### To Clone a Repository from GitHub:
+
+Go to your repository on GitHub. In the top right above the list of files, open the Clone or download drop-down menu. Copy the URL for cloning over HTTPS.
+<p align="center">
+</p>
+
+
+Then go to the Git Bash and enter the following command in the terminal – git clone repository_url
+<p align="center">
+</p>
+
+
+The working directory should now have a copy of the repository from GitHub. It should contain a directory with the name of the repository, AD-EYE_Core. Change to the directory using this command.
+<p align="center">
+</p>
+
+### Configure GitHub Identity
+
+Configure your local Git installation to use your GitHub mail and name by entering the following
+<p align="center">
+</p>
+<p align="center">
+</p>
+
+
+
+
+Make sure to replace “github_username” and “useremail_address” with your own.
+
+The links given below will help you understand the difference between local and global configuration.
+
+https://stackoverflow.com/a/66108560 
+https://www.atlassian.com/git/tutorials/setting-up-a-repository/git-config
+
+Note:- Sometimes a case may arise where you cannot configure your name and mail. In that case use the following command 
+`git config --list`.
+ 
+This shows the indentity of the user that will appear with each commit. If it is not the good one, use one of the following two commands `git config --edit` or `git config --global --edit` to solve the issue.
+
+To know more about the git conventions and general rules go through the wiki page: https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Version-Control
+
+
+___
+<ins>
+Install-AD-EYE-on-DPX2.md
+</ins>
+
+
+# Install AD-EYE on DPX2
+
+The installation of AD-EYE on the Drive PX2 follows a similar procedure as in our computers with the dual setup. So far we have tested AD-EYE w/ the following configuration: 
+
+* Ubuntu version: 16.04
+* ROS: Kinetic
+* OpenCV: 2.4.9.1
+* CUDA: 9.2
+
+Below, steps are provided to install some of the dependencies (if different from the original links in the install guides [ADD REFERENCE HERE]) and how to tackle any errors or bugs you may encounter. After reseting the PX2 (w/ NVIDIA Drive OS), the system already comes w/ Ubuntu 16.04 and CUDA installed. 
+
+## Update your system
+
+For the DPX2, the first step is to make sure your system is up to date.
+
+- to download the latest updates:
+
+```
+sudo apt update
+``` 
+
+- to install them:
+
+```
+sudo apt upgrade
+``` 
+
+## CUDA
+
+Note that CUDA is already installed right after flashing the board with the NVIDIA DRIVE OS. To recognize it: 
+
+```
+echo "export PATH=/usr/local/cuda/bin/:\$PATH" >> ~/.bashrc
+echo "export LD_LIBRARY_PATH=/usr/local/cuda/targets/aarch64-linux/lib:\$LD_LIBRARY_PATH" >> ~/.bashrc
+
+source ~/.bashrc 
+nvcc -V # check the version of the CUDA compiler
+```
+
+## ROS Kinetic
+
+The main instructions can be followed in [Install-ROS-Kinetic](../install_guides/Install-ROS-Kinetic.md). 
+
+### Full list of steps:
+
+Make sure you follow the steps below one by one:
+
+- setup your `sources.list` & keys:
+
+```
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+
+sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+```
+
+- fetch updates & install libraries:
+
+```
+sudo apt-get update
+
+sudo apt-get install -y build-essential cmake python-pip
+
+sudo apt-get install -y checkinstall
+
+sudo apt-get install -y libavutil-ffmpeg54
+
+sudo apt-get install -y libswresample-ffmpeg1
+
+sudo apt-get install -y libavformat-ffmpeg56
+
+sudo apt-get install -y libswscale-ffmpeg3
+
+sudo apt-get install aptitude
+
+sudo aptitude install libssl-dev # follow instructions in the wiki for installing this library (and downgrade libssl-dev)
+
+sudo apt-get install -y libnlopt-dev freeglut3-dev qtbase5-dev libqt5opengl5-dev libssh2-1-dev libarmadillo-dev libpcap-dev gksu libgl1-mesa-dev libglew-dev
+```
+
+- Install ROS Kinetic and dependencies for building packages: 
+
+```
+sudo apt-get install -y ros-kinetic-desktop-full
+
+sudo apt-get install -y ros-kinetic-nmea-msgs ros-kinetic-nmea-navsat-driver ros-kinetic-sound-play ros-kinetic-jsk-visualization ros-kinetic-grid-map ros-kinetic-gps-common
+
+sudo apt-get install -y ros-kinetic-controller-manager ros-kinetic-ros-control ros-kinetic-ros-controllers ros-kinetic-gazebo-ros-control ros-kinetic-joystick-drivers
+
+sudo apt-get install -y ros-kinetic-camera-info-manager-py ros-kinetic-camera-info-manager
+
+sudo apt-get install -y python-rosdep python-rosinstall-generator python-wstool python-rosinstall build-essential
+
+sudo rosdep init
+rosdep update
+```
+
+- Environment setup (so that ROS is recognized):
+
+```
+echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
+
+### Errors you might meet:
+
+- If broken ROS dependencies show up when installing ROS, autoware or when running the simulation, they can be fixed by executing:
+
+```
+sudo apt install ros-kinetic-'name of package'
+```
+
+For instance, in our case we had a rviz package missing which got fixed by executing:
+
+```
+sudo apt install ros-kinetic-jsk-rviz-plugins
+```
+
+- When you run `sudo apt-get install ros-kinetic-desktop-full`, you might get this error: 
+
+```
+Reading package lists... Done
+
+Building dependency tree
+
+Reading state information... Done
+
+Some packages could not be installed. This may mean that you have requested an impossible situation or if you are using the unstable distribution that some required packages have not yet been created or been moved out of Incoming. The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:  ros-kinetic-desktop-full :
+
+Depends: ros-kinetic-desktop but it is not going to be installed
+
+Depends: ros-kinetic-perception but it is not going to be installed
+
+Depends: ros-kinetic-simulators but it is not going to be installed E: Unable to correct problems, you have held broken packages.
+```
+
+You should run `sudo apt-get install aptitude` and then `sudo aptitude install libssl-dev` to downgrade the version of `libssl-dev`. 
+
+NOTE: It's very important to notice the `0 to remove` of the provided solution below, if it is not, rerun this command again!
+
+```
+adeye@tegra-ubuntu:/etc/apt/sources.list.d$ sudo aptitude install libssl-dev
+The following NEW packages will be installed:
+  libssl-dev{b} libssl-doc{a} 
+0 packages upgraded, 2 newly installed, 0 to remove and 30 not upgraded.
+Need to get 1,077 kB/2,123 kB of archives. After unpacking 9,388 kB will be used.
+The following packages have unmet dependencies:
+ libssl-dev : Depends: libssl1.0.0 (= 1.0.2g-1ubuntu4.2) but 1.0.2g-1ubuntu4.5 is installed.
+The following actions will resolve these dependencies:
+
+     Keep the following packages at their current version:
+1)     libssl-dev [Not Installed]                         
+
+Accept this solution? [Y/n/q/?] n
+The following actions will resolve these dependencies:
+
+     Install the following packages:                                            
+1)     libssl-dev [1.0.2g-1ubuntu4 (xenial)]                                    
+
+     Downgrade the following packages:                                          
+2)     libssl1.0.0 [1.0.2g-1ubuntu4.5 (<NULL>, now) -> 1.0.2g-1ubuntu4 (xenial)]
+
+Accept this solution? [Y/n/q/?] y
+The following packages will be DOWNGRADED:
+  libssl1.0.0 
+The following NEW packages will be installed:
+  libssl-dev libssl-doc{a} 
+0 packages upgraded, 2 newly installed, 1 downgraded, 0 to remove and 30 not upgraded.
+Need to get 2,849 kB of archives. After unpacking 9,457 kB will be used.
+Do you want to continue? [Y/n/?] y
+Get: 1 http://ports.ubuntu.com/ubuntu-ports xenial/main arm64 libssl1.0.0 arm64 1.0.2g-1ubuntu4 [726 kB]
+Get: 2 http://ports.ubuntu.com/ubuntu-ports xenial/main arm64 libssl-dev arm64 1.0.2g-1ubuntu4 [1,046 kB]
+Get: 3 http://ports.ubuntu.com/ubuntu-ports xenial-security/main arm64 libssl-doc all 1.0.2g-1ubuntu4.15 [1,077 kB]
+Fetched 2,849 kB in 0s (5,572 kB/s)   
+Preconfiguring packages ...
+dpkg: warning: downgrading libssl1.0.0:arm64 from 1.0.2g-1ubuntu4.5 to 1.0.2g-1ubuntu4
+(Reading database ... 166815 files and directories currently installed.)
+Preparing to unpack .../libssl1.0.0_1.0.2g-1ubuntu4_arm64.deb ...
+Unpacking libssl1.0.0:arm64 (1.0.2g-1ubuntu4) over (1.0.2g-1ubuntu4.5) ...
+Selecting previously unselected package libssl-dev:arm64.
+Preparing to unpack .../libssl-dev_1.0.2g-1ubuntu4_arm64.deb ...
+Unpacking libssl-dev:arm64 (1.0.2g-1ubuntu4) ...
+Selecting previously unselected package libssl-doc.
+Preparing to unpack .../libssl-doc_1.0.2g-1ubuntu4.15_all.deb ...
+Unpacking libssl-doc (1.0.2g-1ubuntu4.15) ...
+Processing triggers for libc-bin (2.23-0ubuntu11) ...
+Processing triggers for man-db (2.7.5-1) ...
+Setting up libssl1.0.0:arm64 (1.0.2g-1ubuntu4) ...
+Setting up libssl-dev:arm64 (1.0.2g-1ubuntu4) ...
+Setting up libssl-doc (1.0.2g-1ubuntu4.15) ...
+Processing triggers for libc-bin (2.23-0ubuntu11) ...
+```
+
+## SSDCaffe
+
+The main steps for installing SSDCaffe are listed [here](../install_guides/Install-Caffe.md). 
+
+- Note that SSDCaffe requires OpenCV: 
+
+```
+sudo apt-get install libopencv-dev 
+```
+
+One can check if it is installed, using the following commands: 
+- check installed OpenCV libraries/dependencies
+
+`
+dpkg -l | grep libopencv 
+`
+
+- check OpenCV version:
+
+`
+pkg-config --modversion opencv  
+`
+
+- The remaining dependencies are installed w/ the steps bellow: 
+
+```
+sudo apt-get install libprotobuf-dev libleveldb-dev libsnappy-dev  
+
+sudo apt-get install libhdf5-serial-dev protobuf-compiler
+
+sudo apt-get install --no-install-recommends libboost-all-dev
+
+sudo apt-get install libgoogle-glog-dev
+
+sudo apt-get install liblmdb-dev
+
+sudo apt-get install libopenblas-dev
+``` 
+
+- Clone the SSDCaffe repository and switch to the recomended branch: 
+
+```
+git clone-b ssd https://github.com/weiliu89/caffe.git ssdcaffe
+
+cd ~/ssdcaffe
+
+git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
+```
+
+- Follow the [Install SSDCAFE](../install_guides/Install-Caffe.md) guide to modify the `Makefile` and `Makefile.config` files. 
+
+- Compile the library (so build is generated):
+
+```
+sudo make clean
+make all -j6
+make test -j6
+make runtest -j6
+
+make && make distribute # compile SSDCaffe
+``` 
+
+- Add build path to `~/.bashrc` file (so SSDCaffe is recognized):
+
+```
+echo "export LD_LIBRARY_PATH=/usr/local/cuda/lib64:/home/adeye/ssdcaffe/build/lib:\$LD_LIBRARY_PATH" >> ~/.bashrc
+source ~/.bashrc
+```
+
+### Errors you might meet:
+
+Most of the errors met during this installation process and their solutions can be found [Install SSDCaffe](../install_guides/Install-Caffe.md) guide. However, here we emphasize other errors that may occur when running AD-EYE: 
+
+- Fix error: 
+
+```
+Permission denied: "/home/adeye/ssdcaffe/results/SSD_512X512"   
+  [vision_ssd_detect-19] process has died
+```
+Solution: The path of the neural network in `vision_ssd_detect` is incorrect, it should be changed to the correct path. The path is set by the file `deploy.prototxt` which should be found in a path similar to what we found: `/home/adeye/AD-EYE_Core/AD-EYE/Data/ssdcaffe_models/AD-EYE_SSD_Model/SSD_512x512`. Note that we are assuming that `AD-EYE_Core` is in `/home/adeye/`. 
+
+The folder path code in `deploy.prototxt` can be found at lines 1821, 1824 and 1825. If you cannot find the file or line simply use the linux `grep` command, e.g. `grep -Hrn 'search term' path/to/files` where `path/to/files` can be omitted if you're already in the correct folder.
+
+- Fix error: 
+
+```
+[vision_ssd_detect-18] process has died...
+```
+
+Solution: If the methods given [here [CHANGE LINK]](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#fix-vision_ssd_detect-18-process-has-died) do not work, the following method can be tried: 
+
+1. create a file `caffe.conf` in the folder `/etc/ld.so.conf.d` 
+2. add the path of `libcaffe.so.1.0.0-rc3` (found in `/ssdcaffe/build/lib`) into the file `caffe.conf` 
+3. run `sudo ldconfig`
+
+**NOTE**:
+1. As a complement to the [modifications [CHANGE LINK]](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-CUDA-and-ssdCaffe#modifications) in the Makefiles, for the PX2, choose `sm=61` and `sm=62` 
+2. During the compilation process, `make runtest` will report several broken tests, but this won't cause a real error for the SSDCaffe not to work on DPX2.
+
+More information here: https://devtalk.nvidia.com/default/topic/1066619/errors-when-build-the-single-shot-detector-ssd-on-px2/
+
+## Autoware and AD-EYE
+
+In order to install autoware & AD-EYE, follow the main steps mentioned [here](../install_guides/Install-Autoware-and-AD-EYE.md). You may find other errors different than those mentioned there: 
+
+### Errors you might meet:
+
+- Missing package while building Autoware
+
+```
+CMake Error at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.cmake:83 (find_package):
+  Could not find a package configuration file provided by "nmea_msgs" with
+  any of the following names:
+
+    nmea_msgsConfig.cmake
+    nmea_msgs-config.cmake
+
+  Add the installation prefix of "nmea_msgs" to CMAKE_PREFIX_PATH or set
+  "nmea_msgs_DIR" to a directory containing one of the above files.  If
+  "nmea_msgs" provides a separate development package or SDK, be sure it has
+  been installed.
+Call Stack (most recent call first):
+  CMakeLists.txt:4 (find_package)
+
+
+---
+Failed   <<< autoware_bag_tools [9.69s, exited with code 1]
+Aborted  <<< op_simu [9.25s]
+Aborted  <<< libvectormap [20.2s]
+Aborted  <<< waypoint_follower [7min 16s]
+Aborted  <<< imm_ukf_pda_track [4min 25s]
+
+Summary: 26 packages finished [13min 6s]
+  2 packages failed: autoware_bag_tools object_map
+  4 packages aborted: imm_ukf_pda_track libvectormap op_simu waypoint_follower
+  10 packages had stderr output: astar_search autoware_bag_tools kitti_player map_file ndt_cpu ndt_gpu object_map pcl_omp_registration vector_map_server waypoint_follower
+  74 packages not processed
+```
+
+Solution: `sudo apt-get update`, and then followed by `sudo apt-get install -y 'your_missing_package_name'` (in this case it would be `sudo apt-get install ros-kinetic-nmea-msgs`. Note that some packages were not installed when `sudo apt-get install -y ros-kinetic-desktop-full` was executed).
+
+## Connection between DPX2 and Prescan (Windows) when testing AD-EYE
+
+If the connection/communication between the prescan computer (host) and the PX2 is not working but no error messages are displayed on the host computer, it is most likely due to the argument of the command used to setup the connection. The command used is `rosinit('IP_OF_COMPUTER')` where `IP_OF_COMPUTER` can either be the network address or the set name associated with the IP. Due to a Prescan bug, the command should always use the name which is, unless changed, `tegra-ubuntu`. 
+
+To associate the IP with a name add the IP address and name to the file `C:\Windows\System32\drivers\etc\hosts`.
+
+## Precautions for embedded system
+
+### Disk space
+
+The limited disk space of PX2 may cause errors during installation steps, so always keep an eye on the remaining space and clean up useless files. Some useful tips: 
+1. Download stuff on a mobile hard drive, but care about the dependencies if installed software on a mobile hard drive.
+2. Use `rosclean purge` to clean up the ros log files. For more information: http://wiki.ros.org/rosclean
+
+### Errors you might meet:
+
+- Error to fix: 
+
+`Fix "Package exfat-utils is...` (Hard drive cannot be recognized)
+
+Solution: 
+
+```
+sudo add-apt-repository "deb http://archive.ubuntu.com/ubuntu $(lsb_release -sc) universe"
+sudo add-apt-repository universe
+sudo apt-get update
+sudo apt-get install exfat-fuse exfat-utils 
+```
+
+Source: https://unix.stackexchange.com/questions/321494/ubuntu-16-04-package-exfat-utils-is-not-available-but-is-referred-to-by-anothe
+
+### Memory (RAM)
+
+Ubuntu 16.04 on DPX2 has less than 6 Gb RAM space, while Autoware installation may need more space. This process will always get stuck and finally terminated with errors, besides keeping applications with large RAM space occupied closing (e.g. browser)，swap space may be needed. 
+
+There is a trade-off between disk space and ram space, in our cases, we allocate 6-8 Gb (preferably 8 Gb) space for swapfile. Follow this [guide](https://devanswers.co/guide-creating-swap-space-ubuntu-16-04/) for creating a swap space. 
+
+## Measuring GPU utilization and performance 
+
+NVIDIA Nsight systems tools (including nvprof and nsight visual profiler) are performance tools provided by NVIDIA. They are part of the CUDA toolkit which should already be installed when the PX2 is flashed (the steps under Driver and CUDA, also given [here](https://docs.nvidia.com/sdk-manager/install-with-sdkm-drive/index.html))
+
+Note however, that the tools can only be used remotely to profile the PX2 via an SSH connection between the host and target hardware (PX2). If the PX2 is flashed using an SDK manager, on the host, the SDK manager will install the CUDA toolkit that matches the one installed on the target, it's important that they match (!). 
+
+The CUDA toolkits and nsight systems performance tools that can be downloaded directly from the website are not supported on the PX2. Please refer to the following link: https://devtalk.nvidia.com/default/topic/1052052/profiling-drive-targets/connection-error/
+
+Nvidia Nsight systems via SSH connection was not used here because the profiling process needs to be able to terminate and restart the application multiple times. This is problematic since we would need to terminate and restart the Prescan simulation as well, but this is difficult because we have no control or knowledge of when the tool is doing this.
+
+### Using nvprof and nsight visual profiler 
+
+You can generate a timeline using nvprof in the terminal, locally on the PX2. However, to visualise and get some statistics and recommendations of optimisations, use the host computer, import the timeline into a visual profiler to get some statistics on gpu utilisation of cuda applications (nodes).
+
+1. On target run:
+```
+nvprof --export-profile <path/to/file/timeline%p.prof> --profile-child-processes roslaunch adeye manager.launch
+```
+2. Move files to any directory of your choice on host: go to directory where the files are saved and run the following `/usr/local/cuda-9.2/libnvvp/nvvp <timeline#.prof>` where `<timeline#.prof>` with correct filename and `/usr/local/cuda-9.2/libnvvp/nvvp` is the path to the visual profiler in the CUDA toolkit installed by the SDK manager.
+
+For more information on nvprof and visual profiler refer to the NVIDIA documentation website: https://docs.nvidia.com/cuda/profiler-users-guide/index.html
+
+Please also note that `tegrastats` does not provide correct dGPU statistics on the Drive PX2. 
+
+### GPU memory usage
+
+By compiling the code in the file *_gpustats.cu_* and running the executable file, information about all present GPUs will be printed in the terminal followed by the memory usage in percentage for the currently used GPU. 
+
+To compile the code, execute the following command in the terminal. **Note** that CUDA has to be installed before doing this step.
+
+```
+nvcc /path to file/gpustats.cu -o gpustats
+```
+
+To execute the runnable file created, execute the following command:
+
+```
+./path to file/gpustats
+```
+
+As stated above, the program starts by retrieving and printing the info for the present GPUs. It does so by using a function from the CUDA Runtime API which returns a [cudaDeviceProp](https://docs.nvidia.com/cuda/archive/9.1/cuda-runtime-api/structcudaDeviceProp.html#structcudaDeviceProp) structure containing 69 data fields corresponding to the GPU. The function is executed on the host (CPU) and is stated as follows.
+
+```
+cudaGetDeviceProperties(cudaDeviceProp* prop, int  device)
+```
+
+where `prop` is a pointer to a `cudaDeviceProp` struct and `device` is an integer that encodes the ID of the wanted device. More information on what data fields are available in the structure and about the function could be found [here](https://docs.nvidia.com/cuda/archive/9.1/cuda-runtime-api/group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g1bf9d625a931d657e08db2b4391170f0).
+
+After retrieving and printing the GPU info the program continues into a loop that retrieves the free and total device memory which is used to later calculate the used memory. Before calculating and printing the memory usage the program retrieves the device currently being used. More information can be found in the [CUDA Runtime API](https://docs.nvidia.com/cuda/archive/9.1/cuda-runtime-api/index.html) guide from NVIDIA. 
 
 
 
@@ -1783,13 +2879,17 @@ ___
 * [Install Matlab](Install-Matlab)  
 * [Install PreScan](Install-PreScan)  
 * [PreScan Code Generator](PreScan-Code-Generator)
+* [Generate the custome ROS messages in Matlab](Custom-ROS-messages-in-Matlab)
 
 #### Linux
 * [Configure PC name and user](Configure-PC-name-and-user-account)  
 * [Install ROS Kinetic](Install-ROS-Kinetic)  
-* [Install CUDA and ssdCaffe](Install-CUDA-and-ssdCaffe)  
+* [Install CUDA and graphics drivers](Install-CUDA-and-graphics-drivers)  
+* [Install Caffe](Install-Caffe)
 * [Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)  
 * [Install VectorMapper](Install-VectorMapper)
+
+[Setup host names](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Setup-host-names)
 
 ___
 ## One Computer Setup
@@ -1847,13 +2947,15 @@ Get all the Autoware repositories
     sudo apt-get update
     sudo apt-get install -y python-catkin-pkg python-rosdep ros-$ROS_DISTRO-catkin gksu
     sudo apt-get install -y python3-pip python3-colcon-common-extensions python3-setuptools python3-vcstool
-    sudo apt-get install openni2-doc openni2-utils openni-doc openni-utils libopenni0 libopenni-sensor-pointclouds0 libopenni2-0 libopenni-sensor-pointclouds-dev libopenni2-dev libopenni-dev
+    sudo apt-get install openni2-doc openni2-utils openni-doc openni-utils libopenni0 libopenni-sensor-pointclouds0 libopenni2-0 libopenni-sensor-pointclouds-dev libopenni2-dev libopenni-dev libproj-dev
     pip3 install -U setuptools
 
 ##### Install dependencies using rosdep
 
-    rosdep update
+    rosdep update --rosdistro=kinetic
     rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
+
+If one gets issues rosdep, due to an outdated version of rospkg, an update can be made using `pip install rospkg==required_version`
 
 ##### Compile the workspace
 
@@ -1919,6 +3021,8 @@ ___
 Install-Autoware-PX2.md
 </ins>
 
+
+# NOTE: THIS GUIDE IS OUTDATED SINCE 2019 (STEPS BELOW NEED TO BE REVISED) - KEPT NOW FOR REFERENCE
 
 # Updates
 Ubuntu 16.04 with proposed packages 2018/10/22:
@@ -2054,138 +3158,69 @@ https://github.com/CPFL/Autoware/wiki/Source-Build
 
 https://github.com/CPFL/Autoware/blob/master/docs/en/installation_with_drivepx2.md
 
+
 ___
 <ins>
-Install-CUDA-and-ssdCaffe.md
+Install-Caffe.md
 </ins>
 
-
-Installation of NVIDIA Driver, CUDA and cuDNN
-=============================================
-
-
-Disable Nouveau (default graphic driver on Ubuntu)
---------------------------------------------------
-1. Open `/etc/modprobe.d/blacklist-nouveau.conf` and add the following lines:
-   ```bash
-   blacklist nouveau
-   options nouveau modeset=0
-   ```
-   Save it (`sudo` privilege may be required).
-
-2. Execute `$sudo update-initramfs -u` and reboot system.
-
-
-Install NVIDIA GPU Driver
--------------------------
-(You can download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Download/index.aspx>)
-
-1. If graphical login-screen appears, press `[Alt] + [Ctrl] + [F1]` and login by virtual console (CUI environment).
-
-2. Execute `$sudo service lightdm stop` to kill X server temporarily.
-
-3. Remove all nvidia packages: `$sudo apt-get remove --purge nvidia*`.
-
-4. Execute `$sudo sh NVIDIA-*.run`  or `$sudo sh NVIDIA-*.run --no-opengl-files` (on laptops that have both integrated graphic card and NVIDIA-GPU).
-
-    _NOTE:_
-    **DO NOT run the NVIDIA configuration for X windowing system at the end of the installation of the GPU driver on laptop**,
-    since your integrated graphic card will be used to display the desktop.
-    The NVIDIA card will run whenever needed automatically.
-
-5. Reboot system
-
-
-Install CUDA
-------------
-(You can download the CUDA installer later (.run file) from <https://developer.nvidia.com/cuda-downloads>. Take a version <= 10.0 to avoid issues with autoware)
-
-1. Execute `$sudo sh cuda_***.run`
-   You don't have to install GPU driver contained in CUDA installer as you have already installed the latest one in the previous section.
-
-2. Once the installation completes, export PATH and LD_LIBRARY_PATH according to the installer message.
-   EX.
-   open `~/.bashrc` with your favorite text editor and add these two lines:
-   ```bash
-   export PATH=/usr/local/cuda/bin:$PATH
-   export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
-   ```
-
-Some additional packages may be required in order to fully compile CUDA samples:
-`$sudo apt-get install freeglut3-dev build-essential libx11-dev libxmu-dev libxi-dev libgl1-mesa-glx libgl1-mesa-dev`
-
-If you receive a compiler error such as `/usr/bin/ld: cannot find -lGL`, this command may resolve it:
-```bash
-$sudo ln -s /usr/lib/libGL.so.1 /usr/lib/libGL.so
-```
-
-Source: https://github.com/autowarefoundation/autoware/wiki/NVIDIA-Driver
-
-https://web.archive.org/web/20190620095443/https://github.com/autowarefoundation/autoware/wiki/NVIDIA-Driver
-
-
-Install cuDNN
--------------
-
-CuDNN could be useful if you have to do heavy GPU computation (like Deep Learning stuff). Everything's really well explained in the source link and no bugs were encountered during the installation and verification process.
-
-Source: https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html
-
-https://web.archive.org/save/https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html
 
 Install SSDCAFE
 =========================
 
 1. Complete the [pre-requisites](http://caffe.berkeleyvision.org/install_apt.html). Make sure the version of OpenCV that you've installed is at least 2.4.10.
 
-**NOTE:** From this step, you can download a script to automatically install ssdCaffe. This script is located in the dev branch, in the Helper Script folder. **WARNING:** For it to work, you have to have installed cuDNN (see previously) and openCV must be version 2. If you have version 3, this is not a big issue as you can modify a file to take this into account (see the script for further information). If the installation doesnt work, it may be because of the line `make distribute` which can be responsible for some bugs (especially when opencv version 2.x is installed). You should comment out this particular line **if** the installation doesnt work.
+**NOTE:** From this step, you can download a script to automatically install ssdCaffe. This script is located in the dev branch, in the Helper Script folder.
+
+**WARNING:** For it to work, you have to have installed cuDNN (see previously) and openCV must be version 2. If you have version 3, this is not a big issue as you can modify a file to take this into account (see the script for further information). If the installation doesnt work, it may be because of the line `make distribute` which can be responsible for some bugs (especially when opencv version 2.x is installed). You should comment out this particular line **if** the installation doesnt work.
 
 
 
 2. Clone the SSD Caffe fork in your home directory (CMake files will be looking for it there).
-```
-% git clone -b ssd https://github.com/weiliu89/caffe.git ssdcaffe
-% cd ssdcaffe
-% git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
+```bash
+git clone -b ssd https://github.com/weiliu89/caffe.git ssdcaffe
+cd ssdcaffe
+git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
 ```
 
-3. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
-
-4. Compile Caffe:
+3. Delete out `-gencode arch=compute_20,code=sm_20 \` and `-gencode arch=compute_20,code=sm_21 \` in Makefile.config and add `-gencode arch=compute_75,code=sm_75 \` if using a RTX 2080 (the codes matching different GPU achitectures can be found [here](https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/)).
+Append `/usr/include/hdf5/serial/` to `INCLUDE_DIRS` at line 92 in `Makefile.config`.
+```patch
+--- INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include
++++ INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include /usr/include/hdf5/serial/
 ```
+
+Modify `hdf5_hl` and `hdf5` to `hdf5_serial_hl` and `hdf5_serial` at line 181 in `Makefile`
+```patch
+--- LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_hl hdf5
++++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial
+```
+
+Finally, run the following commands:
+
+```bash
+sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
+sudo apt-get install libgflags-dev libgoogle-glog-dev liblmdb-dev
+``` 
+
+4. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
+
+5. Compile Caffe:
+```bash
 make && make distribute
 ```
 
-5. Add the following line to the .bashrc file:
-```
+6. Add the following line to the `~/.bashrc` file:
+```bash
 export LD_LIBRARY_PATH=/home/adeye/ssdcaffe/build/lib:$LD_LIBRARY_PATH
 ```
 
-Once compiled, run from the terminal, or launch from RunTimeManager:
 
-```
-% roslaunch vision_ssd_detect vision_ssd_detect network_definition_file:=/PATH/TO/deploy.prototxt pretrained_model_file:=/PATH/TO/model.caffemodel
-```
-Remember to modify the launch file located inside
-`AUTOWARE_BASEDIR/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/launch/vision_ssd_detect.launch`
-and point the network and pre-trained models to your paths.
-
-
-## Launch file params
-
-|Parameter| Type| Description|Default|
-----------|-----|--------|---|
-|`use_gpu`|*Bool* |Whether to use or not GPU acceleration.|`true`|
-|`gpu_device_id`|*Integer*|ID of the GPU to be used.|`0`|
-|`score_threshold`|*Double*|Value between 0 and 1. Defines the minimum score value to filter detections.|`0.5`|
-|`network_definition_file`|*String*|Path to the prototxt file .|`$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/deploy.prototxt`|
-|`pretrained_model_file`|*String*|Path to the prototxt file .|`$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/VGG_VOC0712_SSD_512x512_iter_120000.caffemodel`|
-|`camera_id`|*String*|Camera ID to subscribe, i.e. `camera0`|`/`|
-|`image_src`|*String*|Name of the image topic to subscribe to|`/image_raw`|
 
 Source: http://caffe.berkeleyvision.org/installation.html#compilation
 
 https://web.archive.org/web/20190703125543/http://caffe.berkeleyvision.org/installation.html
+
 
 ## Notes
 
@@ -2197,22 +3232,7 @@ Open the file `$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/deploy.prototxt`
 
 Source: https://github.com/autowarefoundation/autoware/blob/master/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/README.md
 
-### Modifications
-Comment out “-gencode arch=compute_20,code=sm_20 \” in Makefile.config.
-_NOTE: Removing the next line containing "...compute_20..." may also be necessary._
 
-sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
-
-sudo apt-get install libgflags-dev libgoogle-glog-dev liblmdb-dev
-
-### LMDB issues:
-Problem:
-
-    In file included from src/caffe/util/db.cpp:3:0:
-    ./include/caffe/util/db_lmdb.hpp:8:18: fatal error: lmdb.h: No such file or directory
-    compilation terminated.
-
-Solution: Run `sudo apt-get install liblmdb-dev`
 
 ### Make: protoc issue:
 Problem:
@@ -2229,13 +3249,13 @@ Your machine may report the following error when compiling Caffe even though `li
 This is because of change of default path and name of `hdf5` head files and libraries in Ubuntu 15.10. To solve this problem, we can simply modify `Makefile` files.
 
 Append `/usr/include/hdf5/serial/` to `INCLUDE_DIRS` at line 92 in `Makefile.config`.
-```
+```patch
 --- INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include
 +++ INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include /usr/include/hdf5/serial/
 ```
 
 Modify `hdf5_hl` and `hdf5` to `hdf5_serial_hl` and `hdf5_serial` at line 181 in `Makefile`
-```
+```patch
 --- LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_hl hdf5
 +++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial
 ```
@@ -2245,7 +3265,7 @@ Source: https://gist.github.com/wangruohui/679b05fcd1466bb0937f#fix-hdf5-naming-
 ### Fix "undefined reference to boost:: ..."
 
 Just add `boost_regex` to the `LIBRARY` line (line 181) in `Makefile`.
-```
+```patch
 --- LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial
 +++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial
 ```
@@ -2273,7 +3293,7 @@ Which can be fixed by adding `opencv_imgcodecs` to the _LIBRARIES_
 ### Fix "numpy/arrayobject.h: No such file or directory"
 
 Add to `Makefile.config` the path where numpy is installed line 64. In my case, I had to do the following change:
-```
+```patch
 --- PYTHON_INCLUDE := /usr/include/python2.7 \
 		/usr/lib/python2.7/dist-packages/numpy/core/include \
 +++ PYTHON_INCLUDE := /usr/include/python2.7 \
@@ -2291,7 +3311,7 @@ In some cases, the library `libcaffe.so.1.0.0-rc3` is not found at execution tim
 
 In the bashrc file, in addition to the CUDA path in the LD_LIBRARY_PATH variable, add the path to the file `libcaffe.so.1.0.0-rc3` and separate the two paths with a colon. For me, it was:
 
-```
+```bash
 export LD_LIBRARY_PATH=/usr/local/cuda/lib64:/home/adeye/ssdcaffe/build/lib:$LD_LIBRARY_PATH
 ```
 
@@ -2302,9 +3322,9 @@ Error :
 ./include/caffe/common.hpp:_numberofline_:_numberofline_ fatal error: gflags/gflags.h **OR** glog/logging.h: No such file or directory compilation terminated
 recipe for target build_release/src/caffe/net.o failed`
 
-Fix : sudo apt-get install libgflags-dev 
+Fix : `sudo apt-get install libgflags-dev` 
 and
-sudo apt install libgoogle-glob-dev
+`sudo apt install libgoogle-glob-dev`
 
 ### Fix opencv_imgcodecs opencv_videoio issues:
 
@@ -2315,11 +3335,141 @@ collect2: error: ld returned 1 exit status
 Makefile:_numberofline_: recipe for target .build_release/lib/libcaffe.so.1.0.0-rc5 failed
 make: *** [.build_release/lib/libcaffe.so.1.0.0-rc5] Error 1`
 
-Fix : Open the **Makefile** with your favorite text editor and locate the following line: `LIBRARIES += glog gflags ....` and add opencv_imgcodecs to it
+Fix : Open the **Makefile** with your favorite text editor and locate the following line: `LIBRARIES += glog gflags ....` and add `opencv_imgcodecs` to it
 
 ### Issue about the new models
 
 https://github.com/autowarefoundation/autoware/issues/1020
+
+
+
+
+## Autoware details
+
+#### Run the node
+
+
+<details>
+  <summary>Click to expand</summary>
+Once compiled, run from the terminal, or launch from RunTimeManager:
+
+```bash
+roslaunch vision_ssd_detect vision_ssd_detect network_definition_file:=/PATH/TO/deploy.prototxt pretrained_model_file:=/PATH/TO/model.caffemodel
+```
+Remember to modify the launch file located inside
+`AUTOWARE_BASEDIR/ros/src/computing/perception/detection/vision_detector/packages/vision_ssd_detect/launch/vision_ssd_detect.launch`
+and point the network and pre-trained models to your paths.
+</details>
+
+#### Launch file params
+
+<details>
+  <summary>Click to expand</summary>
+
+|Parameter| Type| Description|Default|
+----------|-----|--------|---|
+|`use_gpu`|*Bool* |Whether to use GPU acceleration.|`true`|
+|`gpu_device_id`|*Integer*|ID of the GPU to be used.|`0`|
+|`score_threshold`|*Double*|Value between 0 and 1. Defines the minimum score value to filter detections.|`0.5`|
+|`network_definition_file`|*String*|Path to the prototxt file|`$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/deploy.prototxt`|
+|`pretrained_model_file`|*String*|Path to the pcaffemodel file|`$SSDCAFFEPATH/models/VGGNet/VOC0712/SSD_512x512/VGG_VOC0712_SSD_512x512_iter_120000.caffemodel`|
+|`camera_id`|*String*|Camera ID to subscribe, i.e. `camera0`|`/`|
+|`image_src`|*String*|Name of the image topic that should be subscribe to|`/image_raw`|
+</details>
+
+***
+##### Next step: [Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)  <br/>Back to the overview: [Installation](Installation)
+
+___
+<ins>
+Install-CUDA-and-graphics-drivers.md
+</ins>
+
+
+Installation of NVIDIA Driver, CUDA and cuDNN
+=============================================
+
+
+Disable Nouveau (default graphic driver on Ubuntu)
+--------------------------------------------------
+1. Open `/etc/modprobe.d/blacklist-nouveau.conf` and add the following lines:
+   ```bash
+   blacklist nouveau
+   options nouveau modeset=0
+   ```
+   Save it (`sudo` privilege may be required).
+
+2. Run `sudo update-initramfs -u` and reboot system.
+
+
+Install NVIDIA GPU Driver
+-------------------------
+Download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Download/index.aspx>
+
+1. Set the default run level on your system such that it will boot to a VGA console, and not directly to X. Doing so will make it easier to recover if there is a problem during the installation process. On Ubuntu:
+<br>Before installation:
+   ```
+   sudo systemctl enable multi-user.target
+   sudo systemctl set-default multi-user.target
+   ```
+   After installation has succeeded:
+   ```
+   sudo systemctl enable graphical.target
+   sudo systemctl set-default graphical.target
+   ```
+2. If graphical login-screen appears, press `[Alt] + [Ctrl] + [F1]` and login in the tty.
+
+3. Run `sudo service lightdm stop` to kill the X server temporarily.
+
+4. Remove all nvidia packages: `sudo apt-get remove --purge nvidia*`.
+
+5. Run `sudo sh NVIDIA-*.run`  or `$sudo sh NVIDIA-*.run --no-opengl-files` (on laptops that have both integrated graphic card and NVIDIA-GPU).
+
+    _NOTE:_
+    **DO NOT run the NVIDIA configuration for X windowing system at the end of the installation of the GPU driver on laptop**,
+    since the integrated graphic card will be used to display the desktop.
+    The NVIDIA card will run whenever needed automatically.
+
+5. Reboot system
+
+
+Install CUDA
+------------
+Download a CUDA installer (.run file) from <https://developer.nvidia.com/cuda-downloads> with a version <= 10.0 to avoid issues with autoware.
+
+1. Run `sudo sh cuda_***.run`
+   Do not install GPU driver contained in CUDA installer since you have already installed the latest one in the previous section.
+
+2. Once the installation completes, export `PATH` and `LD_LIBRARY_PATH` according to the installer message.
+   EX.
+   open `~/.bashrc` and add these two lines:
+   ```bash
+   export PATH=/usr/local/cuda/bin:$PATH
+   export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+   ```
+
+Some additional packages may be required in order to compile the CUDA samples:
+`sudo apt-get install freeglut3-dev build-essential libx11-dev libxmu-dev libxi-dev libgl1-mesa-glx libgl1-mesa-dev`
+
+If you receive a compiler error such as `/usr/bin/ld: cannot find -lGL`, this command may resolve it:
+```bash
+sudo ln -s /usr/lib/libGL.so.1 /usr/lib/libGL.so
+```
+
+Source: https://github.com/autowarefoundation/autoware/wiki/NVIDIA-Driver
+
+https://web.archive.org/web/20190620095443/https://github.com/autowarefoundation/autoware/wiki/NVIDIA-Driver
+
+
+Install cuDNN
+-------------
+
+CuDNN could be useful if you have to do heavy GPU computation (like Deep Learning stuff). Everything's really well explained in the source link and no bugs were encountered during the installation and verification process.
+
+Source: https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html
+
+https://web.archive.org/save/https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html
+
 
 
 
@@ -2378,15 +3528,18 @@ Check the CUDA Toolkit version:
 
 Verify the ability to compile cuda samples:
 
-        cd ~/
-        apt-get install cuda-samples-10-0 -y #if not installed
-        cd /usr/local/cuda-10.0/samples
-        make
-
+```bash
+cd ~/
+apt-get install cuda-samples-10-0 -y #if not installed
+cd /usr/local/cuda-10.0/samples
+make
+```
 
 Run CUDA GPU jobs by executing the ``deviceQuery`` program:
 
-
+<details>
+  <summary>Click to see the command and the expected result</summary>
+  
     $ '/usr/local/cuda-10.0/samples/bin/x86_64/linux/release/deviceQuery' 
          /usr/local/cuda-10.0/samples/bin/x86_64/linux/release/deviceQuery Starting...
 
@@ -2432,6 +3585,7 @@ Run CUDA GPU jobs by executing the ``deviceQuery`` program:
 
          deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 10.2, CUDA Runtime Version = 10.0, NumDevs = 1
          Result = PASS
+</details>
 
 
 
@@ -2440,7 +3594,7 @@ If either the compilation or the ``deviceQuery`` program fail then there is an i
 source: https://xcat-docs.readthedocs.io/en/stable/advanced/gpu/nvidia/verify_cuda_install.html
 
 ***
-##### Next step: [Install Autoware and AD EYE](Install-Autoware-and-AD-EYE)<br/>Back to the overview: [Installation](Installation)
+##### Next step: [Install Caffe](Install-Caffe)<br/>Back to the overview: [Installation](Installation)
 
 ___
 <ins>
@@ -2482,16 +3636,31 @@ Install-PreScan.md
 </ins>
 
 
-The four installation files are in the box folder: https://kth.app.box.com/folder/53896402743. They must be placed on the desktop and the .exe one should be ran.
+The four installation files are in the box folder: https://kth.app.box.com/folder/53896402743. They need to be extracted and the .exe one should be ran.
 
 The user defined library folder directory should be set to `AD_EYE_Core\Prescan_models`.
 
-The MATLAB application directory should be `C:\Program Files\MATLAB\R2019a`
+[](https://gits-15.sys.kth.se/melissac/Picture/blob/master/User%20defined%20library%20directory.PNG)
+
+The generic model directory should be `C:\Users\Public\Documents\Prescan\GenericModels`.
+
+[](https://gits-15.sys.kth.se/melissac/Picture/blob/master/Generic%20models%20directory.PNG)
+
+The MATLAB application directory should be `C:\Program Files\MATLAB\R2019a`.
+
+[](https://gits-15.sys.kth.se/melissac/Picture/blob/master/Matlab%20application%20directory.PNG)
 
 The experiments directory should be set to `AD-EYE_Core\AD-EYE\Experiments`.
 
-License string: 26000@licensa.iip.kth.se
+[](https://gits-15.sys.kth.se/melissac/Picture/blob/master/Experiment%20directory.PNG)
 
+The scenario extraction should be unticked.
+
+[](https://gits-15.sys.kth.se/melissac/Picture/blob/master/Untick%20extraction.PNG)
+
+License string: 28000@licensb.iip.kth.se
+
+[](https://gits-15.sys.kth.se/melissac/Picture/blob/master/License%20string.PNG)
 
 
 ***
@@ -2505,36 +3674,45 @@ Install-ROS-Kinetic.md
 
 
 ## Setup your sources.list
-`sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'`
+```bash
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+```
 
 ## Set up your keys
-`sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654`
+```bash
+sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+```
 
 ## Installation
-`sudo apt-get update`
-
-`sudo apt-get install ros-kinetic-desktop-full`
+```bash
+sudo apt-get update
+sudo apt-get install ros-kinetic-desktop-full
+```
 
 ## Initialize rosdep
-`sudo rosdep init`
-
-`rosdep update`
+```bash
+sudo rosdep init
+rosdep update
+```
 
 ## Environment setup
-`echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc`
-
-`source ~/.bashrc`
+```bash
+echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
 
 ## Dependencies for building packages
 
-`sudo apt install python-rosinstall python-rosinstall-generator python-wstool build-essential`
+```bash
+sudo apt install python-rosinstall python-rosinstall-generator python-wstool build-essential
+```
 
 ## Source
 http://wiki.ros.org/kinetic/Installation/Ubuntu
 
 
 ***
-##### Next step: [Install CUDA and ssdCaffe](Install-CUDA-and-ssdCaffe)<br/>Back to the overview: [Installation](Installation)
+##### Next step: [Install CUDA and graphics drivers](Install-CUDA-and-graphics-drivers) <br/>Back to the overview: [Installation](Installation)
 
 ___
 <ins>
@@ -2554,6 +3732,7 @@ This will clone the `Pex_Data_Extraction` (vector mapper) repository which is a 
 
     sudo apt install python3-pip
     pip3 install --upgrade pip
+    pip3 install progress
     python3 -m pip install numpy
     python3 -m pip install bezier (if not not working try pip3 install bezier==0.9.0)
     python3 -m pip install matplotlib
@@ -2675,6 +3854,13 @@ Computer Specifications
 Tutorial: https://www.youtube.com/watch?v=JBEzshbGPhQ (guide for ACS Kernel patch)
 
 
+Issue Building Autoware: missing libEGL.so
+-------------------------
+
+If there is an issue while trying to build autoware that mentions a missing `ligEGL.so` reinstall the graphics driver, reboot and build Autoware again.
+
+
+
 
 
 
@@ -2684,9 +3870,262 @@ Known-bugs-and-possible-workarounds.md
 </ins>
 
 
+## Known issues
+
+| Symptom | Simulink  | PreScan  | ROS | Vector Map | Git | PC setup |
+|---|---|---|---|---|---|---|
+| Car is not moving  | [2](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-2-the-car-cant-move-because-the-position-mode-in-simulink-is-ticked) |  | [1](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-1-ros-has-the-wrong-map-loaded-because-another-roscore-is-running-with-old-parameters), [3](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-3-rviz-shows-a-wrong-map)  |  |  |  |
+| Simulink stuck on initialization |  |  |  |  |  |  |
+| PreScan model table missing | [8](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-8-error-while-trying-to-generate-compilation-sheet-on-PreScan) |  |  |  |  |  |
+| Error with array sizes | [4](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-4-ros-array-size-error) |  | [4](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-4-ros-array-size-error) |  |  |  |
+| Wrong map / no map displayed in Rviz |  |  | [1](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-1-ros-has-the-wrong-map-loaded-because-another-roscore-is-running-with-old-parameters), [3](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-3-rviz-shows-a-wrong-map) |  |  |  |
+| Wrong orientation of goal | [5](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-5-goal-has-a-wrong-orientation) | [5](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-5-goal-has-a-wrong-orientation) |  |  |  |  |
+| Error generating vector map |   | [6](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-6-Error-while-trying-to-generate-the-vector-map)|     | [6](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-6-Error-while-trying-to-generate-the-vector-map)|   |  |
+MATLAB doesn't open from PreScan | | [7](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-7-matlab-doesnt-open-from-prescan)  | | | |  |
+| Error generating pointcloud map | [9](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-9-Error-while-trying-to-generate-the-pointcloud-map) |  |  |  |  |  |
+| Issue with pip | [10](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-10-issue-with-pip-the-pip-version-is-too-recent) |  |  |  |  |  |
+
+
+## Issue 1: ROS has the wrong map loaded because another Roscore is running with old parameters
+
+> What are the symptoms?
+
+The simulation started (you see the car and sensor data in Rviz) and you have changed the `world_name` parameter in the launch files `my_map.launch` and `SSMP.launch`. The car is not moving and you get an error about the global planner being unable to find a path. In Rviz you do not see any vector map / point cloud map or you see the wrong one.
+
+> How to know if I have this specific issue?
+
+
+Stop the `roslaunch adeye manager_simulation.launch` with a `ctrl + c` and run the command `rosnode list`. Two outcomes are possible:
+- you see `ERROR: Unable to communicate with master!`. You co not have this issue
+- you see a list of node: you have this issue, see below to fix it
+
+> How do I fix it?
+
+Run the following two commands:
+```
+rosnode kill -a   #kills all nodes
+killall rosmaster #kills the roscore
+```
+
+
+
+
+
+## Issue 2: The car can't move because the position mode in Simulink is ticked.
+
+> What are the symptoms?
+
+The simulation started (you see the car and sensor data in Rviz) and you have changed the world_name parameter in the launch files `my_map.launch` and `SSMP.launch`. The car is not moving and you can see the blue planning path. The state of the car is forward.
+
+
+> How to know if I have this specific issue?
+
+Check if you have all the nodes that should be running, use command rqt_graph for base map and one for your map and see if there are any differences. Run the command `rosnode info /pure_pursuit` and `rostopic echo /TwistS`. If the node is alive and you can see message on `/TwistS`, you  are likely to have this issue.
+
+> How do I fix it?
+
+From the Simulink side, enter the dynamic empty block in ego car, double click the `MuxState` block and untick the position mode. 
+
+
+
+
+
+## Issue 3: RViz shows a wrong map 
+
+> What are the symptoms?
+
+The simulation has started and is visible in Rviz but it shows another road map. There is no blue planning path since the road map is not the good one.
+
+> How to know if I have this specific issue?
+
+Rviz shows a road map but it is the wrong map.
+
+> How do I fix it?
+
+Update the `world_name` parameter in the launch files `my_map.launch` and `SSMP.launch` with the name of your world.
+
+
+
+
+
+## Issue 4: ROS array size error
+
+> What are the symptoms?
+
+When you run a simulation for the first time you get an error saying "Error in port widths or dimensions. Output port X is a one dimensional vector with Y elements." "Error in port widths or dimensions. Input port Z is a one dimensional vector with W elements." where ports X and Z are connected.
+
+> How to know if I have this specific issue?
+
+Simulation stops due to the above error.
+
+> How do I fix it?
+
+Some of the messages sent in Simulink exceed the maximum array size and have to be manually modified the first time that the simulation is going to be executed in a computer.
+The message length can be modified in _tools_ > _Robotic Operating System_ > _Manage array sizes_.
+To modify the parameters, untick _Use default limits for this message types_.
+The parameters that need to be changed are:
+
+| Message type | Array property | Maximum length |
+| :-: | :-: | :-: |
+| sensor_msgs/Image | Data | 2073600 |
+| sensor_msgs/Image | Encoding | 4 |
+| std_msgs/Float32MultiArray | Data | 57600 |
+
+
+
+
+
+## Issue 5: Goal has a wrong orientation
+
+> What are the symptoms?
+
+When you run the simulation, you notice on Rviz that the blue path doesn't follow the road lane untill the goal.
+
+> How to know if I have this specific issue?
+
+Rviz opens correctly and shows the car sensors data and the car moves but the blue path to the goal is incorrect and doesn't follow the road lane near the goal.
+
+> How do I fix it?
+
+Make sure that the orientation of the goal that you set in the ROS Send Goal block is correct. In Prescan, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car orientation, only the Euler angle around z has should be non zero. To get the quaternions, check the following [website](https://quaternions.online/). Enter the x, y and z values as the Euler Angles and click on Apply Rotation to get the Quaternion values. To make sure that the goal orientation is correct, check that the blue path is drawn correctly on the road lane till the goal point.
+
+## Issue 6: Error while trying to generate the vector map
+
+> What are the symptoms?
+
+You have created the world in Prescan and are trying to generate the vector map from the Ubuntu system. You have modified the variable `PEX_FILE_LOCATION` in the file `main.py` in `AD-EYE_Core/Pex_Data_Extraction/pex2csv` to add the path to the pex file that should be transformed into a vector map. But still, the vector map is not generated. 
+
+> How to know if I have this specific issue?
+
+
+While you are trying to run the command `python3 main.py`, you are getting an error similar to the figure below.
+
+<p align="center">
+</p>
+
+
+> How do I fix it?
+
+Ensure that you have followed the rules for creating the vector map given in https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/VectorMapper-Rules. 
+Check whether the roads connected to roundabouts and spiral roads are aligned properly according to the rules.
+
+
+## Issue 7: MATLAB doesn't open from PreScan
+> What are the symptoms?
+
+When you need to open MATLAB & Simulink from PreScan by clicking on Invoke Simulation Run Mode.
+
+> How to know if I have this specific issue?
+
+Try to open MATLAB through Start Button.
+
+> How do I fix it?
+
+There are two possible ways to solve this issue.
+1. - Restart the system. If this method doesn't work then jump to the second possible way.
+
+2. - First, Browse to the following folder: ``` C:\Users\adeye\AppData\Roaming\MathWorks\MATLAB ```
+   - Second, Delete or rename the folder for your release of MATLAB, e.g R2020b. Do not remove any folder that ends with "_licenses".
+   - Third, Restart MATLAB.
+
+
+For more information, visit this website: ``` https://www.mathworks.com/matlabcentral/answers/97167-why-will-matlab-not-start-up-properly-on-my-windows-based-system#answer_106517 ```
+
+
+## Issue 8: Error while trying to generate compilation sheet on PreScan
+> What are the symptoms?
+
+On simulink, you can't generate compilation sheet.
+
+> How to know if I have this specific issue?
+
+Matlab send you the error as follow on the picture (it can also be in the terminal):
+
+<p align="center">
+</p>
+
+> How do I fix it?
+
+On Matlab, you have to go in the folder of the simulink file you are about to run. To do so, you just have to double click on the folder in the left section.
+
+
+<p align="center">
+</p>
+
+
+## Issue 9: Error while trying to generate the pointcloud map
+
+> What are the symptoms ?
+
+While running the mapping experiment, Simulink prints the following error stating that the pcd file cannot be opened:
+
+<p align="center">
+</p>
+
+> How to know if I have this specific issue?
+
+The `Pointcloud_Files` folder does not exists in your simulation world folder.
+
+> How do I fix it?
+
+Create a folder named `Pointcloud_Files` with the same path as the `mapping` folder to generate the pcd files.
+
+
+
+
+## Issue 10: Issue with pip, the pip version is too recent
+
+> What are the symptoms ?
+
+You get an error while trying to use pip.
+
+> How to know if I have this specific issue?
+
+You get the same error as shown on this picture:
+<p align="center">
+</p>
+
+> How do I fix it?
+
+Pip latest version uses "f-strings" which is only supported  in python 3.6 and above. 
+To fix it, you can download pip [here](https://bootstrap.pypa.io/pip/) for the version of python you are using. The setup script should be ran with `python get-pip.py` for Python 2 or `python3 get-pip.py` for Python 3. It will install pip and the problem should be solved.
+
+
+
+
+## Issue 11: Issue with ARMADILLO library, could not find it (can apply to other libraries)
+
+> What are the symptoms ?
+
+You get an error when you try to build Autoware.
+
+> How to know if I have this specific issue?
+
+You get this specific error :
+```
+--- stderr: lattice_planner
+CMake Error at /usr/share/cmake-3.5/Modules/FindPackageHandleStandardArgs.cmake:148 (message):
+  Could NOT find Armadillo (missing: ARMADILLO_LIBRARY ARMADILLO_INCLUDE_DIR)
+Call Stack (most recent call first):
+  /usr/share/cmake-3.5/Modules/FindPackageHandleStandardArgs.cmake:388 (_FPHSA_FAILURE_MESSAGE)
+  /usr/share/cmake-3.5/Modules/FindArmadillo.cmake:92 (find_package_handle_standard_args)
+  CMakeLists.txt:22 (find_package)
+```
+
+> How do I fix it?
+
+You can fix it by using the command `sudo apt-get install libarmadillo-dev`
+If you have the same error message with another library, just replace `armadillo` by the name of the other library in the command lines
+
+
+
+
+
+***
+
 ## One Page Wiki
 
-If you have a issue that is probably listed somewhare on the wiki but you cannot fnd where use the [one page wiki](One-Page-Wiki). It is a concatenation of all the other pages to allow easy search using `ctrl-f`.
+If you have a issue that is probably listed somewhere on the wiki but you cannot find where use the [one page wiki](One-Page-Wiki). It is a concatenation of all the other pages to allow easy search using `ctrl-f`.
 Once you find the interesting part, the preceding underlined text indicates which pages it comes from.
 
 ## Useful links
@@ -2827,9 +4266,91 @@ and **paste**
 
 ___
 <ins>
+nodeArchitectureCPP.md
+</ins>
+
+
+C++ Node Architecture
+=================
+
+This file describe the architecture that C++ ROS Node should to follow in the AD-EYE platform.
+These rules attend to help producing a readable code.
+
+## Overall Notes
+The main idea is to have a clean and readable code in order to be easy to maintain.
+Then every common sense rule of having a clean and organized code is welcome in addition to the following guidelines.
+
+## Class
+We usually use classes to implement a C++ Node.
+They should follow the following architecture:
+
+#### Attributes
+Just after the class declaration we define all the attributes (organized as possible).
+They come first so we can easily know what we are working with.
+
+_Note: the `private` word is recommended (for readability) but not necessary as `class` keyword sets `private` by default._
+
+#### Constructor
+Then the first method that should appear is the constructor.
+It initialize the member `ros::NodeHandle` reference and all other attributes.
+Then we initialize the publishers and the subscribers.
+
+_Note: Here the `public` keyword is necessary._
+
+Even if variables are not initialized in the right order, we should clearly distinguish categories at the first look.
+
+#### Callbacks
+Then, we can define every callbacks that will be called by topic subscriptions.
+
+#### Run method
+After callbacks, a _running_ method needs to be implemented. The name of the method should follow the logic of the Node. This method contains main instructions of the Node. It is where the `ros::spin()` call should be.
+
+_Note: Another possible way is to call `ros::spin()` at the end of the `main` function and to call this_ running _method inside a callback._
+
+#### Other methods
+Any other function that the Node use, for any purpose will be implemented after.
+
+## main function
+Last but not least, the main function is implemented. If every previous rules has been respected, it should looks like the following, just creating the Node and eventually calling the _run_ method (If it hasn't been done inside the constructor).
+
+```cpp
+int main(int argc, char **argv)
+{
+	ros::init(argc, argv, "<NodeName>");
+	ros::NodeHandle nh;
+
+	<NodeName> <instanceName>(nh);
+	<NodeName>.run();
+}
+```
+
+_Note: Using a reference attribute to the `ros::NodeHandle` in the Node is recommended as it avoid having multiple useless copies of the `ros::NodeHandle`:_
+
+```cpp
+class <NodeName>
+{
+private:
+  [...]
+	ros::NodeHandle& _nh;
+
+public:
+	<NodeName>(ros::NodeHandle& nh) : _nh(nh) {
+    [...]
+    }
+  [...]
+};
+```
+
+
+___
+<ins>
 Nvidia-Drive-PX2-Hardware.md
 </ins>
 
+
+# NVIDIA Drive PX2 
+
+There are two releases of the Drive PX2 (DPX2). We posess the **DPX2 AutoChauffeur** (P2379) version. 
 
 ## General Specification
 
@@ -2873,15 +4394,17 @@ On each SoC is also a GPU implemented which is built on NVIDIA's Pascal architec
 The SoCs also as other peripherals such as Audio Processing Engine (APE), Always-On Sensor Processing (AON/SPE), Video Decoder and Encoder, Boot and Power Management Processor (BPMP), Safty and Camera Engine (SCE) and more. A functional block diagram and more detailed information could be found in the [Technical Reference Manual](https://developer.nvidia.com/embedded/dlc/parker-series-trm) for the Parker series.
 
 ## Graphical Processing Units
-There are 4 GPUs present on the platform. One in each Tegra X2 SoC and two discrete GPUs both built on NVIDIAs [Pascal architecture](https://www.nvidia.com/en-us/data-center/pascal-gpu-architecture/). Useful information could be retrieved by running `deviceQuery` with the following commands in the terminal.
-```
-sudo cd /usr/local/cuda/samples/1_Utilities/deviceQuery
-```
+There are 4 GPUs present on the platform. One in each Tegra X2 SoC and two discrete GPUs both built on NVIDIAs [Pascal architecture](https://www.nvidia.com/en-us/data-center/pascal-gpu-architecture/).
+
+Useful information could be retrieved by running `deviceQuery` with the following commands in the terminal:
 
 ```
-sudo ./deviceQuery
+sudo cd /usr/local/cuda/samples/1_Utilities/deviceQuery # go to the folder where src code is
+sudo make # compile script
+sudo ./deviceQuery # run it
 ```
-Below are some of the parameters generated by `deviceQuery` stated.
+
+The table below summarizes some of the parameters generated by `deviceQuery`:
 
 | Parameter                                     | Discrete GPU        | Integrated GPU (Tegra X2)     |
 | --------------------------------------------- | ------------------- | ----------------------------- |
@@ -2899,6 +4422,92 @@ Below are some of the parameters generated by `deviceQuery` stated.
 | Warp size                                     | 32                  | 32                            |
 | Maximum number of threads per multiprocessor  | 2048                | 2048                          |
 | Maximum number of threads per block           | 1024                | 1024                          |
+
+The full result is stated below: 
+
+```
+ CUDA Device Query (Runtime API) version (CUDART static linking)
+
+Detected 2 CUDA Capable device(s)
+
+Device 0: "DRIVE PX 2 AutoChauffeur"
+  CUDA Driver Version / Runtime Version          9.2 / 9.2
+  CUDA Capability Major/Minor version number:    6.1
+  Total amount of global memory:                 3840 MBytes (4026466304 bytes)
+  ( 9) Multiprocessors, (128) CUDA Cores/MP:     1152 CUDA Cores
+  GPU Max Clock rate:                            1290 MHz (1.29 GHz)
+  Memory Clock rate:                             3003 Mhz
+  Memory Bus Width:                              128-bit
+  L2 Cache Size:                                 1048576 bytes
+  Maximum Texture Dimension Size (x,y,z)         1D=(131072), 2D=(131072, 65536), 3D=(16384, 16384, 16384)
+  Maximum Layered 1D Texture Size, (num) layers  1D=(32768), 2048 layers
+  Maximum Layered 2D Texture Size, (num) layers  2D=(32768, 32768), 2048 layers
+  Total amount of constant memory:               65536 bytes
+  Total amount of shared memory per block:       49152 bytes
+  Total number of registers available per block: 65536
+  Warp size:                                     32
+  Maximum number of threads per multiprocessor:  2048
+  Maximum number of threads per block:           1024
+  Max dimension size of a thread block (x,y,z): (1024, 1024, 64)
+  Max dimension size of a grid size    (x,y,z): (2147483647, 65535, 65535)
+  Maximum memory pitch:                          2147483647 bytes
+  Texture alignment:                             512 bytes
+  Concurrent copy and kernel execution:          Yes with 2 copy engine(s)
+  Run time limit on kernels:                     No
+  Integrated GPU sharing Host Memory:            No
+  Support host page-locked memory mapping:       Yes
+  Alignment requirement for Surfaces:            Yes
+  Device has ECC support:                        Disabled
+  Device supports Unified Addressing (UVA):      Yes
+  Device supports Compute Preemption:            Yes
+  Supports Cooperative Kernel Launch:            Yes
+  Supports MultiDevice Co-op Kernel Launch:      Yes
+  Device PCI Domain ID / Bus ID / location ID:   0 / 4 / 0
+  Compute Mode:
+     < Default (multiple host threads can use ::cudaSetDevice() with device simultaneously) >
+
+Device 1: "NVIDIA Tegra X2"
+  CUDA Driver Version / Runtime Version          9.2 / 9.2
+  CUDA Capability Major/Minor version number:    6.2
+  Total amount of global memory:                 6402 MBytes (6712545280 bytes)
+  ( 2) Multiprocessors, (128) CUDA Cores/MP:     256 CUDA Cores
+  GPU Max Clock rate:                            1275 MHz (1.27 GHz)
+  Memory Clock rate:                             1600 Mhz
+  Memory Bus Width:                              128-bit
+  L2 Cache Size:                                 524288 bytes
+  Maximum Texture Dimension Size (x,y,z)         1D=(131072), 2D=(131072, 65536), 3D=(16384, 16384, 16384)
+  Maximum Layered 1D Texture Size, (num) layers  1D=(32768), 2048 layers
+  Maximum Layered 2D Texture Size, (num) layers  2D=(32768, 32768), 2048 layers
+  Total amount of constant memory:               65536 bytes
+  Total amount of shared memory per block:       49152 bytes
+  Total number of registers available per block: 32768
+  Warp size:                                     32
+  Maximum number of threads per multiprocessor:  2048
+  Maximum number of threads per block:           1024
+  Max dimension size of a thread block (x,y,z): (1024, 1024, 64)
+  Max dimension size of a grid size    (x,y,z): (2147483647, 65535, 65535)
+  Maximum memory pitch:                          2147483647 bytes
+  Texture alignment:                             512 bytes
+  Concurrent copy and kernel execution:          Yes with 1 copy engine(s)
+  Run time limit on kernels:                     No
+  Integrated GPU sharing Host Memory:            Yes
+  Support host page-locked memory mapping:       Yes
+  Alignment requirement for Surfaces:            Yes
+  Device has ECC support:                        Disabled
+  Device supports Unified Addressing (UVA):      Yes
+  Device supports Compute Preemption:            Yes
+  Supports Cooperative Kernel Launch:            Yes
+  Supports MultiDevice Co-op Kernel Launch:      Yes
+  Device PCI Domain ID / Bus ID / location ID:   0 / 0 / 0
+  Compute Mode:
+     < Default (multiple host threads can use ::cudaSetDevice() with device simultaneously) >
+> Peer access from DRIVE PX 2 AutoChauffeur (GPU0) -> NVIDIA Tegra X2 (GPU1) : No
+> Peer access from NVIDIA Tegra X2 (GPU1) -> DRIVE PX 2 AutoChauffeur (GPU0) : No
+
+deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 9.2, CUDA Runtime Version = 9.2, NumDevs = 2
+Result = PASS
+```
+
 
 ___
 <ins>
@@ -2939,10 +4548,15 @@ Then, in BIOS :
 ### NVidia settings
 
 First of all, attach one monitor to a GPU, and another monitor to the **other** GPU.
-Then go to the NVidia settings by typing `sudo gksu nvidia-settings` (the "sudo" is important as we'll change the configuration of the X-server). 
+Then go to the NVidia settings by typing `sudo gksu nvidia-settings` (the "sudo" is important as we'll change the configuration of the X-server). If the above command does not work, install `gksu` using `sudo apt-get install gksu`
 
-Go to the X server Display configuration. Enable the screen connected to the second GPU. Activate the Xinerama setting.
+Go to the X server Display configuration. Enable the screen connected to the second GPU. Activate the Xinerama setting as shown on the figure below :
 
+
+Then you click on `Save to X Configuration file` which pops up the window :
+
+
+Save and **reboot**.
 Before continuing, Ubuntu should show the display on both monitors.
 
 ***
@@ -2953,13 +4567,30 @@ First, enable IOMMU by modifying the GRUB config: `sudo nano /etc/default/grub`
 
 and edit it to match: 
 - `GRUB_CMDLINE_LINUX_DEFAULT="amd_iommu=on iommu=pt kvm_amd.npt=1"` if you run on an AMD CPU
-- `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash intel_iommu=on vfio_iommu_type1.allow_unsafe_interrupts=1 pcie_acs_override=downstream` if you run on an Intel CPU
+- `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash intel_iommu=on vfio_iommu_type1.allow_unsafe_interrupts=1 pcie_acs_override=downstream"` if you run on an Intel CPU
 
-afterwards use: `sudo update-grub` and reboot your system.
+
+Save (Ctrl+x -> Y -> Enter)
+Afterwards use: `sudo update-grub` and **reboot** your system.
 
 Afterwards one can verify if iommu is enabled: 
 `dmesg |grep AMD-Vi` (for AMD CPU)
 `dmesg | grep -i iommu` (for Intel CPU)
+
+You should get this output for an AMD CPU :
+
+```
+adeye@adeye:~$ dmesg | grep AMD-Vi
+[0.885677] AMD-Vi: IOMMU performance counters supported
+[0.885727] AMD-Vi: IOMMU performance counters supported
+[0.903346] AMD-Vi: Found IOMMU at 0000:00:00.2 cap 0x40
+[0.903347] AMD-Vi: Extended features (0xf77ef22294ada):
+[0.903352] AMD-Vi: Found IOMMU at 0000:40:00.2 cap 0x40
+[0.903353] AMD-Vi: Extended features (0xf77ef22294ada):
+[0.903356] AMD-Vi: Interrupt remapping enabled
+[0.903357] AMD-Vi: virtual APIC enabled
+[0.903695] AMD-Vi: Lazy IO/TLB flushing enabled
+```
 
 ***
 
@@ -3001,7 +4632,7 @@ You should get an output of this type:
 /sys/kernel/iommu_groups/0/devices/0000:00:00.0
 /sys/kernel/iommu_groups/9/devices/0000:00:17.0
 ```
-OR 
+OR the following command to get information on the NVIDIA devices :
 
 `(for d in /sys/kernel/iommu_groups/*/devices/*; do n=${d#*/iommu_groups/*}; n=${n%%/*}; printf 'IOMMU Group %s ' "$n"; lspci -nns "${d##*/}"; done;) | grep NVIDIA`
 
@@ -3029,20 +4660,34 @@ If the iommu grouping is not successful we need to apply acs patch. [Click here 
 
 ### Isolation of the selected GPU
 
+
+1. Create the file `vfio-pci-override-vga.sh` which shall be placed in the `/sbin` folder:
+```
+cd /sbin/
+sudo gedit vfio-pci-override-vga.sh
+```
+
+2. Add these lines to the file (which contain overrides the `vfio-pci` kernel module to isolated GPU):
+```
+#!/bin/sh
+modprobe -r -v nouveau
+modprobe -r -v nvidia
+echo "vfio-pci" > /sys/bus/pci/devices/0000:0a:00.0/driver_override
+echo "vfio-pci" > /sys/bus/pci/devices/0000:0a:00.1/driver_override
+echo "vfio-pci" > /sys/bus/pci/devices/0000:0a:00.2/driver_override
+echo "vfio-pci" > /sys/bus/pci/devices/0000:0a:00.3/driver_override
+modprobe -i -v vfio-pci
+modprobe -i -v nvidia
+```
+
 _Remark : the first GPU in the IOMMU Groups is not necessarely the first on the motherboard._
+**BE CAREFUL TO CHANGE THE IDS TO MATCH ISOLATED GPU.**
 
-In the vfio-pci-override-vga.sh file, add one line for each sub-component of the GPU (4 for the NVidia RTX for example). Example bellow :
+3. Create file vfio.conf in /etc/modprobe.d/
 
-```
-echo "vfio-pci" > /sys/bus/pci/devices/0000:02:00.0/driver_override
-echo "vfio-pci" > /sys/bus/pci/devices/0000:02:00.1/driver_override
-echo "vfio-pci" > /sys/bus/pci/devices/0000:02:00.2/driver_override
-echo "vfio-pci" > /sys/bus/pci/devices/0000:02:00.3/driver_override
-```
+`sudo gedit /etc/modprobe.d/vfio.conf`
 
-Then, 
-- place file vfio.conf in /etc/modprobe.d/
- Add the following:
+4. Add the following:
 ```
 ##merged blacklists. current config chooses nvidia drivers.
 ##rmmod and modprobe -i do not work here. move kernel module commands to the installed .sh file
@@ -3057,24 +4702,26 @@ install vfio-pci /sbin/vfio-pci-override-vga.sh
 options vfio-pci ids=0000:02:00.0,0000:02:00.1,0000:02:00.2,0000:02:00.3
 ```
 
-- place file vfio-pci-override-vga.sh in /sbin/
-- make the .sh file executable "chmod u+x /sbin/vfio-pci-override-vga.sh"
+5. make the .sh file executable by running this command :
 
-Create separately the file /etc/modprobe.d/nvidia.conf which contains :
+`sudo chmod u+x /sbin/vfio-pci-override-vga.sh`
+
+6. Create separately the file /etc/modprobe.d/nvidia.conf which contains :
 
 ```
-softdep nvidia_430 pre: vfio-pci (might be the only useful line)
+softdep nvidia_525 pre: vfio-pci
 softdep nouveau pre: vfio-pci
 softdep nvidia pre: vfio-pci
 softdep nvidia-* pre: vfio-pci
 softdep nvidia_* pre: vfio-pci
 ```
+Note that the first module should contain the version of your nvidia drivers: In this tutorial `nvidia_525` for version 525.
 
-Run `sudo update-initramfs -u` to update your boot image. Reboot.
+7. Run `sudo update-initramfs -u` to update your boot image. **Reboot**.
 
 In case of success, only one of your GPUs will be capable of showing you the login screen, the one that you have not overridden. Else, both screens display information as before.
 
-run `lspci -nk` to confirm the isolation. You might get an output as this one:
+8. Run `lspci -nk` to confirm the isolation. You might get an output as this one:
 
 ```
 0a:00.0 0300: 10de:1e04 (rev a1)
@@ -3095,6 +4742,28 @@ run `lspci -nk` to confirm the isolation. You might get an output as this one:
 
 If the isolation is successful, the Kernel driver in use for the isolated GPU is vfio-pci. A failure will show the NVIDIA/nouveau module in use which will mean that you have to debug what went wrong.
 
+
+**Reboot** until the command `lspci -nnk` give you this result (pay attention to Kernel driver) :
+```
+0a:00.0 VGA compatible controller [0300]: NVIDIA Corporation Device
+[10de:1e04] (rev a1)
+	Subsystem: Micro-Star International Co., Ltd. [MSI] Device [1462:3711]
+	Kernel driver in use: vfio-pci
+	Kernel modules: nvidiafb, nouveau, nvidia_drm, nvidia
+0a:00.1 Audio device [0403]: NVIDIA Corporation Device [10de:10f7] (rev a1)
+	Subsystem: Micro-Star International Co., Ltd. [MSI] Device [1462:3711]
+	Kernel driver in use: vfio-pci
+	Kernel modules: snd_hda_intel
+0a:00.2 USB controller [0c03]: NVIDIA Corporation Device [10de:1ad6] (rev
+a1)
+	Subsystem: Micro-Star International Co., Ltd. [MSI] Device [1462:3711]
+	Kernel driver in use: xhci_hcd
+0a:00.3 Serial bus controller [0c80]: NVIDIA Corporation Device [10de:1ad7]
+(rev a1)
+	Subsystem: Micro-Star International Co., Ltd. [MSI] Device [1462:3711]
+	Kernel driver in use: vfio-pci
+```
+
 ***
 
 ## Virtual Machine
@@ -3103,9 +4772,14 @@ If the isolation is successful, the Kernel driver in use for the isolated GPU is
 
 Before starting, install the virtualization manager and related software via: `sudo apt-get install qemu-kvm libvirt-bin libvirt-daemon-system bridge-utils virt-manager ovmf hugepages`
 
-Download the stable VirtIO: https://docs.fedoraproject.org/en-US/quick-docs/creating-windows-virtual-machines-using-virtio-drivers/index.html
+Firstly, if you do not have an administrator who has a licence for Matlab and Prescan, you can just follow the Cloning the VM tutorial and skip the next steps.
+[Cloning-the-VM](./Cloning-the-VM.md).
 
-This ISO file will be used later on during the setup.
+You must download 2 ISO files that will be used later on during the setup :
+
+1. Download the stable VirtIO: https://docs.fedoraproject.org/en-US/quick-docs/creating-windows-virtual-machines-using-virtio-drivers/index.html
+
+2. The Windows ISO file has to be downloaded from OneDrive.
 
 ***
 
@@ -3115,43 +4789,82 @@ Open Virt Manager.
 
 We'll first do a VM that will be temporary.
 
-Select first to setup the VM with an iso file. Search for the Windows iso (that can be downloaded from the Box).
-
-Then, select 2 cores and 4096 GB of RAM. Assign 100GB at least (150 would be better).
-Select **Customize before installation** in the last window.
+1. Create a new VM
+2. Select Local install media, and then `Forward`
+3. Browse the Windows ISO file and select `Choose Volume` and move `Forward`
+4. Enter Memory RAM: `4096` MiB, and CPUs: `2`, and go `Forward`
+5. Select `Create a disk image` with 150 GiB, then `Forward` (you can name the VM as you want)
+6. Enable `Customize configuration before you install`, then `Finish`
+7. In **Overview**, let `BIOS` instead of `UEFI`
+8. In **CPUs**: In `configuration`, select `core2duo` then `Apply`
+9. In **Memory**, edit `Current allocation` to `32136` MiB (which in our case is half the RAM of the
+computer), then `Apply`
+10. In **IDE Disk 1**, change Disk bus to `Virtio`
+11. In IDE CDROM 1, browse the Windows ISO file (downloaded from Onedrive), then
+click on Choose Volume
+12. Select Add hardware, go to storage:
+● Click on Select or create custom storage, then click on Manage and browse the
+stable VirtIO file, then click on Choose Volume
+● Device type: select CDROM device and then click on Finish.
 
 _Remark: Leave all network settings as is (no need to setup a bridge network in our case)._
 
-In the parameters of the VM, change the following settings:
-- Overview : Bios (seems to work better for RTX GPU, UEFI is adviced for all other type of Nvidia GPU) ; leave the chipset as is
-- CPU : Core2duo
-- Disk 1 -> Advanced options -> Disk bus : VirtIO
-- IDE CDROM 1 : select the Windows iso
-- Add Hardware -> Storage -> Select or create custom storage -> VitIO driver -> Device Type : CDROM
-- Boot Options : Select VirtIO Disk 1, IDE CDROM 1 & 2 and put them in the following order : CDROM 1 > VirtIO Disk 1 > CDROM 2
-- Add Hardware -> PCI Host Device -> Add the GPU ids (all of them)
+After finishing the previous steps, go to the **Boot options**, click on `VirtIO Disk 1`(`IDE disk1`
+before step 10), `IDE CDROM 1`, and `IDE CDROM 2` to enable them. Afterwards, put it in the
+following order: IDE CDROM 1 > IDE Disk 1 > IDE CDROM 2. Then click on `Apply`.
+
+Select **Add hardware**: go to the `PCI host device` and add the NVIDIA PCIs one by one (you can
+find them with the IDs used during the Isolation of the selected GPU).
+
+Make sure to remove the internet connection (by deleting the NIC hardware) to make the VM
+unable to connect to the internet. This will be useful during the Windows installation for it not to
+ask for a loop.
+
 
 ***
 
-### Windows installation
+### VM Windows installation
 
-When selecting the storage on which to install Windows, select install drivers -> Browse and select the right storage driver (usually `viostor/`). Then follow the steps until windows boots on desktop screen.
+Click on **Begin installation**
+Then follow the steps until windows boots on desktop screen :
 
-Once you've booted in Windows, go to device manager and install the missing drivers from the VirtIO CDROM.
 
-If you get error code 43 for your GPU, don't panic and shutdown Windows. This error can occur when the NVidia driver in the windows VM detects that it is running in a virtual environment.
+Click on `Load Driver`, then `Browse`. Open CD Drive (E:) virtio -> viostor -> w10.
 
-Then execute the following command: `virsh dumpxml VMtodumpfrom > NewXMLfile`. This will copy the config file of the VM you just set up.
+Click `amd64`, then `OK` and then `next`. From this moment onwards, windows recognizes the
+partition/drive allocated in the settings (the screenshot is old, as we first tried with 100 Gb, but
+then had to reset again the VM):
 
-Modify this new xml file to have the first lines like this :
 
+Click on `next`. Follow the steps for Windows 10 Home installation. Select `No` for tools asked for
+installation and make sure to select the `Basic installation`.
+Once you've booted in Windows, make sure to re-add the NIC hardware, this should get the internet back.
+
+Then, go to device manager and install the missing drivers from the VirtIO CDROM by following
+these steps:
+
+
+
+
+You get error code 43 for your GPU, but it is normal. Shut down the Windows VM. This error can occur when the VM detects that the NVIDIA drivers are running in a virtual environment.
+
+Execute the following command to copy the config file of the VM you just set up:
+```
+virsh dumpxml temp_VM > New_VM
+```
+
+Replace `temp_VM` by the name of the temporary VM and `New_VM` by the name you want for the new VM.
+
+Modify this new xml file with gedit to replace the 3 first lines by these ones :
 ```
 <domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
-  <name>NAME_OF_THE_NEW_VM</name>
-  <title>NAME_OF_THE_NEW_VM</title>
+<name>NAME_OF_THE_NEW_VM</name>
+<title>NAME_OF_THE_NEW_VM</title>
 ```
 
-Remove the line defining the `uuid` of the VM (this line is normally located just under the `name` line).
+Replace NAME_OF_THE_NEW_VM by the name given for the new VM.
+By this way the line defining the uuid of the VM is deleted.
+
 
 Then copy the following lines between `</vcpu>` and `<os>` :
 
@@ -3170,11 +4883,32 @@ To have better performance, we'll use hugepages. This feature is enabled by addi
 </memoryBacking>
 ```
 
-Important : if you see a path between `<nvram>` and `</nvram>` then something went wrong during the installation (Make sure you choose BIOS instead of UEFI as a firmware setting in overview)
+So the beginning of the xml file looks like:
 
-Execute : `virsh define NewXMLfile` (We define a new VM from the file we just modified). To ensure that the changes are taken into account, close VirtManager and run `sudo systemctl restart libvirtd`.
 
-Reboot VirtManager and launch your VM. It should boot on the secondary screen. Make sure Windows detect and use the assign GPU (the one you isolated). If it´s the case then you are done with the One Computer Setup!! Well played !! 🥇
+Important : if you see a path between `<nvram>` and `</nvram>` then something went wrong during the installation (Make sure you choose BIOS instead of UEFI as a firmware setting in overview). If you do not find <nvram> </nvram> tag, then you can save your changes and carry on.
+
+
+Execute : `virsh define NewXMLfile` (We define a new VM from the file we just modified). The output is: 
+```
+adeye@adeye06u:~$ virsh define New_VM
+Domain New_VM defined from New_VM
+```
+
+To ensure that the changes are taken into account, close VirtManager and run `sudo systemctl restart libvirtd`.
+
+Reboot VirtManager and launch your VM. It should boot on the secondary screen. Make sure Windows detect and use the assign GPU (the one you isolated). If it´s the case then you are almost done with the One Computer Setup!! 
+
+Once it has booted on the secondary screen, right click on the Desktop, select Display Settings. Click identify to see the number of each screen and in Multiple Displays select Show only on [the number of the screen on the Ubuntu screen].
+
+Shutdown the VM and assign half the RAM to the VM.
+For the CPU, check Copy host CPU configuration and manually set CPU topology.
+For each the RAM and the CPU, in the current allocation, set the maximal allocation.
+
+
+In windows, make sure it uses the hardware you gave to the VM.
+
+You are done !! Well played !! 🥇
  
 ***
 
@@ -3418,6 +5152,156 @@ Matlab.
 
 ___
 <ins>
+Prescan-code-generation.md
+</ins>
+
+
+## Preparation
+
+### 1. Install Prescan: (might be already installed)
+
+First, you can verify if you have already installed Prescan on your computer.
+```
+ls /usr/local
+```
+You can choose in these folders and sub-folders the version you are looking for. But we recommend using the version 2020.4.
+
+https://kth.app.box.com/folder/53896402743
+
+- Ubuntu:
+Download the file `Simcenter-Prescan-2020.X.0-lin64.sh`
+
+To execute it, go in the right path then:
+
+```
+chmod +x Simcenter-Prescan-2020.4.0-lin64.sh 
+sudo ./Simcenter-Prescan-2020.4.0-lin64.sh
+```
+You can verify once more with `ls /usr/local`
+
+- Windows:
+
+_[not yet determined]_
+
+### 2. Edit Prescanrun:
+
+ - Verify that the environment variable which defines the Prescan License server is included in the service definition, otherwise include it.
+
+```
+sudo nano /etc/systemd/system/deploymentservice.service
+```
+
+**On Prescan 2020.1:** `MADLIC_LICENSE_FILE=26000@licensa.iip.kth.se`
+
+**On Prescan 2020.3:** `SPLM_TASS_LICENSE_SERVER=28000@licensb.iip.kth.se`
+
+**On Prescan 2020.4:** `SPLM_TASS_LICENSE_SERVER=28000@licensb.iip.kth.se`
+
+- Additionally, make sure that the username in the service definition is not "prescan", it should be the default username in the computer.
+
+- Don't forget to update the version in the ExecStart line.
+
+The service definition should look similar to the following:
+
+```
+[Unit]
+Description="Prescan Deployment Service"
+Wants=network-online.target
+After=network.target network-online.target
+
+[Service]
+Environment=MADLIC_LICENSE_FILE=26000@licensa.iip.kth.se
+User=adeye
+ExecStart=/usr/local/Prescan_2020.3.0/bin/prescanrun DeploymentService
+
+[Install]
+WantedBy=multi-user.target
+```
+
+- Reload changes and test that the service works
+
+```
+sudo systemctl daemon-reload
+sudo systemctl restart deploymentservice.service
+sudo systemctl status deploymentservice.service      # just to see if the service is working properly
+```
+
+- Enable the service on startup
+
+```
+sudo systemctl enable deploymentservice.service
+```
+
+
+### 3. Modify `build_and_run_experiment.sh`:
+
+Download this folder: https://gits-15.sys.kth.se/AD-EYE/prescan_code_generation
+
+Depending on the simulation conventions, it might be necessary to change two constants in the `build_and_run_experiment.sh` script. For example:
+
+- For a default PreScan experiment: 
+
+```
+PRESCAN_EXPERIMENT_FOLDER="Experiment"
+EXPERIMENT_NAME="Experiment"
+```
+
+- For an AD-EYE experiment like W01_Base_Map_TCP:
+
+```
+PRESCAN_EXPERIMENT_FOLDER="W01_Base_Map_TCP"
+EXPERIMENT_NAME="W01_Base_Map_TCP"
+```
+
+Then correct the `PRESCANRUN_PATH` line below with your Prescan's version (2020.1 or 2020.3 or 2020.4).
+
+Below the line `original_path=(pwd)`, add the line: _(in function of your version, see [above](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Prescan-code-generation#2-edit-prescanrun))_
+```
+export SPLM_TASS_LICENSE_SERVER=26000@licensa.iip.kth.se
+```
+
+
+Now you can save this file and close it.
+
+
+## Execution
+
+In 4 separate terminals:
+
+1. Run roscore
+
+```
+roscore
+```
+
+2. Run my server (which is a package):
+
+```
+rosrun packageImageRviz myServer
+```
+
+3. Run the PreScan generated code (which includes the rosbridge TCP client):
+
+Go in the path where you downloaded [this](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Prescan-code-generation#3-modify-build_and_run_experimentsh).
+
+Then in /prescan_code_generation-master/scripts
+
+```
+./build_and_run_experiment.sh ~/Downloads/W01_Base_Map_TCP_cs.zip
+```
+
+4. Run Rviz:
+
+```
+rviz
+```
+Add an image, and select the topic `/topic_image`
+
+The simulation will start running.
+
+
+___
+<ins>
 PreScan-Code-Generator.md
 </ins>
 
@@ -3504,14 +5388,45 @@ RCV-state-machine.md
 </ins>
 
 
-The RCV state machine is entirely in `manager.py`.
+The RCV state machine is entirely in `manager.py` in the class `ManagerStateMachine` where the states are defined in an enum.
 
-States numbers are defined to know which state the vehicle is in (since the features lists are not necessarily unique). 
 
-Features lists define which features are activated for each state as shown in the following code excerpt. Modifying these lists allows to change the features per state.
+Features list containing the keyword `ALLOWED` in `manager.py` define which features can be started in that specific state (those features can be started from topic, gui or default feature lists).
+Features lists containing the keyword `DEFAULT` define which features are activated automatically for each state as shown in the following code excerpt.
 
-    # FEATURES ORDER:         [RVIZ,     MAP,      SENSING,  LOCALIZATION, FAKE_LOCALIZATION, DETECTION, MISSION_PLANNING, MOTION_PLANNING, SWITCH,   SSMP, RECORDING]      # DISABLED = false = wait | ENABLED = True = run
-    INITIALIZING_STATE =      [True,    True,        False,         False,             False,     False,             True,           False,   True,   False,    False]
+The following code shows those two feature lists for the engages state.
+
+```
+    ENGAGED_DEFAULT_FEATURES = [
+        # "Recording",
+        "Map",
+        "Sensing",
+        # "Localization",
+        "Fake_Localization",
+        "Detection",
+        "Mission_Planning",
+        "Motion_Planning",
+        "Switch",
+        "SSMP",
+        "Rviz",
+        # "Experiment_specific_recording"
+    ]
+    ENGAGED_ALLOWED_FEATURES = [
+        "Recording",
+        "Map",
+        "Sensing",
+        "Localization",
+        "Fake_Localization",
+        "Detection",
+        "Mission_Planning",
+        "Motion_Planning",
+        "Switch",
+        "SSMP",
+        "Rviz",
+        "Experiment_specific_recording"
+    ]
+```
+
 
 
 
@@ -3526,31 +5441,274 @@ Bash is used to start and stop rosbags recordings.
 
 ___
 <ins>
+Redoing-Git-History.md
+</ins>
+
+
+Sometimes one needs to redo the history of the branch without changing the history already in Github (i.e., changing the commits messages already in the server). Note that **you should never amend the commits in Github**, as the purpose of the repository is to keep the history intact. 
+
+Below you can find two examples where this situation arises: 
+* Changing between AD-EYE computers requires updating the git credentials, in particular the name and email of the developer. When this does not happen, the branch ends up having git commits with the wrong developer name. 
+* When commit messages do not follow the right [conventions](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Conventions) (such as lack of descriptiveness).
+
+Therefore, one way to solve this issue is 
+* Go back in history to a previous commit where the issue started using the following command:
+
+`git reset --soft a5bb4a58f213ec4d2783f83e1c321b5387c1845c`
+
+where `a5bb4a58f213ec4d2783f83e1c321b5387c1845c` is the commit_ID (that can be checked with the `git log`). 
+
+* Create a new branch from that point in history: 
+
+`git checkout -b <new_branch>`
+
+* Delete any files from the git repository (but not from the computer!): 
+
+`git rm --cached File`
+
+* Start committing desired files and writing new (desired) history:
+
+`git add <just the needed files>`
+
+`git commit`
+
+___
+<ins>
 Remote-Desktop-on-the-VM.md
 </ins>
 
+
+## The problem to solve
+
+We want incoming packages on port 3389 (the remote desktop protocol default port) to be passed through to the virtual machine.
+
+## Suggested approach
+
+The suggested approach is to load the following iptables rules every minute using a service.
+
+For this approach three files are needed:
+
+<details>
+  <summary>The list of iptables rules</summary>
+  
+```
+# Generated by iptables-save v1.6.0 on Tue Sep 21 13:58:34 2021
+*filter
+:INPUT ACCEPT [2575:230337]
+:FORWARD ACCEPT [0:0]
+:OUTPUT ACCEPT [2342:151425]
+-A INPUT -i virbr0 -p udp -m udp --dport 53 -j ACCEPT
+-A INPUT -i virbr0 -p tcp -m tcp --dport 53 -j ACCEPT
+-A INPUT -i virbr0 -p udp -m udp --dport 67 -j ACCEPT
+-A INPUT -i virbr0 -p tcp -m tcp --dport 67 -j ACCEPT
+-A FORWARD -d 192.168.122.0/24 -o virbr0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -s 192.168.122.0/24 -i virbr0 -j ACCEPT
+-A FORWARD -i virbr0 -j REJECT --reject-with icmp-port-unreachable
+-A FORWARD -d 192.168.122.125/32 -p tcp -m state --state NEW,RELATED,ESTABLISHED -m tcp --dport 3389 -j ACCEPT
+-A OUTPUT -o virbr0 -p udp -m udp --dport 68 -j ACCEPT
+COMMIT
+# Completed on Tue Sep 21 13:58:34 2021
+# Generated by iptables-save v1.6.0 on Tue Sep 21 13:58:34 2021
+*nat
+:PREROUTING ACCEPT [370:37521]
+:INPUT ACCEPT [110:11610]
+:OUTPUT ACCEPT [31:2046]
+:POSTROUTING ACCEPT [0:0]
+-A PREROUTING -p tcp -m tcp --dport 3389 -j DNAT --to-destination 192.168.122.125:3389
+-A POSTROUTING -s 192.168.122.0/24 -d 224.0.0.0/24 -j RETURN
+-A POSTROUTING -s 192.168.122.0/24 -d 255.255.255.255/32 -j RETURN
+-A POSTROUTING -s 192.168.122.0/24 ! -d 192.168.122.0/24 -p tcp -j MASQUERADE --to-ports 1024-65535
+-A POSTROUTING -s 192.168.122.0/24 ! -d 192.168.122.0/24 -p udp -j MASQUERADE --to-ports 1024-65535
+-A POSTROUTING -s 192.168.122.0/24 ! -d 192.168.122.0/24 -j MASQUERADE
+-A POSTROUTING -j MASQUERADE
+COMMIT
+# Completed on Tue Sep 21 13:58:34 2021
+# Generated by iptables-save v1.6.0 on Tue Sep 21 13:58:34 2021
+*mangle
+:PREROUTING ACCEPT [3397:690868]
+:INPUT ACCEPT [2578:230548]
+:FORWARD ACCEPT [562:438543]
+:OUTPUT ACCEPT [2342:151425]
+:POSTROUTING ACCEPT [2906:590215]
+-A POSTROUTING -o virbr0 -p udp -m udp --dport 68 -j CHECKSUM --checksum-fill
+COMMIT
+# Completed on Tue Sep 21 13:58:34 2021
+```
+
+</details>
+
+
+
+
+
+<details>
+  <summary>The service definition that will load those rules</summary>
+
+```
+[Unit]
+Description = Load ip-table rules
+
+[Service]
+Type=oneshot
+Restart=no
+RemainAfterExit=no
+User=root
+ExecStart= /bin/sh -c 'iptables-restore < /etc/iptables/rules.v4'
+
+
+[Install]
+WantedBy=multi-user.target
+```
+</details>
+
+
+<details>
+  <summary>The timer that will trigger the service every minute</summary>
+
+```
+[Unit]
+Description=load_ip_tables_timer
+
+[Timer]
+OnUnitActiveSec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+</details>
+
+
+The file defining the rules and services can be downloaded here: https://kth.app.box.com/folder/146219549500.
+
+The `.service` and `.timer` files need to be placed in `/etc/systemd/system/` and the timer service needs to be enabled with 
+
+```
+sudo systemctl enable load_iptables_rules.timer
+sudo systemctl enable load_iptables_rules.service
+```
+
+This command makes the system start the timer and the service service on startup. Once the timmer triggers, it calls `load_iptables_rules.service` which in turn loads the iptables rules.
+
+The iptables rules need to be placed at `/etc/iptables/rules.v4`. This can be done with the following command:
+
+```
+sudo cp iptables_rules /etc/iptables/rules.v4
+```
+
+
+## Additional details about how we got there
+
+<details>
+  <summary>These details might be useful if the suggested approach above was not successful</summary>
 
 ### Enabling remote desktop by port forwarding
 
 To enable remote desktop access to the windows virtual machine the Ubuntu host needs to forward all incoming connections on the Remote Desktop port (3389).
 
-Typing the following commands with the proper IP adresses (130.237.59.134 is in this example the public IP while 192.168.122.125 is the address of the VM on the NAT and 192.168.122.1 the address of Ubuntu on the NAT) will enable the port forwarding.
+Typing the following commands with the proper IP adresses will enable the port forwarding.
 
 ```
 sudo iptables -t nat -A PREROUTING -p tcp -d 130.237.59.134 --dport 3389 -j DNAT --to-destination 192.168.122.125:3389
 sudo iptables -I FORWARD -m state -d 192.168.122.1/24 --state NEW,RELATED,ESTABLISHED -j ACCEPT
 ```
 
+IP addresses used in this example:
+- `130.237.59.134`: the public IP (google "my ip")
+- `192.168.122.125`: address of the Windows VM on the NAT (check `ipconfig` in Windows cmd)
+- `192.168.122.1` the address of Ubuntu on the NAT (check `ifconfig` and look for virbr0)
+
 ### Saving the firewall rules
 
-The previous commands set up the port forwarding but do not make it persistant. To do so run `sudo apt-get install iptables-persistent`. During the installation the user will be prompted to save the rules. Choose yes for both IP v4 and v6.
+<details>
+  <summary>Reusing the recommended rules is recomended with the services to load them, click here to expand if this is the section you are looking for</summary>
+
+The previous commands set up the port forwarding but do not make it persistent. To do so run `sudo apt-get install iptables-persistent`. During the installation the user will be prompted to save the rules. Choose yes for both IP v4 and v6.
 
 The following commands allow to manually save the iptable rules:
 
 ```
+sudo su
 iptables-save > /etc/iptables/rules.v4
 ip6tables-save > /etc/iptables/rules.v6
+exit
 ```
+
+However, on startup libvirtd will modify the iptables rules and those modifications can be conflicting with the port forwarding (despite `iptables-persistent`). That is why a service was created to reload the rules every minutes thus bypassing the startup conflict with libvirts.
+
+
+</details>
+
+### Restoring Iptables rules manually
+If at some point the remote connection is not working anymore, the rules might have been lost. In that case the problem is solved by restoring them using the following commands:
+```
+sudo su
+iptables-restore < /etc/iptables/rules.v4
+exit
+```
+
+
+  
+
+</details>
+
+
+___
+<ins>
+Reset-DPX2.md
+</ins>
+
+
+# Reset DPX2 to factory settings
+
+To the best of our knowledge, NVIDIA is not updating the software support for the DPX2 anymore. Neverthless, methods on this page are guaranteed to work to this day. Neverthless, additional support from the online community (and NVIDIA moderators) can be found in the [NVIDIA developer forum](https://devtalk.nvidia.com/default/board/182/drive-px2/) for the Drive PX2.
+
+## Driver and CUDA
+
+The [NVIDIA SDK Manager](https://developer.nvidia.com/nvidia-sdk-manager) is provided to flash the board. The needed GPU driver, CUDA and cuDNN are included. The highest version of the SDK Manager to this date is 1.6.1.8175 with CUDA 9.2 . To obtain GPU information, run the CUDA sample in `/usr/local/cuda/samples/1_Utilities/deviceQuery`.
+
+[Install DRIVE with SDK Manager](https://docs.nvidia.com/sdk-manager/install-with-sdkm-drive/index.html) provides the step-by-step installation guide for using the SDK Manager. We provide below our own list of steps. 
+
+## (Detailed) List of steps 
+
+Download and instal the SDK manager on the host computer (also named *development workstation*) from [here](https://developer.nvidia.com/drive/downloads#?tx=$product,drive_px2). Note that you must be logged in with your NVIDIA account. Beware of the host computer specifications (such as Ubuntu version and HW requirements). 
+
+Connect the DPX2 to the host via a USB A-A cable. The USB cable must be plugged in the Debug port. Also make sure both devices have a working internet connection. 
+
+1. To run the SDK Manager on the host, execute the following command: 
+
+`sdkmanager --archivedversions`
+
+and the SDK Manager opens.
+
+2. Change the Target Hardware to "Drive PX2 AutoChauffeur".
+
+
+3. Click "CONTINUE TO STEP 02", agree to the terms and conditions and click "CONTINUE TO STEP 03".
+
+4. The SDK Manager may fail to download the "DevTools Documentation". However, if the remaining components are sucessfully downloaded, it should not be a problem. 
+
+
+6. Then a window will pop up, to input the following details of the DPX2:
+
+
+7. Plug the PX2 to a display monitor, you need to set up the time, user and other important information. 
+
+Congratulations. Your DPX2 has been reset to factory settings!
+
+# References 
+
+- https://devtalk.nvidia.com/default/board/182/drive-px2/
+
+- https://developer.nvidia.com/nvidia-sdk-manager
+
+- https://docs.nvidia.com/sdk-manager/install-with-sdkm-drive/index.html
+
+- https://developer.nvidia.com/drive/downloads#?tx=$product,drive_px2
+
+- https://devtalk.nvidia.com/default/topic/1066116/gpu-driver-of-px2-autochauffeur-p2379-/ 
+
+- https://devtalk.nvidia.com/default/topic/1066757/zed-camera-working-on-drive-px-2/ (If a lower version of CUDA is needed, previous versions of SDK Manager should be used to flash the board)
 
 ___
 <ins>
@@ -3663,6 +5821,10 @@ Before starting the simulation, the connection with the ROS master must be estab
 
 `rosinit('Name_of_the_host_computer')`
 
+You can use the name of the computer like so:
+
+`rosinit('adeye07u')`
+
 
 ## Stopping the simulation
 
@@ -3718,7 +5880,6 @@ The test automation can then be ran by using the function TA defined in `AD-EYE_
 If the test automation is interrupted, the ROS processes might still be running on the Ubuntu computer. The following commands can be run in an Ubuntu terminal:
 
      rosnode kill -a
-     killall -9 roscore
      killall -9 rosmaster
 
 
@@ -3798,7 +5959,7 @@ Running-an-OpenScenario.md
 | TagsConfigArray | Contains tags that will be added to the PreScan commands to change the weather condition, for example |
 | SSHConfig | Contains the name of the file that defines the SSH parameters needed for TA (path relative to `AD-EYE/TA`) |
 
-* Running `TA_OpenSCENARIO_interface.m` will generates the OpenScenario .xosc files for all the variations and the related PreScan experiments. It will configure Test Automation and then call it to run what was specified in the original .xosc file.
+* Running `TA_OpenSCENARIO_interface.m` will generates the OpenScenario .xosc files (\AD-EYE\OpenSCENARIO\OpenSCENARIO_experiments) for all the variations and the related PreScan experiments. It will configure Test Automation and then call it to run what was specified in the original .xosc file. 
 
 ## Details
 
@@ -3816,7 +5977,6 @@ The number of experiments created is accordingly to the size of the array in the
 
 * In `AD-EYE/TA` run `TACombinations.m` and `TA.m`. The length of EgoNameArray, PrescanExpNameArray and FolderExpNameArray should be equal. TACombinations.m will create a TAOrder.csv with all the combinations of experiments given in the input.
 How those functions can be used can be found in the `TA_OpenSCENARIO_interface.m` file.
-
 
 ___
 <ins>
@@ -3941,6 +6101,177 @@ var faultToggleOn = new ROSLIB.Topic({
 
 ___
 <ins>
+Running-the-safety-channel-on-another-computer.md
+</ins>
+
+
+Two steps need to be done in order to run the safety channel (or any part of AD-EYE) on another computer.
+
+### Setting the rosmaster IP adress
+`export ROS_MASTER_URI=http://ROS_MASTER_IP:11311/`
+It is easier to add that line to the `.bashrc` file if the usage as a slave will be recurrent.
+
+### Adding the adress and hostname to the hosts list
+This step is to prevent the error `Couldn't find an AF_INET address for [hostname]`.
+The adress of *all* Ubuntu computers in the ROS network must be entered in `/etc/hosts` with the associated hostname.
+
+___
+<ins>
+Setup-host-names.md
+</ins>
+
+
+## On Ubuntu:
+Edit, with administrative rights, the file `/etc/hosts`.
+Write the IP address and the name of the Windows computer.
+
+
+To find the IP address, go to the Windows computer, run `ipconfig` in the Windows command prompt (search for **cmd**). The correct address is the __IPv4 Address__.
+
+![](https://gits-15.sys.kth.se/melissac/Picture/blob/master/IP_address_Windows.PNG) [PICTURE IS MISSING HERE]
+
+## On Windows:
+Open the file `C:\Windows\System32\drivers\etc\hosts`, write the IP address and the name of the Ubuntu computer.
+
+![](https://gits-15.sys.kth.se/melissac/Picture/blob/master/hosts_file_Windows.PNG) [PICTURE IS MISSING HERE]
+
+To find the IP address, run `ifconfig` in an Ubuntu terminal. The correct one is the __virbr0__.
+
+Note that __virbr0__ is for PCs with virtual machines, which happens when you link the Ubuntu host with a virtual machine through a virtual network and not with a physical internet connection.  
+
+
+___
+<ins>
+Setup-Jenkins-server.md
+</ins>
+
+
+<p align="center">
+</p>
+
+# How to install Jenkins
+
+First, ensure to have OpenJDK with Java 8 or 11 installed on your computer.
+
+Then in a terminal, type:
+
+`wget -q -O - https://pkg.jenkins.io/debian/jenkins.io.key | sudo apt-key add -`
+
+`sudo sh -c 'echo deb https://pkg.jenkins.io/debian-stable binary/ > \ /etc/apt/sources.list.d/jenkins.list'`
+
+***
+
+`sudo apt-get update -y`
+
+`sudo apt-get install jenkins -y`
+
+***
+
+To run the software you need: `sudo systemctl start jenkins`
+
+For the first time you will launch Jenkins, you have to type: `sudo systemctl enable jenkins`
+
+***
+Now, to open Jenkins you can browse to http://localhost:8080
+
+***
+<p align="center">
+</p>
+To unlock Jenkins, you should copy and paste the password found with the following command:
+
+`sudo cat /var/lib/jenkins/secrets/initialAdminPassword`
+
+On the next page you can install suggested plugins and then choose username and password for the new admin account.
+
+***
+# How to setup Jenkins tests
+
+First, to link it to a GitHub repository using a GitHub App, just follow this tutorial: https://github.com/jenkinsci/github-branch-source-plugin/blob/master/docs/github-app.adoc
+
+To create a job, click on _New item_ in the left menu and then create a _Freestyle project_
+
+Then, in the **Build** section, choose _Execute shell_ and enter your commands to run tests
+
+***
+# How to automate tests
+In **Manage Jenkins -> Configure System**, add `https://gits-15.sys.kth.se/api/v3` API URL and API endpoint in **GitHub server** and in **GitHub Enterprise servers**
+
+***
+
+### Send a message on Slack at every push
+
+To automate tests after each push, you can follow this video tutorial: https://www.youtube.com/watch?v=Moe2D3Rstc4
+
+**Important information:** when you create the webhook, for the _Payload URL_, http://localhost:8080/github-webhook/ and replace _localhost_ by your IP address
+
+***
+
+To send the results of the tests in a Slack channel, you can follow this tutorial: https://medium.com/@gustavo.guss/jenkins-and-slack-integration-fbb031cd7895
+
+***
+### Launch a test at every pull request
+
+For that, you should install _Github Pull RequestBuilder_ plugin.
+Then you can follow this tutorial: https://devopscube.com/jenkins-build-trigger-github-pull-request/ with some specific information
+
+***
+Because we use GitHub Enterprise, the API URL to enter in system configuration is `https://gits-15.sys.kth.se/api/v3`
+
+And then you should add the webhook _Payload URL_ as _Jenkins URL override_
+
+And link it with the GitHub app created previously as credential.
+
+***
+For the webhook, you can't use the same as for push automation. So you have to create a new one with the _Payload URL_ format like in the tutorial.
+
+___
+<ins>
+Setup-the-DNS-on-a-setup.md
+</ins>
+
+
+## Errors caused by the lack of proper DNS on a setup
+- In Matlab, when you run `rosinit('name_of_the_linux_computer')`, the following error happens: 
+`Cannot connect to ROS master at http://lenovo-laptop:11311. Check the specified address or hostname.`
+
+- In the Linux terminal, after connecting Matlab, this message is displayed: `Couldn't find an AF_INET address for [DESKTOP-GN0SSH]`
+
+## Step to resolve the issue
+#### Find IPv4 address and computers name
+- On Linux, write `ifconfig` in a terminal to prompt the IPv4 address.
+- The name of the Linux computer is written in the terminal. If you want to change it, follow this step: 
+https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Configure-PC-name-and-user-account
+- On windows, write `ipconfig` in a terminal to prompt the IPv4 address.
+- The name of the windows computer can be found by typing `name` in the search box of windows 10.
+#### Setup on Linux
+- In the file /etc/hosts, make sure the Windows computer name is linked with the windows IPv4 address. You can edit the file with the command `sudo gedit /etc/hosts`. For example: `130.237.57.121 DESKTOP-GN0SSH`
+
+#### Setup on windows
+- In the file `C:\Windows\System32\drivers\etc\hosts`, make sure the Linux computer name is linked with the Linux IPv4 address. For example: `130.237.57.244 linux-computer`. You need administrator's rights to edit the file.
+
+___
+<ins>
+Setup-the-script-to-modify-git-ids.md
+</ins>
+
+
+## Introduction
+
+To avoid identity theft on git when committing and pushing files, two different types of bash scripts have been created:
+- The first one clears the username and email on every AD-EYE's repositories. This script must be launched automatically at every login.
+- The second one set our name and email. It has to be launched manually.
+
+For each type of script, there is a version for Linux and a version for windows. So there are 4 scripts in total
+
+## Where can I find those scripts?
+The scripts can be found here: 
+https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/tree/feature/git_helper_scripts/Helper_Scripts/Git_user_setup_scripts
+
+## How to setup the script
+Read the instruction written in https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/feature/git_helper_scripts/Helper_Scripts/Git_user_setup_scripts/README.md
+
+___
+<ins>
 _Sidebar.md
 </ins>
 
@@ -3949,10 +6280,10 @@ _Sidebar.md
 * [Home Page](home)
 
 ## Info
-* [Computers' remote access](Computers'-remote-access)  
 * [Software](Software)  
 * [Conventions](Conventions)  
-* [Version control conventions](Version-Control)  
+* [Version control (git)](Version-Control)  
+* [Code Documentation](Code-Documentation) 
 * [Installation](Installation)
 
 
@@ -3982,6 +6313,68 @@ _Sidebar.md
 
 ___
 <ins>
+Simulink-Merge-Conflicts.md
+</ins>
+
+
+## Resolving conflicts with Simulink three-way merge
+
+Three-Way Merge is to understand and resolve the differences between two conflicting Simulink design changes.
+
+#### Creating a conflict and merging
+1. Open MATLAB, the process begins with right-click anywhere on **the current folder section** and open `Branches`. 
+<p align="center">
+</p>
+
+2. Under `Branches` section, we can see the current branch name (your branch) on the top left side. After that, choose a selected branch (i.e. intern_dev) under Branch Browser. We can see the differences between your branch and a selected branch on right side section. Carefully check each difference and then click on **the merge button**.
+
+<p align="center">
+</p>
+
+3. Now, because of the conflict, you will receive the error.
+
+<p align="center">
+</p>
+
+4. If you go back to the current folder section, the conflicting files with red conflict symbol will look like:
+
+<p align="center">
+</p>
+
+5. Right click on the file and select **View Conflicts** to launch the Three-Way Model Merge tool. You will then be able to see:
+
+
+
+#### Resolving the conflicts.
+
+1. In the bottom left section of the Three-Way Model Merge, for each block and signal, you can select which version you want to be merged in the target model. For conflicts that cannot be automatically merged, you can manually fix them in the target model and individually mark them as resolved.
+- At the top, **Theirs**, **Mine**, and **Base** columns show the differences in the conflicting revision (selected branch simulink model), your revision (your branch simulink model), and the base ancestor of both files respectively.
+
+- Underneath, the Target panel shows the local file that you will merge changes into. The Merge tool already automerged the differences it can merge.
+
+<p align="center">
+</p>
+
+2. In the Target model panel, select a version to keep for each change by clicking the buttons in the Target pane. You can merge modified, added, or deleted nodes, and you can merge individual parameters. The Merge tool selects a choice for every difference it could resolve automatically. Review the selections and change them if you want. Look for warnings in the Conflicts column. Select a button to use Theirs, Base, or Mine for each conflicted item (see the colour symbol for each button section).
+
+<p align="center">
+</p>
+
+3. Some differences you must merge manually. In the Target panel, look for the manual merge icon in the Conflicts column that shows you must take action. Then, select the check option to mark the node as complete.
+
+<p align="center">
+</p>
+
+4. Examine the summary table (right besides Target panel) to see the number of automatic merges and remaining conflicts you need to resolve.
+
+
+5. Once you are satisfied with the target model, click **Accept and Close**. Now the conflicts have been resolved for that Simulink model. Repeat this process for each Simulink models in which if you can see the red conflict symbol.
+
+<p align="center">
+</p>
+
+___
+<ins>
 Software.md
 </ins>
 
@@ -4005,11 +6398,6 @@ The latest combination of versions that have been tested together.
 
 # Credentials
 
-## SketchUp
-
-
-    Username: naveenm@kth.se
-    Password:  Mechatronics1!
 
 ## Cities skylines: steam account
 
@@ -4237,6 +6625,118 @@ _By the way, the mesh was so heavy we couldn't move the canvas._
 
 ___
 <ins>
+System-Modelling-with-Capella.md
+</ins>
+
+
+### Cloning the Capella Repository
+
+Create a new folder locally in the home directory through Git Bash script.
+
+```html
+cd ~
+mkdir Capella_Folder
+cd Capella_Folder
+```
+
+From the link https://gits-15.sys.kth.se/AD-EYE/ADI_Capella, click on the Clipboard to copy the Git url for the repository.
+
+Now that we are in the folder Capella_Folder, we can clone the repository using **git clone** and the link we previously copied.
+
+```html
+git clone https://gits-15.sys.kth.se/AD-EYE/ADI_Capella.git 
+```
+
+This will ask for a Username and Password. Username is your KTH username. Password here refers to your Personal Access Token. 
+
+To creat your Personal Access Token, visit the link https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token
+
+Once you have entered your username and password, the repository is cloned.
+
+### Opening Capella
+
+The software requires Java jre-8u221 in order to be launched. Open the folder and install Java by clicking on the **jre-8u221-windows-x64** file.
+
+Once Java is installed, you can open the software located in#  Capella_Folder -> ADI_Capella -> Capella -> Eclipse -> Eclipse Application
+
+Once the application opens, select the workplace folder that contains ADI and RVCE. 
+
+___
+<ins>
+Tools-Setup.md
+</ins>
+
+
+## IDE: Visual Studio Code
+
+The IDE recommended is VSCode and can be downloaded [here](https://code.visualstudio.com/download).
+
+### Extensions
+
+Extensions can be installed following these [instructions](https://code.visualstudio.com/docs/editor/extension-marketplace).
+
+The extensions listed below are strongly recommended to work on AD-EYE.
+
+#### C++
+
+https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools
+
+#### Python
+
+https://marketplace.visualstudio.com/items?itemName=ms-python.python
+
+#### ROS
+
+https://marketplace.visualstudio.com/items?itemName=ms-iot.vscode-ros
+
+After installing the ROS extension, go to its settings and set the distribution to `kinetic`.
+
+
+
+## C++ formatter: clang-format
+
+clang-format should be installed using the following command:
+
+```bash
+sudo apt-get install clang-format
+```
+
+The installation can be verified with `clang-format --version`.
+
+### Setting up the git hook to autoformat on commit
+
+Make sure your version of git is higher than 2.10 (`git --version`). If it is not, [update it](Update-git-on-Ubuntu).
+
+Then use the following command inside the repository `git config core.hooksPath .githooks`.
+After that, every time the command `git commit` is ran, the terminal should display *Pre-commit hook: formatting using clang-format*.
+
+### Setting up VSCode to use clang-format
+
+The setting in VSCode should be set as on the following picture:
+
+
+The code can then be automatically formatted using `ctrl + shift + i`.
+
+If VSCode ask which formatter should be use, choose C/C++ as shown in the following picture:
+
+
+
+
+___
+<ins>
+Update-git-on-Ubuntu.md
+</ins>
+
+
+```bash
+sudo add-apt-repository ppa:git-core/ppa -y
+sudo apt-get update
+sudo apt-get install git -y
+git --version
+```
+
+___
+<ins>
 Use-python-scripts-on-bag_tools.md
 </ins>
 
@@ -4285,27 +6785,22 @@ VectorMapper-Rules.md
 </ins>
 
 
-﻿
-
-
-# How to use the VectorMapper
-
-The VectorMapper is coded in a way that brings flexibility to the maximum possible during the creation of the world/ road network. But there are some rules that need to be applied in order to have a decent representation of your simulated world under the Vector Map format. You'll find all of those rules right here.
+﻿Some rules need to be followed during the creation of the simulation world in order to ensure that it is supported by the vector mapper.
  
 ## Rules relating to Road Network
 If your network is closed (if there are no road section not connected on one of their side), you need to have at least one crossroad in your map. If not, for some reason, autoware doesn't work.
 
 ### Available RoadType
 
-Every Road Type you can find on Prescan is supported by the VectorMapper.
+All road types in Prescan are supported by the VectorMapper.
 
 ### Roundabout
 
-Two rules are to be taken into account in order to have roundabout in your Road Network: 
+Two rules need to be followed for roundabouts: 
 
-1. **Every** crosssection **must** be connected to another road **(any road type expect X crossing, Y crossing, and Roundabout)**
+1. **Every** exit **must** be connected to another road **(any road type expect X crossing, Y crossing, and Roundabout)**
 
-2. The connection between a crosssection and another road must be done so that the origin point of the connecting road is **"shared"** by the crosssection and the connecting road (see below for a visual) 
+2. The roads must be connected to the roundabout exits so that their origin is on the roundabout side (see below for a visual) 
 
 
 ### Spiral Road
@@ -4316,13 +6811,6 @@ The rules are almost the same as the ones about roundabout:
 
 2. The end of the spiral road must be connected to the **origin point** of the next road (same idea as roundabouts).
 
-### X and Y Crossing
-
-You can do anything you want.
-
-### Lane Adapter Road
-
-You can use the Lane Adapter Road the way you want.
 
 ## Rules relating to Stop Lines and Traffic Lights
 
@@ -4353,57 +6841,78 @@ Version-Control.md
 </ins>
 
 
+## General setup
+
+We use the *https* protocol to access the remote repository.
+For authentication, the username is the KTH mail address and the password is use generated [*personal access token*](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token).
+Be careful when copying the token as it can cause an error with line endings. It is strongly recommended to use the copy button next to token.
+
+## Pages regarding Git
+
+* [Git commands](Git-Commands)  
+* [Git project process](Version-Control-Process)  
+* [Git LFS setup and usage](Git-LFS)  
+* [Merging conflicting files in Simulink](Simulink-Merge-Conflicts)  
+* [Redoing git history](Redoing-Git-History)
+
+
+
+
+
+
+___
+<ins>
+Version-Control-Process.md
+</ins>
+
+
 ## Branching conventions
 
 [Guide based on this link](https://web.archive.org/web/20190216174843/https://nvie.com/posts/a-successful-git-branching-model/)
 
 #### Contribute/Edit code
  
-1. `git checkout dev` switches to dev branch 
-2. `git checkout -b <new-branch-name>` creates a new branch for your needs   
-3. Work on the branch and push branch upstream when ready  
-4. Create a pull request for the branch to be merged into `dev`
+1. `git checkout intern_dev` switches to intern_dev branch 
+2. `git pull` updates the local intern_dev branch 
+3. `git checkout -b <new-branch-name>` creates a new branch   
+4. Work on the branch (`git add` and `git commit`) and push branch upstream when ready regularly
+5. Once the work is finished and tested, create a pull request for the branch to be merged into `intern_dev`
 
 
-#### Branch protection
-Pushes to the master and dev branch are disabled.  
-All integration to `master` are done via pull requests assigned to Naveen.  
-All integration to `dev` are done via pull requests assigned to Maxime.  
-
-#### Pull requests
+#### Pull requests creation
 
 Before doing the pull request make sure that the feature you have implemented is functional and that it does not interfere with the platform (it does not break existing features). `W01_Base_Map` should always be functional and all the launch files should point to that map when creating the pull request.
 
-After the pull request is created you will be able to see a diff between `dev` and the branch to be merged in `dev`. Check all the modified files and make sure that there is no unintended modification. If there is close the pull request and explain why as a comment.
+During the pull request creation use the [**pull request template**](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/dev/PULL_REQUEST_TEMPLATE.md) and fill it in (leave the review part to the reviewer).
+
+After the pull request is created, you will be able to see a diff between both branches. Check all the modified files and make sure that there is no unintended modification.
+
+#### Pull requests review
+
+All the pull requests should contain the [**pull request template**](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/blob/dev/PULL_REQUEST_TEMPLATE.md).
+This template contains a list of things to be checked by the reviewer during the review process.
+
+Some modifications might be required. In that case, the reviewer can request changes.
+Once the reviewer has gone through the full review checklist and does not have any changes to request, they can approve the pull request and merge it.
 
 
-## Common git commands/cheatsheet
-The most common git commands are represented in the next diagram:
+#### Weekly process
 
-Some other commands can be found [here](Git_hints)
+Every week, one (or more) person is responsible for the `intern_dev` branch.
+That week, that person must:
+- review all the pull requests raised to `intern_dev`
+- merge the pull request to `intern_dev` once approved
+- raise a pull request from `intern_dev` to `dev` on *Friday* and notify Maxime
+- redistribute the requested changes by Maxime to the relevant code owners (if needed use git blame)
+- repeat this process until Maxime approves the pull request and synchronizes `intern_dev` and `dev`
 
-A tutorial about git can be found [Here](https://marklodato.github.io/visual-git-guide/index-en.html)
+The Friday `intern_dev`-`dev` pull request is high priority and all people that have to make changes should put their current task on hold.
 
 
-## Known possible problems
-
-#### Error when using the git token
-Be careful when copying the token, it might give an error because of the line endings. There is a button next to it to directly copy it.
-
-
-## Setting up and using Git LFS
-
-1. Download the Git LFS command line extension [here](https://git-lfs.github.com/).
-2. `git lfs install`
-3. `git lfs track "W10_KTH_overhaul.zip"` selects the file that LFS will manage
-4. `git add .gitattributes`
-5. Now add, commit and push normally
-
-## Setting up the git hooks for automatic unzipping of the W10 models archive
-
-Git version must be higher or equal to 2.9.
-
-`git config core.hooksPath .githooks`
+## Branch protection
+- Pushes to the master and dev branch are disabled.  
+- All integration to `master` are done via pull requests assigned to Naveen.  
+- All integration to `dev` are done via pull requests assigned to Maxime.  
 
 ___
 <ins>
@@ -4416,5 +6925,34 @@ Video-creation.md
 ## Music:
 
 https://www.youtube.com/audiolibrary/music?ar=1567183009095&nv=1
+
+___
+<ins>
+Working-on-autoware.md
+</ins>
+
+
+### Repositories
+
+autoware is split into multiple repositories:
+- common
+- core_planning
+- core_perception
+- ...
+
+Most of those repositories should have a `dev` branch which was made for AD-EYE. If there is no `dev` branch yet, please create it.
+
+To work on one or several of these, branch out from dev and commit to the created branch.
+Once the task is done create a pull request to dev.
+
+### Compiling autoware
+
+While working on autoware, compilation will be needed to see the result of the modifications.
+To do so use the following commands:
+```
+cd
+cd AD-EYE_Core/autoware.ai
+AUTOWARE_COMPILE_WITH_CUDA=1 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
 
 ___
