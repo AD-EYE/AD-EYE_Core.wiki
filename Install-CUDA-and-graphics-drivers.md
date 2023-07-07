@@ -24,7 +24,7 @@ Download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Do
 sudo systemctl enable multi-user.target
 sudo systemctl set-default multi-user.target
 ```
-After installation has succeeded:
+<br>After installation has succeeded:
 ```
 sudo systemctl enable graphical.target
 sudo systemctl set-default graphical.target
