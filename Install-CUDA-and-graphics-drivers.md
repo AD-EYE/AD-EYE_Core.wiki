@@ -21,8 +21,8 @@ Download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Do
 1. Set the default run level on your system such that it will boot to a VGA console, and not directly to X. Doing so will make it easier to recover if there is a problem during the installation process. On Ubuntu:
 <br>Before installation:
    ```
-    sudo systemctl enable multi-user.target
-    sudo systemctl set-default multi-user.target
+   sudo systemctl enable multi-user.target
+   sudo systemctl set-default multi-user.target
    ```
 After installation has succeeded:
 ```
