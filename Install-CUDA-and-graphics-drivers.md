@@ -18,13 +18,22 @@ Install NVIDIA GPU Driver
 -------------------------
 Download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Download/index.aspx>
 
-1. If graphical login-screen appears, press `[Alt] + [Ctrl] + [F1]` and login in the tty.
+1. Set the default run level on your system such that it will boot to a VGA console, and not directly to X. Doing so will make it easier to recover if there is a problem during the installation process. On Ubuntu:
+Before installation:
+sudo systemctl enable multi-user.target
+sudo systemctl set-default multi-user.target
 
-2. Run `sudo service lightdm stop` to kill the X server temporarily.
+After installation has succeeded:
+sudo systemctl enable graphical.target
+sudo systemctl set-default graphical.target
 
-3. Remove all nvidia packages: `sudo apt-get remove --purge nvidia*`.
+2. If graphical login-screen appears, press `[Alt] + [Ctrl] + [F1]` and login in the tty.
 
-4. Run `sudo sh NVIDIA-*.run`  or `$sudo sh NVIDIA-*.run --no-opengl-files` (on laptops that have both integrated graphic card and NVIDIA-GPU).
+3. Run `sudo service lightdm stop` to kill the X server temporarily.
+
+4. Remove all nvidia packages: `sudo apt-get remove --purge nvidia*`.
+
+5. Run `sudo sh NVIDIA-*.run`  or `$sudo sh NVIDIA-*.run --no-opengl-files` (on laptops that have both integrated graphic card and NVIDIA-GPU).
 
     _NOTE:_
     **DO NOT run the NVIDIA configuration for X windowing system at the end of the installation of the GPU driver on laptop**,
