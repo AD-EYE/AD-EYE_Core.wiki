@@ -26,8 +26,8 @@ Download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Do
    ```
    After installation has succeeded:
    ```
-sudo systemctl enable graphical.target
-sudo systemctl set-default graphical.target
+   sudo systemctl enable graphical.target
+   sudo systemctl set-default graphical.target
    ```
 2. If graphical login-screen appears, press `[Alt] + [Ctrl] + [F1]` and login in the tty.
 
