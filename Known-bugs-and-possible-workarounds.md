@@ -226,6 +226,31 @@ To fix it, you can download pip [here](https://bootstrap.pypa.io/pip/) for the v
 
 
 
+## Issue 11: Issue with ARMADILLO library, could not find it (can apply to other libraries)
+
+> What are the symptoms ?
+
+You get an error when you try to build Autoware.
+
+> How to know if I have this specific issue?
+
+You get this specific error :
+```
+--- stderr: lattice_planner
+CMake Error at /usr/share/cmake-3.5/Modules/FindPackageHandleStandardArgs.cmake:148 (message):
+  Could NOT find Armadillo (missing: ARMADILLO_LIBRARY ARMADILLO_INCLUDE_DIR)
+Call Stack (most recent call first):
+  /usr/share/cmake-3.5/Modules/FindPackageHandleStandardArgs.cmake:388 (_FPHSA_FAILURE_MESSAGE)
+  /usr/share/cmake-3.5/Modules/FindArmadillo.cmake:92 (find_package_handle_standard_args)
+  CMakeLists.txt:22 (find_package)
+```
+
+> How do I fix it?
+
+You can fix it by using the command `sudo apt-get install libarmadillo-dev`
+If you have the same error message with another library, just replace `armadillo` by the name of the other library in the command lines
+
+
 
 
 
