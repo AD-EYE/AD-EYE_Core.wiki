@@ -24,12 +24,11 @@ Download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Do
 sudo systemctl enable multi-user.target
 sudo systemctl set-default multi-user.target
 ```
-<br>After installation has succeeded:
+After installation has succeeded:
 ```
 sudo systemctl enable graphical.target
 sudo systemctl set-default graphical.target
 ```
-
 2. If graphical login-screen appears, press `[Alt] + [Ctrl] + [F1]` and login in the tty.
 
 3. Run `sudo service lightdm stop` to kill the X server temporarily.
