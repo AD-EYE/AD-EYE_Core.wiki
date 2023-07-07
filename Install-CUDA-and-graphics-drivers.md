@@ -22,11 +22,11 @@ Download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Do
 Before installation:
 ```sudo systemctl enable multi-user.target
    sudo systemctl set-default multi-user.target
-```
+   ```
 After installation has succeeded:
 ```sudo systemctl enable graphical.target
    sudo systemctl set-default graphical.target
-```
+   ```
 
 2. If graphical login-screen appears, press `[Alt] + [Ctrl] + [F1]` and login in the tty.
 
