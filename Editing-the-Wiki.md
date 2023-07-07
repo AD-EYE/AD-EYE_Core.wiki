@@ -10,7 +10,7 @@ Do not hesitate to look how the pages of the wiki were mades.
 
 The wiki is a repository and can be cloned using `git clone https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core.wiki.git`.
 
-**The wiki hould not be cloned inside the main repository!**
+**The wiki could not be cloned inside the main repository!**
 
 Once cloned, a folder should be created inside `AD-EYE_Core.wiki/Images` with the same name as the page the pictures will be added to (check the name of the page in the address bar when on the page the picture will be added. For example, https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Autonomous-Driving-Intelligence-(ADI) leads to the folder `Autonomous-Driving-Intelligence-(ADI)`)
 
