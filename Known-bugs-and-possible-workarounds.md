@@ -14,7 +14,7 @@ MATLAB doesn't open from PreScan | | [7](https://gits-15.sys.kth.se/AD-EYE/AD-EY
 | Issue with pip | [10](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-10-issue-with-pip-the-pip-version-is-too-recent) |  |  |  |  |  |
 
 
-## Bug 1: ROS has the wrong map loaded because another Roscore is running with old parameters
+## Issue 1: ROS has the wrong map loaded because another Roscore is running with old parameters
 
 > What are the symptoms?
 
@@ -39,7 +39,7 @@ killall rosmaster #kills the roscore
 
 
 
-## Bug 2: The car can't move because the position mode in Simulink is ticked.
+## Issue 2: The car can't move because the position mode in Simulink is ticked.
 
 > What are the symptoms?
 
@@ -58,7 +58,7 @@ From the Simulink side, enter the dynamic empty block in ego car, double click t
 
 
 
-## Bug 3: RViz shows a wrong map 
+## Issue 3: RViz shows a wrong map 
 
 > What are the symptoms?
 
@@ -76,7 +76,7 @@ Update the `world_name` parameter in the launch files `my_map.launch` and `SSMP.
 
 
 
-## Bug 4: ROS array size error
+## Issue 4: ROS array size error
 
 > What are the symptoms?
 
@@ -103,7 +103,7 @@ The parameters that need to be changed are:
 
 
 
-## Bug 5: Goal has a wrong orientation
+## Issue 5: Goal has a wrong orientation
 
 > What are the symptoms?
 
@@ -117,7 +117,7 @@ Rviz opens correctly and shows the car sensors data and the car moves but the bl
 
 Make sure that the orientation of the goal that you set in the ROS Send Goal block is correct. In Prescan, the x axis is to the right, the y axis is up and the z axis is coming out of the screen. To set the car orientation, only the Euler angle around z has should be non zero. To get the quaternions, check the following [website](https://quaternions.online/). Enter the x, y and z values as the Euler Angles and click on Apply Rotation to get the Quaternion values. To make sure that the goal orientation is correct, check that the blue path is drawn correctly on the road lane till the goal point.
 
-## Bug 6: Error while trying to generate the vector map
+## Issue 6: Error while trying to generate the vector map
 
 > What are the symptoms?
 
@@ -139,7 +139,7 @@ Ensure that you have followed the rules for creating the vector map given in htt
 Check whether the roads connected to roundabouts and spiral roads are aligned properly according to the rules.
 
 
-## Bug 7: MATLAB doesn't open from PreScan
+## Issue 7: MATLAB doesn't open from PreScan
 > What are the symptoms?
 
 When you need to open MATLAB & Simulink from PreScan by clicking on Invoke Simulation Run Mode.
@@ -161,7 +161,7 @@ There are two possible ways to solve this issue.
 For more information, visit this website: ``` https://www.mathworks.com/matlabcentral/answers/97167-why-will-matlab-not-start-up-properly-on-my-windows-based-system#answer_106517 ```
 
 
-## Bug 8: Error while trying to generate compilation sheet on PreScan
+## Issue 8: Error while trying to generate compilation sheet on PreScan
 > What are the symptoms?
 
 On simulink, you can't generate compilation sheet.
@@ -184,7 +184,7 @@ On Matlab, you have to go in the folder of the simulink file you are about to ru
 </p>
 
 
-## Bug 9: Error while trying to generate the pointcloud map
+## Issue 9: Error while trying to generate the pointcloud map
 
 > What are the symptoms ?
 
@@ -205,7 +205,7 @@ Create a folder named `Pointcloud_Files` with the same path as the `mapping` fol
 
 
 
-## Bug 10: Issue with pip, the pip version is too recent
+## Issue 10: Issue with pip, the pip version is too recent
 
 > What are the symptoms ?
 
