@@ -14,6 +14,12 @@ On NVIDIA DRIVE PX2 , CAN ports are mapped in this way:
 
 You can do this by following this link : https://forums.developer.nvidia.com/t/drivepx2-easycan-setup-guide/60271 
 
+To find these files :
+- LINUX_LXTHREADSX86_DrivePxApp.elf
+- EasyCanConfigFile.conf
+- DrivePxApp.conf 
+
+You can find in DPX2-P2379-EB-V4.02.02_release.zip at this path : `~/nvidia/nvidia_sdk/DRIVE_OS_5.0.10.3_SDK_with_DriveWorks_Linux_OS_PX2_AUTOCHAUFFEUR/DriveSDK/drive-t186ref-foundation/utils/scripts` on Host PC.
 
 ### Issues
 
