@@ -14,6 +14,7 @@ On NVIDIA DRIVE PX2 , CAN ports are mapped in this way:
 
 You can do this by following this link : https://forums.developer.nvidia.com/t/drivepx2-easycan-setup-guide/60271 
 
+
 ### Issues
 
 If you're having trouble synchronizing the time between Aurix and Tegra, you can solve the problem by following this link : https://forums.developer.nvidia.com/t/how-to-set-aurix-time-on-px2/71172
