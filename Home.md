@@ -125,7 +125,7 @@ NOTE: Pay attention that not all information in this wiki is up to date. If you 
 ### FAQ
 
 - [Bug Autoware](BugAutoware)
-- [Known bugs and possible workarounds](Known-bugs-and-possible-workarounds)
+- [Known Issues and possible workarounds](Known-issues-and-possible-workarounds)
 - [ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)
 - [Setup the DNS on a setup](Setup-the-DNS-on-a-setup)
 
