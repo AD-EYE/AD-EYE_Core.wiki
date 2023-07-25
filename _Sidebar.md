@@ -27,7 +27,7 @@
 * [Fault Injection](Fault-Injection) 
 * [OpenSCENARIO](OpenSCENARIO)
 * [Raw documents](Raw-documents)  
-* [Known bugs and workarounds](Known-bugs-and-possible-workarounds)  
+* [Known issues and workarounds](Known-issues-and-possible-workarounds)  
 
 ## [Other Pages](Other-Pages)
 
