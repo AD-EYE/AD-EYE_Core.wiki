@@ -2,6 +2,7 @@
 
 There are two releases of the Drive PX2 (DPX2). We posess the **DPX2 AutoChauffeur** (P2379) version.
 <br>[NVIDIA DRIVE PX 2 Archive](https://developer.nvidia.com/drive/px2)
+<br>[Driveworks documentation](https://docs.nvidia.com/drive/driveworks-3.5/)
 
 ## General Specification
 
