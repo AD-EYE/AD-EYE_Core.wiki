@@ -10,6 +10,8 @@ On NVIDIA DRIVE PX2 , CAN ports are mapped in this way:
 - can-3 -> channel C on Aurix
 - can-4 -> channel D on Aurix
 
+[Usage of CAN ports of drive px2](https://forums.developer.nvidia.com/t/usage-of-can-ports-of-drive-px2/82374)
+
 ## Setup guide 
 
 You can do this by following this link : https://forums.developer.nvidia.com/t/drivepx2-easycan-setup-guide/60271 
