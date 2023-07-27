@@ -2,7 +2,7 @@
 
 Clone the AD-EYE repository and checkout to the dev branch
 
-    git clone https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core.git
+    git clone https://github.com/AD-EYE/AD-EYE_Core
     cd AD-EYE_Core
     git checkout dev
     git submodule update --init --recursive
