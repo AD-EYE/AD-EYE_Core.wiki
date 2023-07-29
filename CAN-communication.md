@@ -131,6 +131,7 @@ _(On Host PC)_
 - Add your sub-directory into the CMakeList.txt in `$HOME/ros2can/ros2can-master/cansend_app`
 
 ### Instructions for compile :
+Only cross-compilation is supported. Before building do prerequisite steps as described in [Cross-Compiling for the NVIDIA DRIVE Platform (Linux) ](https://docs.nvidia.com/drive/driveworks-3.5/dwx_samples_building_V5L.html)
 
  **Building your code :**
 
