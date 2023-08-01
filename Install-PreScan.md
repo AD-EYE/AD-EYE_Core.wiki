@@ -1,4 +1,4 @@
-The four installation files are in the [OneDrive folder](https://kth-my.sharepoint.com/:f:/g/personal/naveenm_ug_kth_se/EvJf8XeNt5dIlleqACuuoBEBDFAwwjrfGPLnJleItERcCw?e=fO1kWE): . They need to be extracted and the .exe one should be ran.
+The four installation files are in the [OneDrive folder](https://kth-my.sharepoint.com/:f:/g/personal/naveenm_ug_kth_se/EiyY0Km22cJIq3r8FAHYefUBQ6geqNAFMwYqqd3VXf1Ktw?e=EanKHz) . They need to be extracted and the .exe one should be ran.
 
 The user defined library folder directory should be set to `AD_EYE_Core\Prescan_models`.
 
