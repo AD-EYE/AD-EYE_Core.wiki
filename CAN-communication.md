@@ -1,5 +1,7 @@
 # Set CAN bus configuration on PX2
 
+Cross-compilation setup: [https://docs.nvidia.com/drive/driveworks-3.5/dwx_samples_building_V5L.html](https://docs.nvidia.com/drive/driveworks-3.5/dwx_samples_building_V5L.html)
+
 ## DPX2 CAN ports mapping table
 
 On NVIDIA DRIVE PX2 , CAN ports are mapped in this way:
