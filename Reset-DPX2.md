@@ -18,7 +18,9 @@ Connect the DPX2 to the host via a USB A-A cable. The USB cable must be plugged 
 
 `sdkmanager --archivedversions`
 
-and the SDK Manager opens.
+and the SDK Manager opens. 
+
+DRIVE release for PX2 requires Ubuntu 16.04. If the host computer has a newer version, SDK Manager doesn't allow it to proceed with the installation. However, there is a simple workaround to install DRIVE on a newer Ubuntu (tried with 18.04). Basically, we need to make SDK Manager to think it runs on 16.04; for that temporally change `DISTRIB_RELEASE=XX.XX` line in `/etc/lsb-release` file. 
 
 2. Change the Target Hardware to "Drive PX2 AutoChauffeur".
 
