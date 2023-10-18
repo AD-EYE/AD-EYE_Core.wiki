@@ -1,4 +1,4 @@
-The pip error prompt is as follows:
+ The pip error prompt is as follows:
 
 ```
 Error processing line 1 of /home/adeye/.local/lib/python3.5/site-packages/distutils-precedence.pth:
