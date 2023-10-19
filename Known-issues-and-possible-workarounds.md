@@ -252,6 +252,7 @@ If you have the same error message with another library, just replace `armadillo
 
 
 
+
 ## Issue 12: `catkin_make` issue when building the AD‐EYE workspace
 
 > What are the symptoms ?
@@ -283,6 +284,46 @@ source $HOME/AD-EYE_Core/AD-EYE/ROS_Packages/devel/setup.bash --extend
 NOTE: `-- extend` makes sure that the environment variables from the previous source are not overwritten / deleted (if they come from 2 different workspaces. Check this explanation: [Ros commands no longer working after source catkin_ws/devel/setup.bash - ROS Answers: Open Source Q&A Forum](https://answers.ros.org/question/349276/ros-commands-no-longer-working-after-source-catkin_wsdevelsetupbash/?answer=349290#post-id-349290) )
 
 
+
+## Issue 13: Autoware compilation issue ‐ failed to install ndt_cpu & pcl_omp_registration packages (due to wrong link of libEGL & libGL)
+
+> What are the symptoms ?
+
+Failed to install ndt_cpu & pcl_omp_registration packages (due to wrong link of libEGL & libGL)
+
+
+> How to know if I have this specific issue?
+
+After building autoware with the following command on freshly set-up desktop:
+
+AUTOWARE_COMPILE_WITH_CUDA=1 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
+Failed `  <<< ndt_cpu [3.06s, exited with code 1]`
+--- stderr: ndt_cpu                                                                                                                                                                              
+** WARNING ** io features related to pcap will be disabled
+** WARNING ** io features related to png will be disabled
+CMake Error at /usr/lib/x86_64-linux-gnu/cmake/Qt5Gui/Qt5GuiConfig.cmake:27 (message):
+  The imported target "Qt5::Gui" references the file
+
+Failed  ` <<< pcl_omp_registration [3.05s, exited with code 1]`
+--- stderr: pcl_omp_registration
+** WARNING ** io features related to pcap will be disabled
+** WARNING ** io features related to png will be disabled
+CMake Error at /usr/lib/x86_64-linux-gnu/cmake/Qt5Gui/Qt5GuiConfig.cmake:27 (message):
+
+```
+> How do I fix it?
+
+- The error prompt says that files `libEGL.so` and `libGL.so` are not found. However, if one runs the commands:
+`ls -la | grep libEGL`
+`ls -la | grep libGL`
+both files are in the system, but linked to the mesa library (which is part of OpenGL). This link has to be removed and remade to the correct .so file (with the correct version):
+1. remove link
+`sudo rm libEGL.so`
+`sudo rm libGL.so`
+2. create new link (with correct version of the files - one can see that all references of libEGL and libGL point to the libGL.so.1.1.0 and libGL.so.1.7.0, respectively):
+`sudo ln -s libEGL.so.1.1.0 libEGL.so`
+`sudo ln -s libGL.so.1.7.0 libGL.so`
 ***
 
 ## One Page Wiki
