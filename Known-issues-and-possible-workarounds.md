@@ -463,7 +463,85 @@ Most of the ros packages were not correctly installed when using the command `su
  Now it should be solved, since the package `ros-kinetic-jsk-rviz-plugins` was still missing. So it was installed via `sudo apt-get install ros-kinetic-jsk-rviz-plugins`
 
 
-## Issue 18:
+## Issue 18: PX2 ‐ Fails to load pcd files from W01_Base_World after running simulation launch file
+
+> What are the symptoms ?
+
+PX2 ‐ Fails to load pcd files from W01_Base_World after running simulation launch file
+
+> How to know if I have this specific issue?
+
+```
+adeye@tegra-ubuntu:~/AD-EYE_Core$ roslaunch adeye manager_simulation.launch
+... logging to /home/adeye/.ros/log/35fef9fa-abb9-11ed-9c32-00044bc46fae/roslaunch-tegra-ubuntu-9176.log
+Checking log directory for disk usage. This may take awhile.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+
+started roslaunch server http://tegra-ubuntu:43475/
+
+
+ROS_MASTER_URI=http://localhost:11311
+process[world_to_map-1]: started with pid [9277]
+process[points_map_loader-2]: started with pid [9278]
+process[config_voxel_grid_filter_rostopic-3]: started with pid [9296]
+process[map_voxel_grid_filter-4]: started with pid [9297]
+process[vector_map_loader-5]: started with pid [9298]
+[INFO] [1676304756.167730, 0.000000]: /manager: Started feature - Map
+[pcl::PCDReader::readHeader] No points to read
+load failed /home/adeye/AD-EYE_Core/AD-EYE/ROS_Packages/src/AD-EYE/../../../../AD-EYE/Experiments/W01_Base_World/Pointcloud_Files/pcd10530109.pcd
+```
+> How do I fix it?
+
+Follow the steps bellow:
+1. Download `git lfs` from here: https://github.com/git-lfs/git-lfs/releases  for arm64 architecture
+2. `tar -xf git-lfs-linux-arm64-vx.x.x.tar.gz`
+3.` cd git-lfs-vx.x.x`
+4. `sudo ./install.sh`
+5. Go go the AD-EYE_Core repo
+6. `git lfs install`
+7. `git lfs pull` (you might need to introduce the github credentials)
+
+
+
+## Issue 19: PX2 ‐ Autoware fails to build due to `autoware_bag_tools` `object_map` package
+
+> What are the symptoms ?
+
+PX2 ‐ Autoware fails to build due to `autoware_bag_tools` `object_map` package
+
+
+> How to know if I have this specific issue?
+
+```
+Starting >>> op_simu
+--- stderr: object_map
+CMake Warning at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.cmake:76 (find_package):
+  Could not find a package configuration file provided by "grid_map_ros" with
+  any of the following names:
+
+    grid_map_rosConfig.cmake
+    grid_map_ros-config.cmake
+
+Failed   <<< object_map [9.72s, exited with code 1]
+--- stderr: autoware_bag_tools
+CMake Warning at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.cmake:76 (find_package):
+  Could not find a package configuration file provided by "nmea_msgs" with
+  any of the following names:
+
+    nmea_msgsConfig.cmake
+    nmea_msgs-config.cmake
+
+Failed   <<< autoware_bag_tools [9.69s, exited with code 1]
+
+```
+> How do I fix it?
+
+The following command was executed: `sudo apt-get -y install ros-kinetic-costmap-2d ros-kinetic-navigation ros-kinetic-grid-map` which installs the required ros packages mentioned in the error statement. End up doing `sudo apt-get install ros-kinetic-nmea-msgs`, which is the dependency missing. The grid-map package was installed with the previous command.
+
+
+
+## Issue 20:
 
 > What are the symptoms ?
 
@@ -472,6 +550,32 @@ Most of the ros packages were not correctly installed when using the command `su
 ```
 ```
 > How do I fix it?
+
+
+## Issue 21:
+
+> What are the symptoms ?
+
+> How to know if I have this specific issue?
+
+```
+```
+> How do I fix it?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
