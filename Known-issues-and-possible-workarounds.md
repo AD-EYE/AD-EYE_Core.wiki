@@ -324,6 +324,39 @@ both files are in the system, but linked to the mesa library (which is part of O
 2. create new link (with correct version of the files - one can see that all references of libEGL and libGL point to the libGL.so.1.1.0 and libGL.so.1.7.0, respectively):
 `sudo ln -s libEGL.so.1.1.0 libEGL.so`
 `sudo ln -s libGL.so.1.7.0 libGL.so`
+
+
+## Issue 14: Missing PCD files when running simulation w W01_Base_World
+
+> What are the symptoms ?
+
+After resetting the computer and installing AD-EYE, the following error prompt is shown when running the W01 Base world 
+
+> How to know if I have this specific issue?
+```
+adeye@adeye:~$ roslaunch adeye manager_simulation.launch
+
+(...)
+
+[INFO] [1660570205.560096, 0.000000]: /manager: Started feature - Map
+[pcl::PCDReader::readHeader] No points to read
+load failed /home/adeye/AD-EYE_Core/AD-EYE/ROS_Packages/src/AD-EYE/../../../../AD-EYE/Experiments/W01_Base_World/Pointcloud_Files/pcd10355871.pcd
+
+[pcl::PCDReader::readHeader] No points to read
+load failed /home/adeye/AD-EYE_Core/AD-EYE/ROS_Packages/src/AD-EYE/../../../../AD-EYE/Experiments/W01_Base_World/Pointcloud_Files/pcd10544217.pcd
+... logging to /home/adeye/.ros/log/5ed23f5e-1c9e-11ed-8d03-a4bb6d5b8d96/roslaunch-adeye-29334.log
+started roslaunch server http://adeye:33367/
+
+(...)
+
+```
+> How do I fix it?
+
+Do `git pull` .
+If any `.pcd` files are missing, fetch them by doing `git lfs pull` in the AD-EYE Core repository
+Some of the PCD files stored on the git large file storage are not fetched when you call only `git pull`. This is because git lfs is not installed on Ubuntu by default.
+
+
 ***
 
 ## One Page Wiki
