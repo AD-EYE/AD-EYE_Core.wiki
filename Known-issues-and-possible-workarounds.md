@@ -357,6 +357,82 @@ If any `.pcd` files are missing, fetch them by doing `git lfs pull` in the AD-EY
 Some of the PCD files stored on the git large file storage are not fetched when you call only `git pull`. This is because git lfs is not installed on Ubuntu by default.
 
 
+
+
+## Issue 15:Pip issue on (freshly) installed desktop (when installing Autoware)
+
+> What are the symptoms ?
+
+ The pip error prompt is as follows:
+
+
+> How to know if I have this specific issue?
+
+```
+Error processing line 1 of /home/adeye/.local/lib/python3.5/site-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "/usr/lib/python3.5/site.py", line 173, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+    File "/home/adeye/.local/lib/python3.5/site-packages/_distutils_hack/__init__.py", line 194
+      f'spec_for_{name}',
+                       ^
+  SyntaxError: invalid syntax
+
+Remainder of file ignored
+Traceback (most recent call last):
+  File "/home/adeye/.local/bin/pip3", line 5, in <module>
+    from pip._internal.cli.main import main
+  File "/home/adeye/.local/lib/python3.5/site-packages/pip/_internal/cli/main.py", line 57
+    sys.stderr.write(f"ERROR: {exc}")
+
+```
+> How do I fix it?
+1) Remove all traces of pip and pip3 from the system:
+- `sudo apt-get --purge autoremove python-pip`
+- `sudo apt-get --purge autoremove python3-pip`
+- check with ubuntu commands whereis and which if there are alternative binaries/locations where the command pip or pip3 is called and remove all of them. For us, we had to remove the following path, because every time we typed pip3.5 or even 3.5, it would reproduce an error with the following prompt:
+
+Error processing line 1 of /home/adeye/.local/lib/python3.5/site-packages/distutils-precedence.pth:
+Therefore, we also removed the site-packages folder from the path /home/adeye/.local/lib/python3.5/ (or similar).
+
+2) Install pip through the for both python 2 and python 3:
+- `sudo curl -fsSL https://bootstrap.pypa.io/pip/2.7/get-pip.py | sudo python`
+- `sudo curl -fsSL https://bootstrap.pypa.io/pip/3.5/get-pip.py | sudo python3`
+
+With this, one has a pip version of 20.3.4 for python2 and also for python 3 (with pip3).`
+
+
+
+## Issue 16: VM communication issue between host (Ubuntu) & guest (Windows)
+
+> What are the symptoms ?
+
+After using the` ping` on both Ubuntu and Windows, realized that Windows VM (guest) is able to communicate with the host (Ubuntu), but not the other way around.
+
+> How to know if I have this specific issue?
+
+```
+Can block some of the communication channels on Windows, in particular, the port 3389 (a remote desktop protocol default port).
+```
+> How do I fix it?
+
+Disable windows Firewall
+Also,there is another solution on the Wiki with IP tables.
+
+
+
+## Issue 17:
+
+> What are the symptoms ?
+
+> How to know if I have this specific issue?
+
+```
+```
+> How do I fix it?
+
 ***
 
 ## One Page Wiki
