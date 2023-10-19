@@ -550,28 +550,49 @@ The following command was executed: `sudo apt-get -y install ros-kinetic-costmap
 > How to know if I have this specific issue?
 
 ```
+Starting >>> obj_db
+--- stderr: mqtt_socket
+'libmosquitto-dev' is not installed. 'mqtt_sender' and 'mqtt_receiver' will not be built.
+CMake Error at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.cmake:83 (find_package):
+  Could not find a package configuration file provided by
+  "velodyne_pointcloud" with any of the following names:
+
+    velodyne_pointcloudConfig.cmake
+    velodyne_pointcloud-config.cmake
+
 ```
 > How do I fix it?
 
 The package `velodyne-pointcloud` was missing. This was installed via `sudo apt-get -y install ros-kinetic-velodyne-pointcloud`
 
-## Issue 21:
+
+
+
+
+## Issue 21: PX2 ‐ ssdCaffe `make runtest`fail
 
 > What are the symptoms ?
+
+ PX2 ‐ ssdCaffe `make runtest`fail
 
 > How to know if I have this specific issue?
 
 ```
+[ RUN      ] CPUBBoxUtilTest.TestMatchBBoxLableAllPerPrediction
+[       OK ] CPUBBoxUtilTest.TestMatchBBoxLableAllPerPrediction (0 ms)
+[ RUN      ] CPUBBoxUtilTest.TestOutputBBox
+F0209 03:07:51.534565 17816 test_bbox_util.cpp:279] Check failed: out_bbox.xmax() == 50. (50 vs. 50)
+*** Check failure stack trace: ***
+    @       0x7f7c3c3718  google::LogMessage::Fail()
+    @       0x7f7c3c5614  google::LogMessage::SendToLog()
+
+Makefile:526: recipe for target 'runtest' failed
+make: *** [runtest] Aborted (core dumped)
 ```
+
 > How do I fix it?
 
-
-
-
-
-
-
-
+The corrected Makefiles are in `/AD-EYE_Core/Helper_Scripts/DRIVE PX2/installation` . One can copy from there and use them to build SSDCaffe.
 
 
 
