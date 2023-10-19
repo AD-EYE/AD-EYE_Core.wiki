@@ -252,6 +252,35 @@ If you have the same error message with another library, just replace `armadillo
 
 
 
+## Issue 12: `catkin_make` issue when building the AD‐EYE workspace
+
+> What are the symptoms ?
+
+Have the following error with catkin_make when building the ROS workspace inside AD-EYE workspace (right after installing autoware):
+
+> How to know if I have this specific issue?
+
+```
+Configuring incomplete, errors occurred!
+See also "/home/adeye/AD-EYE_Core/AD-EYE/ROS_Packages/build/CMakeFiles/CMakeOutput.log".
+See also "/home/adeye/AD-EYE_Core/AD-EYE/ROS_Packages/build/CMakeFiles/CMakeError.log".
+Invoking "cmake" failed
+```
+> How do I fix it?
+
+The bashrc file was not properly sourced, in fact, when sourcing the environment variables of the ROS installation, it was deleting the source of the autoware workspace:
+
+```
+# source ROS environment variables
+source /opt/ros/kinetic/setup.bash
+
+# source autoware workspace
+source /home/adeye/AD-EYE_Core/autoware.ai/install/setup.bash --extend
+
+# source AD-EYE workspace
+source $HOME/AD-EYE_Core/AD-EYE/ROS_Packages/devel/setup.bash --extend
+```
+NOTE: `-- extend` makes sure that the environment variables from the previous source are not overwritten / deleted (if they come from 2 different workspaces. Check this explanation: [Ros commands no longer working after source catkin_ws/devel/setup.bash - ROS Answers: Open Source Q&A Forum](https://answers.ros.org/question/349276/ros-commands-no-longer-working-after-source-catkin_wsdevelsetupbash/?answer=349290#post-id-349290) )
 
 
 ***
