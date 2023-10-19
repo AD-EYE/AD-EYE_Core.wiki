@@ -541,9 +541,11 @@ The following command was executed: `sudo apt-get -y install ros-kinetic-costmap
 
 
 
-## Issue 20:
+## Issue 20: PX2 ‐ Autoware fails to build due to `points_downsampler`package
 
 > What are the symptoms ?
+
+ PX2 ‐ Autoware fails to build due to `points_downsampler`package
 
 > How to know if I have this specific issue?
 
@@ -551,6 +553,7 @@ The following command was executed: `sudo apt-get -y install ros-kinetic-costmap
 ```
 > How do I fix it?
 
+The package `velodyne-pointcloud` was missing. This was installed via `sudo apt-get -y install ros-kinetic-velodyne-pointcloud`
 
 ## Issue 21:
 
