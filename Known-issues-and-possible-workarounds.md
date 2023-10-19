@@ -409,21 +409,61 @@ With this, one has a pip version of 20.3.4 for python2 and also for python 3 (wi
 
 > What are the symptoms ?
 
-After using the` ping` on both Ubuntu and Windows, realized that Windows VM (guest) is able to communicate with the host (Ubuntu), but not the other way around.
+Can block some of the communication channels on Windows, in particular, the port 3389 (a remote desktop protocol default port).
 
 > How to know if I have this specific issue?
 
-```
-Can block some of the communication channels on Windows, in particular, the port 3389 (a remote desktop protocol default port).
-```
+After using the` ping` on both Ubuntu and Windows, realized that Windows VM (guest) is able to communicate with the host (Ubuntu), but not the other way around.
+
 > How do I fix it?
 
 Disable windows Firewall
+
 Also,there is another solution on the Wiki with IP tables.
 
 
 
-## Issue 17:
+## Issue 17: PX2 ‐ Autoware fails to build due to `autoware_msgs` package
+
+> What are the symptoms ?
+
+ PX2 - Autoware fails to build due to `autoware_bag_tools` `object_map` package
+
+> How to know if I have this specific issue?
+
+```
+Starting >>> op_simu
+--- stderr: object_map
+CMake Warning at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.cmake:76 (find_package):
+  Could not find a package configuration file provided by "grid_map_ros" with
+  any of the following names:
+
+    grid_map_rosConfig.cmake
+    grid_map_ros-config.cmake
+
+Failed   <<< object_map [9.72s, exited with code 1]
+
+--- stderr: autoware_bag_tools
+CMake Warning at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.cmake:76 (find_package):
+  Could not find a package configuration file provided by "nmea_msgs" with
+  any of the following names:
+
+    nmea_msgsConfig.cmake
+    nmea_msgs-config.cmake
+
+Failed   <<< autoware_bag_tools [9.69s, exited with code 1]
+
+```
+> How do I fix it?
+
+First solution tried was to install `ros-kinetic-jsk-rviz-plugins` but it did was not possible, because it has unmet dependencies.
+
+Most of the ros packages were not correctly installed when using the command `sudo apt-get install ros-kinetic-desktop-full`. This happens because the`libssl-dev` library was not downgraded to the required version. The instructions are actually stated in the Wiki. 
+
+ Now it should be solved, since the package `ros-kinetic-jsk-rviz-plugins` was still missing. So it was installed via `sudo apt-get install ros-kinetic-jsk-rviz-plugins`
+
+
+## Issue 18:
 
 > What are the symptoms ?
 
@@ -432,6 +472,9 @@ Also,there is another solution on the Wiki with IP tables.
 ```
 ```
 > How do I fix it?
+
+
+
 
 ***
 
