@@ -238,11 +238,7 @@ Before starting, install the virtualization manager and related software via: `s
 Firstly, if you do not have an administrator who has a licence for Matlab and Prescan, you can just follow the Cloning the VM tutorial and skip the next steps.
 [Cloning-the-VM](./Cloning-the-VM.md).
 
-You must download 2 ISO files that will be used later on during the setup :
-
-1. Download the stable VirtIO: https://docs.fedoraproject.org/en-US/quick-docs/creating-windows-virtual-machines-using-virtio-drivers/index.html
-
-2. The Windows ISO file has to be downloaded from OneDrive.
+You must download Windows ISO file that will be used later on during the setup :
 
 ***
 
@@ -255,8 +251,8 @@ We'll first do a VM that will be temporary.
 1. Create a new VM
 2. Select Local install media, and then `Forward`
 3. Browse the Windows ISO file and select `Choose Volume` and move `Forward`
-4. Enter Memory RAM: `4096` MiB, and CPUs: `2`, and go `Forward`
-5. Select `Create a disk image` with 150 GiB, then `Forward` (you can name the VM as you want)
+4. Enter Memory RAM: `32768` MiB, and CPUs: `8`, and go `Forward`
+5. Select `Create a disk image` with 120 GiB, then `Forward` (you can name the VM as you want)
 6. Enable `Customize configuration before you install`, then `Finish`
 7. In **Overview**, let `BIOS` instead of `UEFI`
 8. In **CPUs**: In `configuration`, select `core2duo` then `Apply`
@@ -270,7 +266,7 @@ click on Choose Volume
 stable VirtIO file, then click on Choose Volume
 ● Device type: select CDROM device and then click on Finish.
 
-_Remark: Leave all network settings as is (no need to setup a bridge network in our case)._
+_Remark: Leave all network settings as is (no need to setup a bridge network in our case). Chose e1000_
 
 After finishing the previous steps, go to the **Boot options**, click on `VirtIO Disk 1`(`IDE disk1`
 before step 10), `IDE CDROM 1`, and `IDE CDROM 2` to enable them. Afterwards, put it in the
