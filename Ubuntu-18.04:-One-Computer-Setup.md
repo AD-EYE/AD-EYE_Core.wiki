@@ -147,63 +147,40 @@ If the iommu grouping is not successful we need to apply acs patch. [Click here 
 ### Isolation of the selected GPU
 
 
-1. Create the file `vfio-pci-override-vga.sh` which shall be placed in the `/sbin` folder:
+1. Create a file `/etc/initramfs-tools/scripts/init-top/vfio.sh` with the following content:
 ```
-cd /sbin/
-sudo gedit vfio-pci-override-vga.sh
-```
-
-2. Add these lines to the file (which contain overrides the `vfio-pci` kernel module to isolated GPU):
-```
-#!/bin/sh
-modprobe -r -v nouveau
-modprobe -r -v nvidia
-echo "vfio-pci" > /sys/bus/pci/devices/0000:0a:00.0/driver_override
-echo "vfio-pci" > /sys/bus/pci/devices/0000:0a:00.1/driver_override
-echo "vfio-pci" > /sys/bus/pci/devices/0000:0a:00.2/driver_override
-echo "vfio-pci" > /sys/bus/pci/devices/0000:0a:00.3/driver_override
-modprobe -i -v vfio-pci
-modprobe -i -v nvidia
+for dev in 0000:XX:XX.X 0000:XX:XX.X
+do
+    echo "vfio-pci" > /sys/bus/pci/devices/$dev/driver_override
+    echo "$dev" > /sys/bus/pci/drivers/vfio-pci/bind
+done
 ```
 
-_Remark : the first GPU in the IOMMU Groups is not necessarely the first on the motherboard._
-**BE CAREFUL TO CHANGE THE IDS TO MATCH ISOLATED GPU.**
+_Remark : Replace XX onto actual numbers_
 
-3. Create file vfio.conf in /etc/modprobe.d/
+2. make the `vfio.sh` file executable by running this command :
 
-`sudo gedit /etc/modprobe.d/vfio.conf`
+`sudo chmod +x /etc/initramfs-tools/scripts/init-top/vfio.sh`
 
-4. Add the following:
+3. Create file `/etc/modprobe.d/vfio.conf` with the following content:
 ```
-##merged blacklists. current config chooses nvidia drivers.
-##rmmod and modprobe -i do not work here. move kernel module commands to the installed .sh file
+options kvm_amd avic=1
+```
+
+4. Create file `/etc/modprobe.d/nvidia.conf` with the following content:
+```
 blacklist nouveau
 blacklist lbm-nouveau
 options nouveau modeset=0
 alias nouveau off
 alias lbm_nouveau off
-#softdep nouveau pre: vfio-pci
-#softdep nvidia pre: nouveau ##check if this line or softdeps are required at all.
-install vfio-pci /sbin/vfio-pci-override-vga.sh
-options vfio-pci ids=0000:02:00.0,0000:02:00.1,0000:02:00.2,0000:02:00.3
-```
 
-5. make the .sh file executable by running this command :
-
-`sudo chmod u+x /sbin/vfio-pci-override-vga.sh`
-
-6. Create separately the file /etc/modprobe.d/nvidia.conf which contains :
-
-```
-softdep nvidia_525 pre: vfio-pci
-softdep nouveau pre: vfio-pci
-softdep nvidia pre: vfio-pci
 softdep nvidia-* pre: vfio-pci
 softdep nvidia_* pre: vfio-pci
+softdep nvidia pre: vfio-pci
 ```
-Note that the first module should contain the version of your nvidia drivers: In this tutorial `nvidia_525` for version 525.
 
-7. Run `sudo update-initramfs -u` to update your boot image. **Reboot**.
+7. Run `sudo update-initramfs -k all -u` to update your boot image. **Reboot**.
 
 In case of success, only one of your GPUs will be capable of showing you the login screen, the one that you have not overridden. Else, both screens display information as before.
 
