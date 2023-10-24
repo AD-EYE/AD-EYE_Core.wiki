@@ -86,6 +86,9 @@ Without CUDA Support
     sudo apt-get install ros-kinetic-grid-map
     sudo apt-get install ros-kinetic-rosbridge-suite
 
+Melodic:
+    sudo apt install ros-melodic-rosbridge-server
+
 ##### Compile the workspace
 
     cd AD-EYE/ROS_Packages
