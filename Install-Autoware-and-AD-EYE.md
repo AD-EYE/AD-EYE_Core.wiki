@@ -46,6 +46,8 @@ sudo apt install ros-melodic-autoware-system-msgs
 sudo apt install ros-melodic-grid-map
 sudo apt install ros-melodic-geodesy
 sudo apt install ros-melodic-lanelet2
+sudo apt install libgflags-dev
+sudo apt install libgoogle-glog-dev
 
 ##### Install dependencies using rosdep
 
