@@ -37,6 +37,14 @@ Get all the Autoware repositories
     sudo apt-get install openni2-doc openni2-utils openni-doc openni-utils libopenni0 libopenni-sensor-pointclouds0 libopenni2-0 libopenni-sensor-pointclouds-dev libopenni2-dev libopenni-dev libproj-dev
     pip3 install -U setuptools
 
+##### System dependencies for Ubuntu 18.04 / Melodic
+Eigen >= 3.3.7. Install manually 
+https://gitlab.com/libeigen/eigen/-/releases/3.3.9
+
+sudo apt install ros-melodic-velodyne
+sudo apt install ros-melodic-autoware-system-msgs
+sudo apt install ros-melodic-grid-map
+
 ##### Install dependencies using rosdep
 
     rosdep update --rosdistro=kinetic
