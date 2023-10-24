@@ -44,6 +44,8 @@ https://gitlab.com/libeigen/eigen/-/releases/3.3.9
 sudo apt install ros-melodic-velodyne
 sudo apt install ros-melodic-autoware-system-msgs
 sudo apt install ros-melodic-grid-map
+sudo apt install ros-melodic-geodesy
+sudo apt install ros-melodic-lanelet2
 
 ##### Install dependencies using rosdep
 
