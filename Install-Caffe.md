@@ -5,7 +5,7 @@ Install SSDCAFE
 sudo apt install caffe-cuda libcaffe-cuda-dev
 ```
 
-## For older systems install it manually
+## For older systems install it manually:
 
 1. Complete the [pre-requisites](http://caffe.berkeleyvision.org/install_apt.html). Make sure the version of OpenCV that you've installed is at least 2.4.10.
 
