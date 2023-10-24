@@ -1,6 +1,6 @@
 Install SSDCAFE
 =========================
-**NOTE**: Everything including caffe itself is packaged in 17.04 and higher versions. To install pre-compiled Caffe package, just do it by:
+**NOTE**: Everything including caffe itself is packaged in `Ubuntu 17.04` and higher versions. To install pre-compiled Caffe package, just do it by:
 ```
 sudo apt install caffe-cuda libcaffe-cuda-dev
 ```
