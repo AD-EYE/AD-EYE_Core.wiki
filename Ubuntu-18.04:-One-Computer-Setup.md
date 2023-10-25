@@ -1,4 +1,6 @@
-# One Computer Setup
+Note- Ubuntu 18:04 should not be used without discussion with Konstantin. The default version of ubuntu approved for AD-EYE is 16.04
+
+# One Computer Setup 
 
 This guide provides the steps to establish a One Computer Setup, which consists of doing a GPU passthrough (or PCI passthrough) and setup a Virtual Machine that will run on the isolated GPU. 
 
