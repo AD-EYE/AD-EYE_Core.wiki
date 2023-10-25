@@ -39,14 +39,14 @@ Finally, run the following commands:
 
 ```bash
 sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
-sudo apt-get install libgflags-dev libgoogle-glog-dev liblmdb-dev
+sudo apt install libgflags-dev libgoogle-glog-dev liblmdb-dev
 ``` 
 
 4. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
 
 5. Compile Caffe:
 ```bash
-make && make distribute
+make -j8 && make distribute
 ```
 
 6. Add the following line to the `~/.bashrc` file:
