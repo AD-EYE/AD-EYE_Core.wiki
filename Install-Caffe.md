@@ -1,11 +1,9 @@
 Install SSDCAFE
 =========================
-**NOTE**: Everything including caffe itself is packaged in **Ubuntu 17.04** and higher versions. To install pre-compiled Caffe package, just do it by:
-```
-sudo apt install caffe-cuda libcaffe-cuda-dev
-```
+**NOTE**: Everything including caffe itself is packaged in **Ubuntu 17.04** and higher versions, that can be install with `sudo apt install caffe-cuda libcaffe-cuda-dev`
 
-## For older systems install it manually:
+**However, we use a forked version of ssd caffe, that supports VGG DNN; so we can not use the standard packages, don't install them and proceed to the following steps to install ssd caffe manually:**
+
 
 1. Complete the [pre-requisites](http://caffe.berkeleyvision.org/install_apt.html). Make sure the version of OpenCV that you've installed is at least 2.4.10.
 
