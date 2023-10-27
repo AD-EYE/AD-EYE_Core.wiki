@@ -258,6 +258,8 @@ a1)
 
 Before starting, install the virtualization manager and related software via: `sudo apt-get install qemu-kvm libvirt-bin libvirt-daemon-system bridge-utils virt-manager ovmf hugepages`
 
+Reboot computer after installation: `reboot`
+
 Firstly, if you do not have an administrator who has a licence for Matlab and Prescan, you can just follow the Cloning the VM tutorial and skip the next steps.
 [Cloning-the-VM](./Cloning-the-VM.md).
 
