@@ -1,19 +1,3 @@
-## Known issues
-
-| Symptom | Simulink  | PreScan  | ROS | Vector Map | Git | PC setup |
-|---|---|---|---|---|---|---|
-| Car is not moving  | [2](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-2-the-car-cant-move-because-the-position-mode-in-simulink-is-ticked) |  | [1](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-1-ros-has-the-wrong-map-loaded-because-another-roscore-is-running-with-old-parameters), [3](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-3-rviz-shows-a-wrong-map)  |  |  |  |
-| Simulink stuck on initialization |  |  |  |  |  |  |
-| PreScan model table missing | [8](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-8-error-while-trying-to-generate-compilation-sheet-on-PreScan) |  |  |  |  |  |
-| Error with array sizes | [4](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-4-ros-array-size-error) |  | [4](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-4-ros-array-size-error) |  |  |  |
-| Wrong map / no map displayed in Rviz |  |  | [1](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-1-ros-has-the-wrong-map-loaded-because-another-roscore-is-running-with-old-parameters), [3](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-3-rviz-shows-a-wrong-map) |  |  |  |
-| Wrong orientation of goal | [5](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-5-goal-has-a-wrong-orientation) | [5](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-5-goal-has-a-wrong-orientation) |  |  |  |  |
-| Error generating vector map |   | [6](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-6-Error-while-trying-to-generate-the-vector-map)|     | [6](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-6-Error-while-trying-to-generate-the-vector-map)|   |  |
-MATLAB doesn't open from PreScan | | [7](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-7-matlab-doesnt-open-from-prescan)  | | | |  |
-| Error generating pointcloud map | [9](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-9-Error-while-trying-to-generate-the-pointcloud-map) |  |  |  |  |  |
-| Issue with pip | [10](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Known-bugs-and-possible-workarounds#bug-10-issue-with-pip-the-pip-version-is-too-recent) |  |  |  |  |  |
-
-
 ## Issue 1: ROS has the wrong map loaded because another Roscore is running with old parameters
 
 > What are the symptoms?
@@ -593,6 +577,42 @@ make: *** [runtest] Aborted (core dumped)
 > How do I fix it?
 
 The corrected Makefiles are in `/AD-EYE_Core/Helper_Scripts/DRIVE PX2/installation` . One can copy from there and use them to build SSDCaffe.
+
+
+
+## Issue 22: Ethernet controller doesn't work
+
+> What are the symptoms?
+
+ No Internet connection. `ip addr` shows only loop device:
+```
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+```
+
+`lspci -v` doesn't show `Kernel driver in use:` line for Ethernet controller
+
+> Reason
+
+Ethernet controller is too new and is not supported in your version of Linux kernel.
+
+> How do I fix it?
+
+Find out in which version of kernel support for the device is added. Download it from [kernel.org](kernel.org) build and install.
+You also might be needed to update package with firmware. Download it from Ubuntu server:
+```
+wget http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware/linux-firmware_1.187.39_all.deb
+```
+and install with 
+```
+dpkg -i linux-firmware_1.187.39_all.deb
+```
+
+
 
 
 
