@@ -9,7 +9,11 @@ Install SSDCAFE
 
 ```
 sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev libgflags-dev libgoogle-glog-dev liblmdb-dev
+```
+```
 sudo apt install libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libhdf5-serial-dev protobuf-compiler
+```
+```
 sudo apt install --no-install-recommends libboost-all-dev
 ``` 
 
