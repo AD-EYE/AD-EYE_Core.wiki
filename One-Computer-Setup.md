@@ -28,24 +28,6 @@ Then, in BIOS :
 
 ***
 
-### NVidia settings
-
-First of all, attach one monitor to a GPU, and another monitor to the **other** GPU.
-Then go to the NVidia settings by typing `sudo gksu nvidia-settings` (the "sudo" is important as we'll change the configuration of the X-server). If the above command does not work, install `gksu` using `sudo apt-get install gksu`
-
-Go to the X server Display configuration. Enable the screen connected to the second GPU. Activate the Xinerama setting as shown on the figure below :
-
-![](./Images/OCS1.png)
-
-Then you click on `Save to X Configuration file` which pops up the window :
-
-![](./Images/OCS2.png)
-
-Save and **reboot**.
-Before continuing, Ubuntu should show the display on both monitors.
-
-***
-
 ### Enabling IOMMU
 
 First, enable IOMMU by modifying the GRUB config: `sudo nano /etc/default/grub`
