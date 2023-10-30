@@ -20,7 +20,9 @@ cd ssdcaffe
 git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
 ```
 
-3. Delete out `-gencode arch=compute_20,code=sm_20 \` and `-gencode arch=compute_20,code=sm_21 \` in Makefile.config and add `-gencode arch=compute_75,code=sm_75 \` if using a RTX 2080 (the codes matching different GPU achitectures can be found [here](https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/)).
+3. Rename `Makefile.config.example` to `Makefile.config`
+
+4. Delete out `-gencode arch=compute_20,code=sm_20 \` and `-gencode arch=compute_20,code=sm_21 \` in Makefile.config and add `-gencode arch=compute_75,code=sm_75 \` if using a RTX 2080 (the codes matching different GPU achitectures can be found [here](https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/)).
 Append `/usr/include/hdf5/serial/` to `INCLUDE_DIRS` at line 92 in `Makefile.config`.
 ```patch
 --- INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include
@@ -40,14 +42,14 @@ sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
 sudo apt install libgflags-dev libgoogle-glog-dev liblmdb-dev
 ``` 
 
-4. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
+5. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
 
-5. Compile Caffe:
+6. Compile Caffe:
 ```bash
 make -j8 && make distribute
 ```
 
-6. Add the following line to the `~/.bashrc` file:
+7. Add the following line to the `~/.bashrc` file:
 ```bash
 export LD_LIBRARY_PATH=/home/adeye/ssdcaffe/build/lib:$LD_LIBRARY_PATH
 ```
