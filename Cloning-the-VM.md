@@ -1,12 +1,16 @@
 ## Copying the VM
 
-To restore a virtual machine the content of the hard drive usually named `w10.qcow2` must be copied to `/var/lib/libvirt/images`.
+Download files from [OneDrive](https://kth-my.sharepoint.com/:f:/g/personal/naveenm_ug_kth_se/Eqz3p-TJILBLhmolS_vfwGABN47UA2yWd2uwnzK_58jXjQ?e=bT2dxx):
+```
+Win10.xml
+Win10_Matlab_Prescan.qcow2.gz
+```
+Uncompress the image `gzip -d -k Win10_Matlab_Prescan.qcow2.gz` and copy `Win10_Matlab_Prescan.qcow2` to _libvirt_ folder. If the machine has `/disk2`, the parent directory will be `/disk2/libvirt/images/`, otherwise `/var/lib/libvirt/images/`.
 
-`virtio-win-0.1.141.iso` needs to be placed in `/home/adeye/Downloads`.
-
-The xml definition of the machine can then be imported using `virsh`.
-Once virsh started use `define VM.xml` which will create a new VM as sefined in `VM.xml`.
-
+The xml definition of the machine can then be imported using `virsh`:
+```
+virsh define Win10.xml
+```
 
 Make sure that the CPU configuration is good and that the connection with the host and with the internet is working properly.
 
