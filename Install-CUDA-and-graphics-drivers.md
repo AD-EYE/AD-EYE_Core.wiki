@@ -47,7 +47,7 @@ Download the latest NVIDIA GPU driver (.run file) from <http://www.nvidia.com/Do
 
 Install CUDA
 ------------
-Download a CUDA installer (.run file) from <https://developer.nvidia.com/cuda-downloads> with a version <= 10.0 to avoid issues with autoware.
+Download a CUDA installer (.run file) from <https://developer.nvidia.com/cuda-toolkit-archive> with a version <= 10.0 to avoid issues with autoware.
 
 1. Run `sudo sh cuda_***.run`
    Do not install GPU driver contained in CUDA installer since you have already installed the latest one in the previous section.
