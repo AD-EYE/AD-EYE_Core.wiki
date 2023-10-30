@@ -5,7 +5,13 @@ Install SSDCAFE
 **However, we use a forked version of ssd caffe, that supports VGG DNN; so we can not use the standard packages, don't install them and proceed to the following steps to install ssd caffe manually:**
 
 
-1. Complete the [pre-requisites](http://caffe.berkeleyvision.org/install_apt.html). Make sure the version of OpenCV that you've installed is at least 2.4.10.
+1. Complete the [pre-requisites](http://caffe.berkeleyvision.org/install_apt.html). Make sure the version of OpenCV that you've installed is at least 2.4.10. Basically, it's just about installing the following packages:
+
+```
+sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev libgflags-dev libgoogle-glog-dev liblmdb-dev
+sudo apt install libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libhdf5-serial-dev protobuf-compiler
+sudo apt install --no-install-recommends libboost-all-dev
+``` 
 
 **NOTE:** From this step, you can download a script to automatically install ssdCaffe. This script is located in the dev branch, in the Helper Script folder.
 
@@ -34,14 +40,6 @@ Modify `hdf5_hl` and `hdf5` to `hdf5_serial_hl` and `hdf5_serial` at line 181 in
 --- LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_hl hdf5
 +++ LIBRARIES += glog gflags protobuf boost_system boost_filesystem boost_regex m hdf5_serial_hl hdf5_serial opencv_videoio opencv_imgcodec
 ```
-
-Finally, run the following commands:
-
-```bash
-sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev libgflags-dev libgoogle-glog-dev liblmdb-dev
-sudo apt install libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libhdf5-serial-dev protobuf-compiler
-sudo apt install --no-install-recommends libboost-all-dev
-``` 
 
 5. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
 
