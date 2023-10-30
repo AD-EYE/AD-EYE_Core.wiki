@@ -108,15 +108,7 @@ You should get an output of this type:
 /sys/kernel/iommu_groups/14/devices/0000:02:00.0
 /sys/kernel/iommu_groups/14/devices/0000:02:00.3
 /sys/kernel/iommu_groups/14/devices/0000:02:00.1
-/sys/kernel/iommu_groups/4/devices/0000:00:12.0
-/sys/kernel/iommu_groups/12/devices/0000:00:1f.0
-/sys/kernel/iommu_groups/12/devices/0000:00:1f.5
-/sys/kernel/iommu_groups/12/devices/0000:00:1f.3
-/sys/kernel/iommu_groups/12/devices/0000:00:1f.4
-/sys/kernel/iommu_groups/2/devices/0000:00:01.1
-/sys/kernel/iommu_groups/10/devices/0000:00:1b.0
-/sys/kernel/iommu_groups/0/devices/0000:00:00.0
-/sys/kernel/iommu_groups/9/devices/0000:00:17.0
+
 ```
 OR the following command to get information on the NVIDIA devices :
 
@@ -147,7 +139,7 @@ If the iommu grouping is not successful we need to apply acs patch. [Click here 
 ### Isolation of the selected GPU
 
 
-1. Create the file `vfio-pci-override-vga.sh` which shall be placed in the `/sbin` folder:
+1. Create the file **vfio-pci-override-vga.sh** which shall be placed in the `/sbin` folder:
 ```
 cd /sbin/
 sudo gedit vfio-pci-override-vga.sh
@@ -169,7 +161,7 @@ modprobe -i -v nvidia
 _Remark : the first GPU in the IOMMU Groups is not necessarely the first on the motherboard._
 **BE CAREFUL TO CHANGE THE IDS TO MATCH ISOLATED GPU.**
 
-3. Create file vfio.conf in /etc/modprobe.d/
+3. Create file **/etc/modprobe.d/vfio.conf**
 
 `sudo gedit /etc/modprobe.d/vfio.conf`
 
@@ -185,23 +177,20 @@ alias lbm_nouveau off
 #softdep nouveau pre: vfio-pci
 #softdep nvidia pre: nouveau ##check if this line or softdeps are required at all.
 install vfio-pci /sbin/vfio-pci-override-vga.sh
-options vfio-pci ids=0000:02:00.0,0000:02:00.1,0000:02:00.2,0000:02:00.3
 ```
 
 5. make the .sh file executable by running this command :
 
 `sudo chmod u+x /sbin/vfio-pci-override-vga.sh`
 
-6. Create separately the file /etc/modprobe.d/nvidia.conf which contains :
+6. Create separately the file **/etc/modprobe.d/nvidia.conf** which contains :
 
 ```
-softdep nvidia_525 pre: vfio-pci
 softdep nouveau pre: vfio-pci
 softdep nvidia pre: vfio-pci
 softdep nvidia-* pre: vfio-pci
 softdep nvidia_* pre: vfio-pci
 ```
-Note that the first module should contain the version of your nvidia drivers: In this tutorial `nvidia_525` for version 525.
 
 7. Run `sudo update-initramfs -u` to update your boot image. **Reboot**.
 
