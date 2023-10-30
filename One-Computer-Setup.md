@@ -317,6 +317,7 @@ Open the VM configuration with
 ```
 virsh edit Win10
 ```
+_**NOTE: You need to make all changes in the file before saving it (otherwise, some changes may not be stored properly).**_
 
 Modify the xml file to replace the 3 first lines by these ones:
 ```
