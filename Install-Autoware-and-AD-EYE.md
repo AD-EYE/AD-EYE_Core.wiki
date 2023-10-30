@@ -52,7 +52,7 @@ sudo apt-get update
 sudo apt install -y python3-pip python3-colcon-common-extensions python3-setuptools python3-vcstool openni2-doc openni2-utils openni-doc openni-utils libopenni0 libopenni-sensor-pointclouds0 libopenni2-0 libopenni-sensor-pointclouds-dev libopenni2-dev libopenni-dev libproj-dev python-catkin-pkg python-rosdep ros-$ROS_DISTRO-catkin gksu
 ```
 ```
-sudo apt install -y python3-pip && pip3 install -U setuptools
+pip3 install -U setuptools
 ```
 
 ##### System dependencies for Ubuntu 18.04 / Melodic
