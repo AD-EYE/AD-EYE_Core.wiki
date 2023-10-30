@@ -39,7 +39,7 @@ Finally, run the following commands:
 
 ```bash
 sudo apt install liblapack-dev liblapack3 libopenblas-base libopenblas-dev
-sudo apt install libgflags-dev libgoogle-glog-dev liblmdb-dev
+sudo apt install libgflags-dev libgoogle-glog-dev liblmdb-dev protobuf-compiler
 ``` 
 
 5. Follow the authors' instructions to complete the pre-requisites for compilation: http://caffe.berkeleyvision.org/installation.html#compilation
