@@ -1,3 +1,11 @@
+## Install git-lfs if it's not yet installed
+
+```
+curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | sudo bash
+sudo apt-get update
+sudo apt install git-lfs
+```
+
 ## Cloning the repository
 
 Clone the AD-EYE repository and checkout to the dev branch
