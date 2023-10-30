@@ -248,7 +248,7 @@ Open Virt Manager.
 
 We'll first do a VM that will be temporary.
 
-1. Create a new VM
+1. Create a new VM with name **Win10**
 2. Select Local install media, and then `Forward`
 3. Browse the Windows ISO file and select `Choose Volume` and move `Forward`
 4. Enter Memory RAM: `4096` MiB, and CPUs: `2`, and go `Forward`
@@ -313,23 +313,17 @@ these steps:
 
 You get error code 43 for your GPU, but it is normal. Shut down the Windows VM. This error can occur when the VM detects that the NVIDIA drivers are running in a virtual environment.
 
-Execute the following command to copy the config file of the VM you just set up:
+Open the VM configuration with 
 ```
-virsh dumpxml temp_VM > New_VM
+virsh edit Win10
 ```
 
-Replace `temp_VM` by the name of the temporary VM and `New_VM` by the name you want for the new VM.
-
-Modify this new xml file with gedit to replace the 3 first lines by these ones :
+Modify the xml file to replace the 3 first lines by these ones:
 ```
 <domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
 <name>NAME_OF_THE_NEW_VM</name>
 <title>NAME_OF_THE_NEW_VM</title>
 ```
-
-Replace NAME_OF_THE_NEW_VM by the name given for the new VM.
-By this way the line defining the uuid of the VM is deleted.
-
 
 Then copy the following lines between `</vcpu>` and `<os>` :
 
@@ -353,13 +347,6 @@ So the beginning of the xml file looks like:
 ![](./Images/OCS10.png)
 
 Important : if you see a path between `<nvram>` and `</nvram>` then something went wrong during the installation (Make sure you choose BIOS instead of UEFI as a firmware setting in overview). If you do not find <nvram> </nvram> tag, then you can save your changes and carry on.
-
-
-Execute : `virsh define NewXMLfile` (We define a new VM from the file we just modified). The output is: 
-```
-adeye@adeye06u:~$ virsh define New_VM
-Domain New_VM defined from New_VM
-```
 
 To ensure that the changes are taken into account, close VirtManager and run `sudo systemctl restart libvirtd`.
 
