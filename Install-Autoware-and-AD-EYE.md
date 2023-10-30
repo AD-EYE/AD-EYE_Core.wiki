@@ -70,7 +70,7 @@ sudo apt install libgoogle-glog-dev
 ##### Install dependencies using rosdep
 
     rosdep update --rosdistro=kinetic
-    rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
+    rosdep install -y -r --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 
 If one gets issues rosdep, due to an outdated version of rospkg, an update can be made using `pip install rospkg==required_version`
 
