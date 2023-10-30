@@ -15,6 +15,13 @@ Clone the AD-EYE repository and checkout to the dev branch
     git checkout dev
     git submodule update --init --recursive
 
+Fetch and checkout large files with git-lfs
+
+```
+git-lfs fetch
+git-lfs checkout
+```
+
 After cloning the repository you can run the script to install Autoware and its dependencies or else you can do them manually by following the steps mentioned below
 
 ## Installation by running the scripts
