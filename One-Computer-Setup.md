@@ -348,6 +348,8 @@ So the beginning of the xml file looks like:
 
 Important : if you see a path between `<nvram>` and `</nvram>` then something went wrong during the installation (Make sure you choose BIOS instead of UEFI as a firmware setting in overview). If you do not find <nvram> </nvram> tag, then you can save your changes and carry on.
 
+Open file **/etc/libvirt/qemu/Win10.xml** in a text editor and make sure the lines, you've just added, are there.
+
 To ensure that the changes are taken into account, close VirtManager and run `sudo systemctl restart libvirtd`.
 
 Reboot VirtManager and launch your VM. It should boot on the secondary screen. Make sure Windows detect and use the assign GPU (the one you isolated). If it´s the case then you are almost done with the One Computer Setup!! 
