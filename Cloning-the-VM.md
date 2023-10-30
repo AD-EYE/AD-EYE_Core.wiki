@@ -5,7 +5,11 @@ Download files from [OneDrive](https://kth-my.sharepoint.com/:f:/g/personal/nave
 Win10.xml
 Win10_Matlab_Prescan.qcow2.gz
 ```
-Uncompress the image `gzip -d -k Win10_Matlab_Prescan.qcow2.gz` and copy `Win10_Matlab_Prescan.qcow2` to _libvirt_ folder. If the machine has `/disk2`, the parent directory will be `/disk2/libvirt/images/`, otherwise `/var/lib/libvirt/images/`.
+Uncompress the image 
+```
+gzip -d -k Win10_Matlab_Prescan.qcow2.gz
+```
+And **copy** `Win10_Matlab_Prescan.qcow2` to _libvirt_ folder. If the machine has `/disk2`, the parent directory will be `/disk2/libvirt/images/`, otherwise `/var/lib/libvirt/images/`.
 
 The xml definition of the machine can then be imported using `virsh`:
 ```
