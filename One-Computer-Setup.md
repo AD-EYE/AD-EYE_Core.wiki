@@ -300,7 +300,9 @@ then had to reset again the VM):
 
 Click on `next`. Follow the steps for Windows 10 Home installation. Select `No` for tools asked for
 installation and make sure to select the `Basic installation`.
-Once you've booted in Windows, make sure to re-add the NIC hardware, this should get the internet back.
+Once you've booted in Windows, make sure to re-add the NIC hardware, this should get the internet back. Choose **e1000** as the Device model:
+
+![](./Images/OCS12.png)
 
 Then, go to device manager and install the missing drivers from the VirtIO CDROM by following
 these steps:
