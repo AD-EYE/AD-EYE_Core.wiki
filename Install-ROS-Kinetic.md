@@ -13,6 +13,7 @@ sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31
 sudo apt-get update
 sudo apt-get install ros-kinetic-desktop-full
 ```
+If you are installing on PX2 and face some errors check this page: [ROS Kinetic](https://github.com/AD-EYE/WIKI/wiki/AD-EYE-on-PX2#ros-kinetic)
 
 ## Initialize rosdep
 ```bash
