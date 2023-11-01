@@ -54,7 +54,7 @@ sudo apt install -y python3-pip python3-colcon-common-extensions python3-setupto
 ```
 pip3 install -U setuptools
 ```
-
+If installing latest version of setup tools results in a syntax error due to f string, try a lower version like 68.2.2
 ##### System dependencies for Ubuntu 18.04 / Melodic
 Eigen >= 3.3.7. Install manually 
 https://gitlab.com/libeigen/eigen/-/releases/3.3.9
