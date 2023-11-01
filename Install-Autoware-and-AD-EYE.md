@@ -86,6 +86,13 @@ Without CUDA Support
 
     colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 
+```
+lidar_localizer: No definition of [libpcl-all] for OS version [xenial]
+ndt_gpu: No definition of [libpcl-all] for OS version [xenial]
+vehicle_model: Cannot locate rosdep definition for [gazebo_imu_description]
+ndt_cpu: No definition of [libpcl-all] for OS version [xenial]
+```
+
 ##### Update the bashrc
 
     echo "source $HOME/AD-EYE_Core/autoware.ai/install/setup.bash --extend" >> ~/.bashrc
