@@ -2,9 +2,11 @@
 
 The process of creating a point cloud map is done in Simulink on windows computer, without using ROS on Ubuntu. We will make the ego vehicle follow a predefined trajectory for the mapping, thus not needing the autonomous driving intelligence and ROS.
 
-To create a point cloud map, open the respective world pex file from the within PreScan (eg:`C:\Users\adeye\AD-EYE_Core\AD-EYE\Experiments\W06_Tiny_Town\Simulation\W06_Tiny_Town.pex`) select the option `save experiment as` and leave the options for name and location as is.
+To create a point cloud map, open the respective world pex file from the within PreScan (eg:`C:\Users\adeye\AD-EYE_Core\AD-EYE\Experiments\W06_Tiny_Town\Simulation\W06_Tiny_Town.pex`) select the option `save experiment as` and leave the options for name and location as is.(If this makes PreScan re-write existing folder, check the NOTE section below this paragraph)
 A folder will be created in the respective world folder (eg:`C:\Users\adeye\AD-EYE_Core\AD-EYE\Experiments\W06_Tiny_Town`) with the same name as (eg:`W06_Tiny_Town`).
 Then remove the existing mapping folder and rename the newly created folder(W06_Tiny_Town) as mapping folder.
+
+**NOTE**: In some versions of PreScan trying to save experiment with same name and location results in overwriting of old folder. In that case, `save experiment as` Mapping. If you do this, no need to rename the newly created folder.
 
 The mapping world must identical to its simulation counterpart without the mobile actor (cars, truck, humans...).
 Open it in PreScan and remove all the moving actors (this can be done by selecting them in the experiment components list under the actors category and pressing the delete key).
