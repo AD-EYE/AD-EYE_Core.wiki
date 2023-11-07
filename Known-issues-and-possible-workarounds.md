@@ -613,16 +613,27 @@ dpkg -i linux-firmware_1.187.39_all.deb
 ```
 
 
+## Issue 23: colcon error: unrecognized arguments
 
+> What are the symptoms?
 
+```
+$> AUTOWARE_COMPILE_WITH_CUDA=1 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 
+usage: colcon [-h] [--log-base LOG_BASE] [--log-level LOG_LEVEL]
+              {build,extension-points,extensions,graph,info,list,metadata,test,test-result,version-check}
+              ...
+colcon: error: unrecognized arguments: --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
 
+> Reason
 
+ Extension for colcon to support CMake packages is not installed
 
-
-
-
-
+> How do I fix it?
+```
+$> sudo apt install python3-colcon-cmake
+```
 
 ***
 
