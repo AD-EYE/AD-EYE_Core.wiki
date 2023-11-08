@@ -92,12 +92,15 @@ Without CUDA Support
 
     colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 
+
+Usefull colcon build options: 
+
 ```
-lidar_localizer: No definition of [libpcl-all] for OS version [xenial]
-ndt_gpu: No definition of [libpcl-all] for OS version [xenial]
-vehicle_model: Cannot locate rosdep definition for [gazebo_imu_description]
-ndt_cpu: No definition of [libpcl-all] for OS version [xenial]
+--continue-on-error
+--packages-select
+--packages-ignore
 ```
+
 
 ##### Update the bashrc
 
