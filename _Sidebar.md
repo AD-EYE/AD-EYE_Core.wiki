@@ -7,7 +7,7 @@
 * [Version control (git)](Version-Control)  
 * [Code Documentation](Code-Documentation) 
 * [Installation](Installation)
-
+* [Foxglove‐Extension](Foxglove‐Extension)
 
 ## Execution
 * [Run a simulation](Run-a-simulation)  
