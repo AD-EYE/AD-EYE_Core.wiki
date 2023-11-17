@@ -2,8 +2,8 @@ Easiest way is to copy the required blocks from an existing Experiment like `W01
 
 **To copy EGO vehicle**
 1. Open .pex file of `W01_Base_World`
-2. **Copy** the EGO vehicle by Right click + copy
-3. Open your experiment in prescan. Right click anyrhere inside the environment and click **Paste**
+2. Copy the EGO vehicle by Right click + copy
+3. Open your experiment in prescan. Right click anyrhere inside the environment and click Paste
 4. The car now appears. You can place it in the position you want in the road network
 
 **To copy ROS blocks to simulation**
