@@ -7,7 +7,7 @@ Custom panels can:
 
 ### Writing an extension:
 Requirement: 
-1. Download the latest version of foxglove: https://foxglove.dev/download
+1. Install foxglove-studio: https://foxglove.dev/download
+   `sudo snap install foxglove-studio`
 
-
-2. Node.js 14+
+2. Node.js 14+, Currently we are using Ubuntu 16, Node.js v16.19.1, npm 8.19.3
