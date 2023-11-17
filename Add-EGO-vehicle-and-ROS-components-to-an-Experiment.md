@@ -8,7 +8,7 @@ Easiest way is to copy the required blocks from an existing Experiment like `W01
 
 **To copy ROS blocks to simulation**
 1. Open .slx file of `W01_Base_World` in simulink. 
-2. Right click on EGO vehicle.
+2. Double click on EGO vehicle.
 3. Copy all the ROS specific nodes (Click your mouse just above the block you want to copy and drag the rectangle all the way till all blocks are included. Right click and Copy)
 4. Open EGO vehicle inside your simulink file and paste (Right click and paste)
 5. For labels/components connected to Camera and sensors, You might have to copy them seperately and manually connect them to corresponding sensor/camera output
