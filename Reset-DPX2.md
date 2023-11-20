@@ -2,6 +2,8 @@
 
 To the best of our knowledge, NVIDIA is not updating the software support for the DPX2 anymore. Neverthless, methods on this page are guaranteed to work to this day. Neverthless, additional support from the online community (and NVIDIA moderators) can be found in the [NVIDIA developer forum](https://devtalk.nvidia.com/default/board/182/drive-px2/) for the Drive PX2.
 
+If Linux kernel is needed to be recompiled, follow this article: [Compiling the Kernel](https://docs.nvidia.com/drive/active/5.0.10.3L/nvoss_docs/index.html)
+
 ## Driver and CUDA
 
 The [NVIDIA SDK Manager](https://developer.nvidia.com/nvidia-sdk-manager) is provided to flash the board. The needed GPU driver, CUDA and cuDNN are included. The highest version of the SDK Manager to this date is 1.6.1.8175 with CUDA 9.2 . To obtain GPU information, run the CUDA sample in `/usr/local/cuda/samples/1_Utilities/deviceQuery`.
