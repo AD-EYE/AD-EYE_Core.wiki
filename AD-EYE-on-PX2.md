@@ -134,7 +134,7 @@ Error message: `cmake error at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.
 Solution: `sudo apt-get update`, `sudo apt-get install -y` + your missing package name
 ### 
 ## Setting up swap directory
-Sometimes when running adeye on PX2 some out of memory errors can happen if proper swap space is not allocated. Check available swap space using `free -h` . If swap space is shown as 0, you have to create a swap partion. Follow the below link for reference.
+Sometimes when running adeye on PX2 some out of memory errors can happen if proper swap space is not allocated. Check available swap space using `free -h` . If swap space is shown as 0, you have to create a swap partion.Used a swap file of 7GB on TegraB setup. Follow the below link for reference.
 
 https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04
 
