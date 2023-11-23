@@ -133,6 +133,10 @@ Error message: `cmake error at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.
 
 Solution: `sudo apt-get update`, `sudo apt-get install -y` + your missing package name
 ### 
+## Setting up swap directory
+Sometimes when running adeye on PX2 some out of memory errors can happen if proper swap space is not allocated. Check available swap space using `free -h` . If swap space is shown as 0, you have to create a swap partion. Follow the below link for reference.
+
+https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04
 
 # Testing
 If the connection/communication between the prescan computer (host) and the PX2 is not working but no error messages are displayed on the host computer, it is most likely due to the argument of the command used to setup the connection. The command used is `rosinit('IP_OF_COMPUTER')` where IP_OF_COMPUTER can either be the network address or the set name associated with the IP. Due to a Prescan bug, the command should always use the name which is, unless changed, "tegra-ubuntu". To associate the IP with a name add the IP address and name to the file `C:\Windows\System32\drivers\etc\hosts`.
