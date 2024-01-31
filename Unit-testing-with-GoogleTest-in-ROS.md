@@ -60,7 +60,7 @@ Sometimes, in the construct of the class we need to test needs to pass the nodeh
 In other cases, we can initialize ros and create node handle in the `main function` of `test_n.cpp`.
 ```
 int main(int argc, char** argv) {
-    testing::testing::InitGoogleTest(&argc, argv);
+    testing::InitGoogleTest(&argc, argv);
     ros::init(argc, argv, "test_talker");
     ros::NodeHandle nh;
     return RUN_ALL_TESTS();
