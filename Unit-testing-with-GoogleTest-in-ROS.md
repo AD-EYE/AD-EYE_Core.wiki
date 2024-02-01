@@ -52,7 +52,7 @@ An **example** of using test fixtures is here: [test_2.cpp](https://github.com/A
 ### Use FRIENDTEST to Access Private Attributes in test
 In the declaration of the class, use `FRIENDTEST` to give access of the test cases to private attributes. 
 
-An **example** is here: [sensor_fov.h](AD-EYE/ROS_Packages/src/AD-EYE/include/sensor_fov.h)
+An **example** is here: [sensor_fov.h](https://github.com/AD-EYE/AD-EYE_Core/blob/feature/unit_test_for_sensor_monitor/AD-EYE/ROS_Packages/src/AD-EYE/include/sensor_fov.h)
 
 ### ROS Initialization and Passing Nodehandle
 Sometimes, in the construct of the class we need to test needs to pass the nodehandle. Currently I used `static` variables, there might be a better solution. [test_2.cpp](https://github.com/AD-EYE/AD-EYE_Core/blob/feature/unit_test_for_sensor_monitor/AD-EYE/ROS_Packages/src/AD-EYE/tests/test_2.cpp)
