@@ -11,11 +11,15 @@ The changes made in the branch are:
 
 To start the node, first start the new manager_simulation file using command
 
-`roslaunch adeye manager_simulation.launch `
+```
+roslaunch adeye manager_simulation.launch
+```
 
 and then start the new my_object_marker_publisher by typing command 
 
-`roslaunch adeye my_object_marker_publisher.launch `
+```
+roslaunch adeye my_object_marker_publisher.launch 
+```
 
 in a new tab
 
