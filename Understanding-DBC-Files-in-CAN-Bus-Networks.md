@@ -110,15 +110,15 @@ Once the DBC file has been created and parsed by the software application, it ca
 
 # Important Notes:
 
-## DBC file format: The DBC file format is a binary file format used to describe a CAN database. The format is used by various software tools in the automotive industry and other industries to generate source code, documentation, and simulation models for CAN-based systems. It is important to know the structure of the DBC file, which includes the headers, messages, signals, and attribute definitions.
+**DBC file format:** The DBC file format is a binary file format used to describe a CAN database. The format is used by various software tools in the automotive industry and other industries to generate source code, documentation, and simulation models for CAN-based systems. It is important to know the structure of the DBC file, which includes the headers, messages, signals, and attribute definitions.
 
-## Message definitions: A message is a data packet that is sent over the CAN bus to communicate between two or more nodes. The DBC file defines each message sent by the CAN bus system. It details the ID of the message, the name of the message, its length, the data bytes that it contains, and the signals that are contained within each message.
+**Message definitions:** A message is a data packet that is sent over the CAN bus to communicate between two or more nodes. The DBC file defines each message sent by the CAN bus system. It details the ID of the message, the name of the message, its length, the data bytes that it contains, and the signals that are contained within each message.
 
-## Signal definitions: Signals are used to convey data within the message. The DBC file defines each signal and specifies its ID, name, and length. It also defines the position of each signal within the message, the bit size of the signal, the scaling factor, and the offset value. A signal can also have an associated unit, such as meters or degrees.
+**Signal definitions:** Signals are used to convey data within the message. The DBC file defines each signal and specifies its ID, name, and length. It also defines the position of each signal within the message, the bit size of the signal, the scaling factor, and the offset value. A signal can also have an associated unit, such as meters or degrees.
 
-## Attribute definitions: Attributes define additional information about a specific signal or message. They are used to specify the physical characteristics of a signal, such as the minimum and maximum values, units of measurement, and scaling values. The DBC file specifies the attribute definitions and assigns values to each attribute.
+**Attribute definitions:** Attributes define additional information about a specific signal or message. They are used to specify the physical characteristics of a signal, such as the minimum and maximum values, units of measurement, and scaling values. The DBC file specifies the attribute definitions and assigns values to each attribute.
 
-## Node and network definitions: The DBC file defines the participating nodes and the communication network topology. It is necessary to know the node names and the network structure in order to establish communication between nodes.
+**Node and network definitions:** The DBC file defines the participating nodes and the communication network topology. It is necessary to know the node names and the network structure in order to establish communication between nodes.
 DBC files are not limited to use in the automotive industry, but can be used in any application where CAN communication is used. This can include industrial automation, aerospace, and more.
 
 In addition to specifying the format of the messages and signals, a DBC file can also define any signal-specific attributes, such as the physical units associated with a signal. This can help ensure consistency across different ECUs and applications.
