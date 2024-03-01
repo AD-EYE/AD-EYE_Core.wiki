@@ -2,10 +2,6 @@
 
 A DBC (Database CAN) file is a structured database that holds information about the message, signals, and the encoding scheme used by an electronic control unit (ECU) to transmit messages over a Controller Area Network (CAN) bus. The format of a DBC file is text-based, and it is used to decode and encode CAN messages. DBC files are commonly used in the automotive industry for CAN communication between various ECUs.
 
-//sample CAN message in the format of CAN identifier and 
-//the corresponding data payload
-
-0x123:#1122334455667788 
 
 # The following are the basic components of a DBC file:
 
@@ -18,24 +14,6 @@ A DBC (Database CAN) file is a structured database that holds information about 
 4. Signals: A signal is a specific piece of data within a message. This component specifies the name of the signal, the length of the data, and its encoding scheme.
 
 5. Multiplexors: A multiplexor is used to group related signals within a message.
-
-
-# To define a message in DBC file, the following rules must be followed:
-
-* The message should start with identifier BO_, and its ID must be unique and specified in decimal (not hexadecimal) format.
-* If the message uses a 29-bit CAN ID, the DBC file adds 3 extra bits as an 'extended ID' flag.
-* The name of the message should be unique, consist of 1-32 characters, and may include [A-z], digits and underscores.
-* The message length (DLC) should be an integer between 0 and 1785.
-* The sender name should be indicated as the name of the transmitting node, or Vector__XXX if no name is available.
-* Each message must contain at least one signal and should start with identifier SG_.
-* The name of the signal should be unique, consist of 1-32 characters, and may include [A-z], digits and underscores.
-* The bit start counts from 0 and indicates the starting position of the signal within the data payload.
-* The bit length specifies the length of the signal.
-* The '@1' symbol specifies that the byte order is little-endian/Intel, while '@0' indicates big-endian/Motorola.
-* The plus ('+') symbol signals that the value type of the signal is unsigned, while a minus ('-') symbol indicates a signed signal.
-* The '(scale,offset)' values define the physical value linear equation for the signal.
-* The '[min|max]' and unit fields are optional metadata information, and can be set to [0|0] and "".
-* Lastly, the receiver's name should be indicated as the name of the receiving node, or Vector__XXX if no name is available
 
 
 # Here is an example of a DBC file:
@@ -108,7 +86,7 @@ To use a DBC file in a software application, the application needs to be able to
 Once the DBC file has been created and parsed by the software application, it can be used to send and receive CAN messages between ECUs. The software application can use the information in the DBC file to encode and decode messages, ensuring that the correct signals are assigned to their respective bits within a message. This makes it easier to develop and test applications that communicate over the CAN bus network.
 
 
-# Important Notes:
+### Important Notes:
 
 **DBC file format:** The DBC file format is a binary file format used to describe a CAN database. The format is used by various software tools in the automotive industry and other industries to generate source code, documentation, and simulation models for CAN-based systems. It is important to know the structure of the DBC file, which includes the headers, messages, signals, and attribute definitions.
 
