@@ -128,8 +128,9 @@ Melodic:
     cd AD-EYE/ROS_Packages
     catkin_make
 
-**PS:** For compiling only one package use this.
-    `catkin_make --only-pkg-with-deps adeye`
+**PS:** For compiling only one package use this:
+
+`catkin_make --only-pkg-with-deps adeye`
 
 ##### Update the bashrc
 
