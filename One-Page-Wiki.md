@@ -210,6 +210,10 @@ Source: https://devtalk.nvidia.com/default/topic/1066619/errors-when-build-the-s
 
 ## Autoware and AD-EYE
 [Install Autoware and AD EYE](https://gits-15.sys.kth.se/AD-EYE/AD-EYE_Core/wiki/Install-Autoware-and-AD-EYE)
+
+**PS:** To build only one package use this:
+`catkin_make --only-pkg-with-deps <package_name>`
+
 ### Fix error: Missing package while installing Autoware
 Error message: `cmake error at /opt/ros/kinetic/share/catkin/cmake/catkinConfig.cmake:83  Could not find a package configuration file provided by "autoware_build_flags"`
 
