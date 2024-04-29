@@ -130,7 +130,7 @@ Melodic:
 
 **PS:** For compiling only one package use this:
 
-`catkin_make --only-pkg-with-deps adeye`
+`catkin_make --only-pkg-with-deps <package_name>`
 
 ##### Update the bashrc
 
