@@ -128,6 +128,9 @@ Melodic:
     cd AD-EYE/ROS_Packages
     catkin_make
 
+**PS:** For compiling only one package use this.
+    `catkin_make --only-pkg-with-deps adeye`
+
 ##### Update the bashrc
 
     echo "source $HOME/AD-EYE_Core/AD-EYE/ROS_Packages/devel/setup.bash --extend" >> ~/.bashrc
