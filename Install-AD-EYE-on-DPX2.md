@@ -295,7 +295,11 @@ More information here: https://devtalk.nvidia.com/default/topic/1066619/errors-w
 
 ## Autoware and AD-EYE
 
-In order to install autoware & AD-EYE, follow the main steps mentioned [here](../install_guides/Install-Autoware-and-AD-EYE.md). You may find other errors different than those mentioned there: 
+In order to install autoware & AD-EYE, follow the main steps mentioned [here](../install_guides/Install-Autoware-and-AD-EYE.md). 
+
+**PS:** To install git-lfs use the one "Linux ARM64" in this [link](https://github.com/git-lfs/git-lfs/releases) and follow the instructions from [here](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage).
+
+You may find other errors different than those mentioned there: 
 
 ### Errors you might meet:
 
