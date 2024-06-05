@@ -84,7 +84,7 @@ With CUDA support
 
 With CUDA support for PX2
 
-**NOTE:** To prevent PX2 from hanging, or if you get `internal-compiler-error-killed-program-cc1plus` error, try adding more swap space by following method.
+**NOTE:** To prevent PX2 from hanging, or if you get `internal-compiler-error-killed-program-cc1plus` error, try adding more swap space before compiling by following method.
 
 Run these (adjust bs= and count= to the amount of swap you want)
 
