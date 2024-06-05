@@ -86,9 +86,7 @@ With CUDA support for PX2
 
 **NOTE:** To prevent PX2 from hanging, or if you get `internal-compiler-error-killed-program-cc1plus` error, try adding more swap space before compiling by following method.
 
-Run these (adjust bs= and count= to the amount of swap you want)
-
-`sudo dd if=/dev/zero of=/swapfile bs=64M count=16`
+`sudo dd if=/dev/zero of=/swapfile bs=64M count=32`
 `sudo mkswap /swapfile`
 `sudo swapon /swapfile`
 
