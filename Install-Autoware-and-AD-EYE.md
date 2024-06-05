@@ -86,14 +86,18 @@ With CUDA support for PX2
 
 **NOTE:** To prevent PX2 from hanging, or if you get `internal-compiler-error-killed-program-cc1plus` error, try adding more swap space before compiling by following method.
 
-`sudo dd if=/dev/zero of=/swapfile bs=64M count=32`
-`sudo mkswap /swapfile`
-`sudo swapon /swapfile`
+```
+sudo dd if=/dev/zero of=/swapfile bs=64M count=32
+sudo mkswap /swapfile
+sudo swapon /swapfile
+```
 
 That should let you compile your code. For reverting the swapon after compilation, you can use these comands:
 
-`sudo swapoff /swapfile`
-`sudo rm /swapfile`
+```
+sudo swapoff /swapfile
+sudo rm /swapfile
+```
 
 Source: https://stackoverflow.com/questions/30887143/make-j-8-g-internal-compiler-error-killed-program-cc1plus
 
