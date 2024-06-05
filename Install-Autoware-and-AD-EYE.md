@@ -131,10 +131,7 @@ Usefull colcon build options:
 
 ##### Install AD-EYE dependencies
 
-    sudo apt-get install ros-kinetic-costmap-2d
-    sudo apt-get install ros-kinetic-navigation
-    sudo apt-get install ros-kinetic-grid-map
-    sudo apt-get install ros-kinetic-rosbridge-suite
+    sudo apt-get install ros-kinetic-costmap-2d ros-kinetic-navigation ros-kinetic-grid-map ros-kinetic-rosbridge-suite
 
 Melodic:
     sudo apt install ros-melodic-rosbridge-server
