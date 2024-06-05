@@ -86,7 +86,20 @@ With CUDA support for PX2
 
     AUTOWARE_COMPILE_WITH_CUDA=1 colcon build --parallel-workers 1 --cmake-args -DCMAKE_BUILD_TYPE=Release
 
-If PX2 is hanging , or if you get `internal-compiler-error-killed-program-cc1plus` error, try adding more swap space https://stackoverflow.com/questions/30887143/make-j-8-g-internal-compiler-error-killed-program-cc1plus
+**NOTE:** To prevent PX2 from hanging, or if you get `internal-compiler-error-killed-program-cc1plus` error, try adding more swap space by following method.
+
+Run these (adjust bs= and count= to the amount of swap you want)
+
+`sudo dd if=/dev/zero of=/swapfile bs=64M count=16`
+`sudo mkswap /swapfile`
+`sudo swapon /swapfile`
+
+That should let you compile your code. For reverting the swapon after compilation, you can use these comands:
+
+`sudo swapoff /swapfile`
+`sudo rm /swapfile`
+
+Source: https://stackoverflow.com/questions/30887143/make-j-8-g-internal-compiler-error-killed-program-cc1plus
 
 Without CUDA Support
 
