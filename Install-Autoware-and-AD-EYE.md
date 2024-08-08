@@ -74,6 +74,10 @@ sudo apt install libgoogle-glog-dev
 
 If one gets issues rosdep, due to an outdated version of rospkg, an update can be made using `pip install rospkg==required_version`
 
+##### Install libarchive package
+
+    sudo apt-get install libarchive-dev
+
 ##### Compile the workspace
 
 The compilation must be done in `AD-EYE_Core/autoware.ai`.
@@ -116,7 +120,6 @@ Usefull colcon build options:
 --packages-select
 --packages-ignore
 ```
-
 
 ##### Update the bashrc
 
