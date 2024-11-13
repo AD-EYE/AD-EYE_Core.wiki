@@ -14,7 +14,7 @@ The [NVIDIA SDK Manager](https://developer.nvidia.com/nvidia-sdk-manager) is pro
 
 Download and instal the SDK manager on the host computer (also named *development workstation*) from [here](https://developer.nvidia.com/drive/downloads#?tx=$product,drive_px2). Note that you must be logged in with your NVIDIA account. Beware of the host computer specifications (such as Ubuntu version and HW requirements). 
 
-Connect the DPX2 to the host via a USB A-A cable. The USB cable must be plugged in the Debug port. Also make sure both devices have a working internet connection. 
+Connect the DPX2 to the host via a USB A-A cable. The USB cable must be plugged in the Debug port (the one above Tegra A's HDMI output). Also make sure both devices have a working internet connection. 
 
 1. To run the SDK Manager on the host, execute the following command: 
 
