@@ -24,7 +24,7 @@ There are two releases of the Drive PX2 (DPX2). We posess the **DPX2 AutoChauffe
 
 2 x Parker GPGPU (Tegra X2)
 
-2 x dGPU (descrete GPU)
+2 x dGPU (discrete GPU)
 
 **Memory:**
 
