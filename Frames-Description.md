@@ -13,7 +13,7 @@
 |`gps`|GNSS sensor frame.|
 |`base_link`|Car's frame positioned at the center point between the two back wheels.|
 |`radar`|Radar sensor frame.|
-|`velodyne`|Lidar sensor frame.|
+|`os_sensor`|Lidar sensor frame.|
 |`camera_1`|Camera 1 sensor frame.|
 |`camera_2`|Camera 2 sensor frame.|
 |`tl_camera`|Traffic light camera sensor frame.|
