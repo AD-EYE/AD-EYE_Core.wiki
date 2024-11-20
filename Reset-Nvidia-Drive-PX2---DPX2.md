@@ -42,6 +42,9 @@ DRIVE release for PX2 requires Ubuntu 16.04. If the host computer has a newer ve
 
 Congratulations. Your DPX2 has been reset to factory settings!
 
+For installing AD-EYE, follow this guide:
+https://github.com/AD-EYE/AD-EYE_Core/wiki/Install-AD-EYE-on-DPX2
+
 # References 
 
 - https://devtalk.nvidia.com/default/board/182/drive-px2/
