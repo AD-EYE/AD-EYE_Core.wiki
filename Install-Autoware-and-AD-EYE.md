@@ -74,6 +74,10 @@ sudo apt install libgoogle-glog-dev
 
 If one gets issues rosdep, due to an outdated version of rospkg, an update can be made using `pip install rospkg==required_version`
 
+If there are issues with libpcl, create a new file under `/etc/ros/rosdep/sources.list.d/` with the following content, and run rosdep commands again:
+
+    yaml https://raw.githubusercontent.com/AD-EYE/AD-EYE_Core/refs/heads/dev/Helper_Scripts/rosdep_xenial.yaml
+
 ##### Install libarchive package
 
     sudo apt-get install libarchive-dev
@@ -120,6 +124,9 @@ Usefull colcon build options:
 --packages-select
 --packages-ignore
 ```
+
+In case of syntax errors regarding Python f-strings, reinstall the correct versions of pip and pip3 according to this:
+https://github.com/AD-EYE/AD-EYE_Core/wiki/Known-issues-and-possible-workarounds#issue-15pip-issue-on-freshly-installed-desktop-when-installing-autoware
 
 ##### Update the bashrc
 
