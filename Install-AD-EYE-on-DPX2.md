@@ -372,7 +372,7 @@ Source: https://unix.stackexchange.com/questions/321494/ubuntu-16-04-package-exf
 
 Ubuntu 16.04 on DPX2 has less than 6 Gb RAM space, while Autoware installation may need more space. This process will always get stuck and finally terminated with errors, besides keeping applications with large RAM space occupied closing (e.g. browser)，swap space may be needed. 
 
-There is a trade-off between disk space and ram space, in our cases, we allocate 6-8 Gb (preferably 8 Gb) space for swapfile. Follow this [guide](https://devanswers.co/guide-creating-swap-space-ubuntu-16-04/) for creating a swap space. 
+There is a trade-off between disk space and ram space, in our cases, we allocate 8-10 Gb (preferably 10 Gb) space for swapfile. Follow this [guide](https://devanswers.co/guide-creating-swap-space-ubuntu-16-04/) for creating a swap space. 
 
 ## Measuring GPU utilization and performance 
 
