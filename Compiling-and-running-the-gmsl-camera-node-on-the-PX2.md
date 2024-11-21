@@ -1,0 +1,28 @@
+## Compiling the gmsl camera node
+
+First, you need to have the PX2_crosscompiler folder on the PX2. You can get it from the branch ```feature/gmsl_camera``` of AD-EYE_Core, or from the separate repository PX2_crosscompiler. There are several readme files on the ```feature/gmsl_camera```  branch that explain how to have a working setup to compile this node. Using docker will not be needed in this case. 
+
+ - Copy cuda 9.2, driveworks1.2 and nvidia folder into an external hard disk (needs around 33GB). 
+
+Files location : [here](https://kth-my.sharepoint.com/personal/naveenm_ug_kth_se/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fnaveenm%5Fug%5Fkth%5Fse%2FDocuments%2FADEYE%5FOD%2FWork%2FRevathy%5FSeptember%5F2023&ga=1)
+
+ - Connect the external drive to the PX2, and mount it with ```sudo mount /dev/sda1 /mnt/disk``` for example.
+ 
+ - If you used the AD_EYE_Core repository's branch, go to ```/AD-EYE_Core/PX2_crosscompiler/driveworks_camera_gmsl```. With the PX2's current setup (as of 2024-11-21), you can just directly go to ```/home/adeye/PX2_crosscompiler/driveworks_camera_gmsl```. Go to the build folder and execute the following cmake command (**Change ```/mnt/disk``` to the path of the hard disk**):
+ ```
+cmake .. -DVIBRANTE_PDK=/mnt/disk/nvidia/nvidia_sdk/DRIVE_OS_5.0.10.3_SDK_with_DriveWorks_Linux_OS_PX2_AUTOCHAUFFEUR/DriveSDK/drive-t186ref-linux -DCMAKE_TOOLCHAIN_FILE=./../cmake/Toolchain-V5L.cmake -DCMAKE_BUILD_TYPE=Debug -DDRIVEWORKS_DIR=/mnt/disk/driveworks-1.2/targets/aarch64-Linux
+```
+- Execute build command :
+```make -j6 camera_gmsl_publisher  VERBOSE=1```
+
+
+## Running the node with a launch file
+
+- Copy the cameral gmsl binary to ```/AD-EYE_Core/AD-EYE/ROS_Packages/devel/lib/adeye```(binary can be found in ```/build/src/camera_gmsl_publisher/```).
+
+- Source the devel folder.
+
+You can now execute this node with ```rosrun adeye camera_gmsl_publisher``` or put it in a launch file.
+
+### **Since all build folders are included in the .gitignore file, you will have to repeat this operation if you checkout to another branch.**
+By using the separate PX2_crosscompiler folder, you don't need to recompile the camera node each time, only just copy the binary to ```/AD-EYE_Core/AD-EYE/ROS_Packages/devel/lib/adeye```.
