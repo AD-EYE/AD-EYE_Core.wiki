@@ -337,7 +337,7 @@ Then copy the following lines between `</vcpu>` and `<os>` :
 </qemu:commandline>
 ```
 
-To have better performance, we'll use hugepages. This feature is enabled by adding the following lines just after the previous qemu:commandline ones:
+To have better performance, we'll use hugepages. This feature is enabled by adding the following lines just before the previous qemu:commandline ones:
 
 ```
 <memoryBacking>
