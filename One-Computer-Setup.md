@@ -270,7 +270,7 @@ _Remark: Leave all network settings as is (no need to setup a bridge network in 
 
 After finishing the previous steps, go to the **Boot options**, click on `VirtIO Disk 1`(`IDE disk1`
 before step 10), `IDE CDROM 1`, and `IDE CDROM 2` to enable them. Afterwards, put it in the
-following order: IDE CDROM 1 > IDE Disk 1 > IDE CDROM 2. Then click on `Apply`.
+following order: IDE CDROM 1 > VirtIO Disk 1 > IDE CDROM 2. Then click on `Apply`.
 
 Select **Add hardware**: go to the `PCI host device` and add the NVIDIA PCIs one by one (you can
 find them with the IDs used during the Isolation of the selected GPU).
