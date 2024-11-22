@@ -3839,7 +3839,7 @@ The scenario extraction should be unticked.
 
 [](https://gits-15.sys.kth.se/melissac/Picture/blob/master/Untick%20extraction.PNG)
 
-License string: 28000@licensb.iip.kth.se
+License string: 28000@nx-lic.ug.kth.se
 
 [](https://gits-15.sys.kth.se/melissac/Picture/blob/master/License%20string.PNG)
 
@@ -5378,7 +5378,7 @@ sudo nano /etc/systemd/system/deploymentservice.service
 
 **On Prescan 2020.3:** `SPLM_TASS_LICENSE_SERVER=28000@licensb.iip.kth.se`
 
-**On Prescan 2020.4:** `SPLM_TASS_LICENSE_SERVER=28000@licensb.iip.kth.se`
+**On Prescan 2020.4:** `SPLM_TASS_LICENSE_SERVER=28000@nx-lic.ug.kth.se`
 
 - Additionally, make sure that the username in the service definition is not "prescan", it should be the default username in the computer.
 
