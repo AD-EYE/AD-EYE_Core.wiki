@@ -6,6 +6,21 @@ There are two releases of the Drive PX2 (DPX2). We posess the **DPX2 AutoChauffe
 <br>[DriveWorks SDK Reference Documentation](https://docs.nvidia.com/drive/driveworks-3.5/)
 <br>[Tegra-AURIX Communication on DRIVE PX 2](https://docs.nvidia.com/drive/active/5.0.10.3L/nvvib_docs/NVIDIA%20DRIVE%20Linux%20SDK%20Development%20Guide/Configuration/autosar_config_usage_dpx.html#)
 
+## Minicom configuration - connect to tegra via USB cabel
+[Minicom settings](https://developer.nvidia.com/docs/drive/drive-os/6.0.7/public/drive-os-linux-sdk/common/topics/util_setup/AboutMinicom24.html)
+
+```
+port /dev/ttyUSB<TEGRA NUM>
+baudrate 115200
+bits     8
+parity   N
+stopbits 1
+rtscts   No
+xonxoff  No
+```
+
+
+
 ## General Specification
 
 **Computing:** 
