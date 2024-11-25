@@ -21,6 +21,8 @@ xonxoff  No
 
 **TEGRA_NUM**: 1 for Aurix, 2 for Tegra A, 6 for Tegra B
 
+Example, how to run minicom: `sudo minicom -D /dev/ttyUSB2`
+
 
 
 ## General Specification
