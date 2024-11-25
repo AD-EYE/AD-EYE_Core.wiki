@@ -10,7 +10,7 @@ There are two releases of the Drive PX2 (DPX2). We posess the **DPX2 AutoChauffe
 [Minicom settings](https://developer.nvidia.com/docs/drive/drive-os/6.0.7/public/drive-os-linux-sdk/common/topics/util_setup/AboutMinicom24.html)
 
 ```
-port /dev/ttyUSB<TEGRA NUM>
+port /dev/ttyUSB<TEGRA_NUM>
 baudrate 115200
 bits     8
 parity   N
@@ -18,6 +18,8 @@ stopbits 1
 rtscts   No
 xonxoff  No
 ```
+
+**TEGRA_NUM**: 1 for Aurix, 2 for Tegra A, 6 for Tegra B
 
 
 
