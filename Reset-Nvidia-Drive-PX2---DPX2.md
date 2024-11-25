@@ -45,6 +45,22 @@ Congratulations. Your DPX2 has been reset to factory settings!
 For installing AD-EYE, follow this guide:
 https://github.com/AD-EYE/AD-EYE_Core/wiki/Install-AD-EYE-on-DPX2
 
+## Fix sshd startup issue
+
+1. Create a file `/etc/init.d/sshd_workaround.sh` with the content:
+```
+#!/bin/bash
+
+mkdir -p /run/sshd
+chmod 755 /run/sshd
+```
+2. Run the following commands
+```
+sudo chmod +x /etc/init.d/sshd_workaround.sh
+sudo update-rc.d sshd_workaround.sh defaults
+```
+A reboot is needed for the changes to take effect.
+
 # References 
 
 - https://devtalk.nvidia.com/default/board/182/drive-px2/
