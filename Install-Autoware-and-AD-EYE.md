@@ -42,6 +42,11 @@ Get all the Autoware repositories
     cd autoware.ai
     ./autoware.ai.repos.run
 
+If you have your Git authentication set up with SSH, then run
+
+    cd autoware.ai
+    ./autoware.ai.repos.run ssh
+
 ### Install Autoware
 
 ##### System dependencies for Ubuntu 16.04 / Kinetic
