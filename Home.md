@@ -29,14 +29,14 @@ NOTE: Pay attention that not all information in this wiki is up to date. If you 
 
 ## Platform Capabilities
 
-- [Test automation](https://github.com/AD-EYE/WIKI/wiki/Run-a-test-automation-experiment) 
-- [OpenSCENARIO support](https://github.com/AD-EYE/WIKI/wiki/OpenSCENARIO) 
+- [Test automation](https://github.com/AD-EYE/AD-EYE_Core/wiki/Run-a-test-automation-experiment) 
+- [OpenSCENARIO support](https://github.com/AD-EYE/AD-EYE_Core/wiki/OpenSCENARIO) 
 - Reusable scenario database
 - Code re-usability
 - Safety checks
 - Easy configuration
-- [Fault Injection](https://github.com/AD-EYE/WIKI/wiki/Fault-Injection)
-- [Doxygen code documentation](https://github.com/AD-EYE/WIKI/wiki/Code-Documentation) 
+- [Fault Injection](https://github.com/AD-EYE/AD-EYE_Core/wiki/Fault-Injection)
+- [Doxygen code documentation](https://github.com/AD-EYE/AD-EYE_Core/wiki/Code-Documentation) 
 
 ---
 
