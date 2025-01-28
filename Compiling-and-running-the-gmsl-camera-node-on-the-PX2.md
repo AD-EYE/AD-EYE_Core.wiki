@@ -26,3 +26,5 @@ You can now execute this node with ```rosrun adeye camera_gmsl_publisher``` or p
 
 ### **Since all build folders are included in the .gitignore file, you will have to repeat this operation if you checkout to another branch.**
 By using the separate PX2_crosscompiler folder, you don't need to recompile the camera node each time, only just copy the binary to ```/AD-EYE_Core/AD-EYE/ROS_Packages/devel/lib/adeye```.
+
+If you get an error message of ```NvMediaEglStreamWrapperInitializeEgl: Cannot find function NvEglApiGetAccess```, then try adding ```export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib:/usr/lib/aarch64-linux-gnu``` to the ```.bashrc``` file, and running it again.
