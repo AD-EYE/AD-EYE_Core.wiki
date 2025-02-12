@@ -95,6 +95,10 @@ With CUDA support
 
     AUTOWARE_COMPILE_WITH_CUDA=1 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 
+If you get errors about `lanelet_aisan_converter` not compiling, that is fine as we don't use that package anyway. In this case, try compiling with the `--continue-on-error` option:
+
+    AUTOWARE_COMPILE_WITH_CUDA=1 colcon build --continue-on-error --cmake-args -DCMAKE_BUILD_TYPE=Release
+
 With CUDA support for PX2
 
 **NOTE:** To prevent PX2 from hanging, or if you get `internal-compiler-error-killed-program-cc1plus` error, try adding more swap space before compiling by following method.
