@@ -12,7 +12,13 @@ Files location : [here](https://kth-my.sharepoint.com/personal/naveenm_ug_kth_se
  ```
 cmake .. -DVIBRANTE_PDK=/mnt/disk/nvidia/nvidia_sdk/DRIVE_OS_5.0.10.3_SDK_with_DriveWorks_Linux_OS_PX2_AUTOCHAUFFEUR/DriveSDK/drive-t186ref-linux -DCMAKE_TOOLCHAIN_FILE=./../cmake/Toolchain-V5L.cmake -DCMAKE_BUILD_TYPE=Debug -DDRIVEWORKS_DIR=/mnt/disk/driveworks-1.2/targets/aarch64-Linux
 ```
-- Execute build command :
+ * If you experience an error saying ```CMAKE_C_COMPILER not set, after EnableLanguage```, try adding ```-DCMAKE_CXX_COMPILER=/usr/bin/aarch64-linux-gnu-g++ -DCMAKE_C_COMPILER=/usr/bin/aarch64-linux-gnu-gcc``` right after cmake.
+
+ * If CMake complains about the toolchain file, try changing its path to an absolute path instead of relative one, for example: ```-DCMAKE_TOOLCHAIN_FILE=/home/adeye/PX2_crosscompiler/driveworks_camera_gmsl/cmake/Toolchain-V5L.cmake```.
+
+ * If you see an error saying ```CMake was unable to find a build program corresponding to "Unix Makefiles".```, add ```-DCMAKE_MAKE_PROGRAM=/usr/bin/make``` after cmake, and make sure that make and build-essentials are installed (they should be).
+
+Execute build command :
 ```make -j6 camera_gmsl_publisher  VERBOSE=1```
 
 
