@@ -30,7 +30,7 @@ Execute build command :
 
 ## Running the node
 
-- Copy the cameral gmsl binary to ```/home/adeye/AD-EYE_Core/AD-EYE/ROS_Packages/devel/lib/adeye```(binary can be found in ```build/src/camera_gmsl_publisher/```, and should be named ```camera_gmsl_publisher```).
+- Copy the camera gmsl binary to ```/home/adeye/AD-EYE_Core/AD-EYE/ROS_Packages/devel/lib/adeye```(binary can be found in ```build/src/camera_gmsl_publisher/```, and should be named ```camera_gmsl_publisher```).
 
 - Source the devel folder.
 
