@@ -637,6 +637,165 @@ $> sudo apt install python3-colcon-cmake
 
 ***
 
+## Issue 24: colcon error: `catkin_make` Errors Related to `spdlog`
+
+> What are the symptoms?
+
+```
+CMake Error at ouster-ros/ouster-sdk/ouster_client/CMakeLists.txt:5 ...
+By not providing "Findspdlog.cmake" in CMAKE_MODULE_PATH ...
+Could not find a package configuration file provided by "spdlog" with any of the following names
+```
+
+> Reason
+
+This means that the fast logging library **spdlog** is missing or incorrectly placed.
+
+> How do I fix it?
+
+#### 0. Verify If `spdlog` Is Already Installed
+
+Before proceeding, check whether `spdlog` is already installed on your system.
+
+#### 1. Install `spdlog`
+
+1. Navigate to the home directory:
+   ```bash
+   cd ~
+   ```
+2. Clone the `spdlog` repository:
+   ```bash
+   git clone https://github.com/gabime/spdlog.git
+   ```
+3. Navigate into the cloned directory:
+   ```bash
+   cd spdlog
+   ```
+4. Create a build directory:
+   ```bash
+   sudo mkdir build
+   ```
+5. Navigate into the build directory:
+   ```bash
+   cd build
+   ```
+6. Run CMake:
+   ```bash
+   cmake ..
+   ```
+##### Potential Errors and Fixes
+
+###### 6.1 Permission Issue
+
+**Error:**
+```
+CMake Error: Unable to (re)create the private pkgRedirects directory: /home/user/spdlog/build/CMakeFiles/pkgRedirects
+```
+
+**Cause:**
+CMake is unable to create a directory due to permission issues. This usually happens when `sudo` is used to create the `build` directory, which changes ownership to `root`.
+
+**Solution:**
+```bash
+cd ..
+sudo chown -R $USER:$USER build
+cd build
+cmake ..
+```
+
+###### 6.2 Compilation Issue with Examples
+
+**Error:**
+```
+CMakeFiles/Makefile2:125: recipe for target 'example/CMakeFiles/example.dir/all' failed
+```
+
+**Cause:**
+A C++ template specialization error due to example code in `spdlog`.
+
+**Solution:** Exclude the examples ```
+$> sudo apt install python3-colcon-cmake
+```
+
+***during configuration:
+```bash
+cmake -DSPDLOG_BUILD_EXAMPLE=OFF ..
+make
+```
+
+#### 7. Build and Install `spdlog`
+```bash
+sudo make install
+```
+
+#### 8. Verify Installation
+
+After successful installation, ensure that `spdlogConfig.cmake` or `spdlog-config.cmake` exists in:
+```
+/usr/local/lib/cmake/spdlog
+```
+
+#### 9. Set `CMAKE_PREFIX_PATH`
+
+Set the `CMAKE_PREFIX_PATH` to the directory containing the configuration file and re-run CMake:
+```bash
+cmake -DCMAKE_PREFIX_PATH=/usr/local/lib/cmake ..
+```
+
+#### 10. Re-run `catkin_make`
+
+Navigate to the project directory and execute:
+```bash
+catkin_make
+```
+
+### Additional Errors and Fixes
+
+#### 10.1 Missing `libtins`
+
+If `libtins` is missing, install it as follows:
+
+1. Create a directory for external libraries:
+   ```bash
+   cd ~
+   mkdir -p external_libraries
+   cd external_libraries
+   ```
+2. Clone the `libtins` repository:
+   ```bash
+   git clone https://github.com/mfontanini/libtins.git
+   cd libtins
+   ```
+3. Run CMake:
+   ```bash
+   cmake ..
+   ```
+4. Build and install:
+   ```bash
+   make
+   sudo make install
+   ```
+
+#### 10.2 Missing `glfw3`
+
+If `glfw3` is missing, install it using:
+```bash
+sudo apt-get install libglfw3-dev
+```
+
+Ensure that `glfw3` is installed correctly and that necessary files are located in standard directories (e.g., `/usr/include` and `/usr/lib`).
+
+### Final Steps
+
+After installing `libtins` or `glfw3`, navigate to your project directory and re-run:
+```bash
+cmake -DCMAKE_PREFIX_PATH=/usr/local ..
+```
+Then, rebuild using:
+```bash
+catkin_make
+```
+
 ## One Page Wiki
 
 If you have a issue that is probably listed somewhere on the wiki but you cannot find where use the [one page wiki](One-Page-Wiki). It is a concatenation of all the other pages to allow easy search using `ctrl-f`.
