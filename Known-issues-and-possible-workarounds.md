@@ -653,11 +653,11 @@ This means that the fast logging library **spdlog** is missing or incorrectly pl
 
 > How do I fix it?
 
-#### 0. Verify If `spdlog` Is Already Installed
+#### A. Verify If `spdlog` Is Already Installed
 
 Before proceeding, check whether `spdlog` is already installed on your system.
 
-#### 1. Install `spdlog`
+#### B. Install `spdlog`
 
 1. Navigate to the home directory:
    ```bash
