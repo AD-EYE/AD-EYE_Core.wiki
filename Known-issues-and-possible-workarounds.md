@@ -637,7 +637,7 @@ $> sudo apt install python3-colcon-cmake
 
 ***
 
-## Issue 24: colcon error: `catkin_make` Errors Related to `spdlog`
+## Issue 24: `catkin_make` Errors : Related to `spdlog`
 
 > What are the symptoms?
 
@@ -683,45 +683,45 @@ Before proceeding, check whether `spdlog` is already installed on your system.
    ```bash
    cmake ..
    ```
-##### Potential Errors and Fixes
+  ##### Potential Additionnal Errors and Fixes
 
-###### 6.1 Permission Issue
+    ###### 6.1 Permission Issue
 
-**Error:**
-```
-CMake Error: Unable to (re)create the private pkgRedirects directory: /home/user/spdlog/build/CMakeFiles/pkgRedirects
-```
+    **Error:**
+    ```
+    CMake Error: Unable to (re)create the private pkgRedirects directory: /home/user/spdlog/build/CMakeFiles/pkgRedirects
+    ```
 
-**Cause:**
-CMake is unable to create a directory due to permission issues. This usually happens when `sudo` is used to create the `build` directory, which changes ownership to `root`.
+    **Cause:**
+    CMake is unable to create a directory due to permission issues. This usually happens when `sudo` is used to create the `build` directory,             which changes ownership to `root`.
 
-**Solution:**
-```bash
-cd ..
-sudo chown -R $USER:$USER build
-cd build
-cmake ..
-```
+    **Solution:**
+    ```bash
+    cd ..
+    sudo chown -R $USER:$USER build
+    cd build
+    cmake ..
+    ```
 
-###### 6.2 Compilation Issue with Examples
+    ###### 6.2 Compilation Issue with Examples
 
-**Error:**
-```
-CMakeFiles/Makefile2:125: recipe for target 'example/CMakeFiles/example.dir/all' failed
-```
+    **Error:**
+    ```
+    CMakeFiles/Makefile2:125: recipe for target 'example/CMakeFiles/example.dir/all' failed
+    ```
 
-**Cause:**
-A C++ template specialization error due to example code in `spdlog`.
+    **Cause:**
+    A C++ template specialization error due to example code in `spdlog`.
 
-**Solution:** Exclude the examples ```
-$> sudo apt install python3-colcon-cmake
-```
+    **Solution:** Exclude the examples ```
+    $> sudo apt install python3-colcon-cmake
+    ```
 
-***during configuration:
-```bash
-cmake -DSPDLOG_BUILD_EXAMPLE=OFF ..
-make
-```
+    ***during configuration:
+    ```bash
+    cmake -DSPDLOG_BUILD_EXAMPLE=OFF ..
+    make
+    ```
 
 #### 7. Build and Install `spdlog`
 ```bash
@@ -749,52 +749,52 @@ Navigate to the project directory and execute:
 catkin_make
 ```
 
-### Additional Errors and Fixes
+   ### Potential Additionnal Errors and Fixes
 
-#### 10.1 Missing `libtins`
+    #### 10.1 Missing `libtins`
 
-If `libtins` is missing, install it as follows:
+    If `libtins` is missing, install it as follows:
 
-1. Create a directory for external libraries:
-   ```bash
-   cd ~
-   mkdir -p external_libraries
-   cd external_libraries
-   ```
-2. Clone the `libtins` repository:
-   ```bash
-   git clone https://github.com/mfontanini/libtins.git
-   cd libtins
-   ```
-3. Run CMake:
-   ```bash
-   cmake ..
-   ```
-4. Build and install:
-   ```bash
-   make
-   sudo make install
-   ```
+    1. Create a directory for external libraries:
+       ```bash
+       cd ~
+       mkdir -p external_libraries
+       cd external_libraries
+       ```
+    2. Clone the `libtins` repository:
+       ```bash
+       git clone https://github.com/mfontanini/libtins.git
+       cd libtins
+       ```
+    3. Run CMake:
+       ```bash
+       cmake ..
+       ```
+    4. Build and install:
+       ```bash
+       make
+       sudo make install
+       ```
 
-#### 10.2 Missing `glfw3`
+    #### 10.2 Missing `glfw3`
 
-If `glfw3` is missing, install it using:
-```bash
-sudo apt-get install libglfw3-dev
-```
+    If `glfw3` is missing, install it using:
+    ```bash
+    sudo apt-get install libglfw3-dev
+    ```
 
-Ensure that `glfw3` is installed correctly and that necessary files are located in standard directories (e.g., `/usr/include` and `/usr/lib`).
+    Ensure that `glfw3` is installed correctly and that necessary files are located in standard directories (e.g., `/usr/include` and `/usr/lib`).
 
-### Final Steps
+    ### Final Steps
 
-After installing `libtins` or `glfw3`, navigate to your project directory and re-run:
-```bash
-cmake -DCMAKE_PREFIX_PATH=/usr/local ..
-```
-Then, rebuild using:
-```bash
-catkin_make
-```
+    After installing `libtins` or `glfw3`, navigate to your project directory and re-run:
+    ```bash
+    cmake -DCMAKE_PREFIX_PATH=/usr/local ..
+    ```
+    Then, rebuild using:
+    ```bash
+    catkin_make
+    ```
 
 ## One Page Wiki
 
