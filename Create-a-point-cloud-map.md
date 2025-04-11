@@ -50,7 +50,7 @@ The process of creating a point cloud map is done in Simulink on a Windows compu
 </p>
 
    - The path should cover as much of the map as possible. Overlaps are not an issue but will unnecessarily increase the size of the point cloud map.
-   - Set the simulation frequency and ego vehicle speed so that there is roughly one measurement every 8 meters. This can be achieved by setting the speed profile to a constant 8 m/s and the frame rate of the sensors to 1 Hz.
+   - Set the simulation frequency ego vehicle speed so that there is roughly one measurement every 8 meters. This can be achieved by setting the speed profile to a constant 8 m/s and the frame rate of the sensors to 1 Hz. (you can set the frame rate for each Pointcloud sensors in the object configuration as earlier)
    - After creating the path, place the vehicle on the path and double-click on the speed profile to set the speed in the “Initial state” and the “End Speed” to 8 m/s.
 
  
