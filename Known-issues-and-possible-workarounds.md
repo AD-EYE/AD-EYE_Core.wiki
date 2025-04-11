@@ -690,24 +690,25 @@ sudo make install
 
 8. Verify Installation
 
-After successful installation, ensure that `spdlogConfig.cmake` or `spdlog-config.cmake` exists in:
+   - After successful installation, ensure that `spdlogConfig.cmake` or `spdlog-config.cmake` exists in:
 ```
 /usr/local/lib/cmake/spdlog
 ```
 
 9. Set `CMAKE_PREFIX_PATH`
 
-Set the `CMAKE_PREFIX_PATH` to the directory containing the configuration file and re-run CMake:
+   - Set the `CMAKE_PREFIX_PATH` to the directory containing the configuration file and re-run CMake:
 ```bash
 cmake -DCMAKE_PREFIX_PATH=/usr/local/lib/cmake ..
 ```
 
 10. Re-run `catkin_make`
 
-Navigate to the project directory and execute:
+    - Navigate to the project directory and execute:
 ```bash
 catkin_make
 ```
+
 #### C. Potential Additional Errors and Fixes within the error
 
  - **6.1 Permission Issue**
