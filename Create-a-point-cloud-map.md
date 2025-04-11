@@ -40,12 +40,22 @@ The (ego) vehicle should follow a path along which it will save measurements as 
 </p>
 
 The path should be cover as much of the map as possible. Overlaps are not an issue but unnecessarily make the point cloud map bigger. The frequency of the simulation and the speed of the ego vehicle should be set so that there is roughly one measurement each 8 meters (the easiest way to do so is to set the speed profile to constant at 8 m/s and the frame rate of the sensors to 1Hz).
+So, after creating the path for the ego vehicle, put the vehicle on the path and then double-click on the speed profile and set the speed in “Initial state” and the “End Speed” on 8 m/s.
+ 
 
 
 # Simulink
 
-In Simulink, the output of the sensors has to be connected with the point cloud map creator block as seen is the next image. The block assumes that four sensors are being used to map.
-Make sure to set the end of the simulation in Simulink according to the time required to drive the path in PreScan.
+Now for the simulimk part, create manually a folder named "Pointcloud_Files" in the Experiment/Your_Map file (the computer can’t create it because it does not have the right).
+
+Also if you need to create the point cloud map later, don’t forget to delete the existing files first.
+
+Then,in Simulink of the mapping.slx file, the output of the sensors has to be connected with the point cloud map creator block as seen is the next image. The block assumes that four sensors are being used to map (Copy paste the block from another existing world).
+
+
+- Don’t generate the compilation sheet.
+- Set the time (make sure to set the end of the simulation in Simulink according to the time required to drive the path in PreScan).
+- Run to create the pcd files
 
 
 <p align="center">
