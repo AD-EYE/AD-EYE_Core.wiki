@@ -6,7 +6,7 @@ Start the manager node:
 
 ## Simulation computer
 
-*NOTE : If it's your first time running a simulation, Open **Prescan 'GUI'** on your windows simulation computer, 
+***Note** : If it's your first time running a simulation, Open **Prescan 'GUI'** on your windows simulation computer, 
 and then click on **File -> Open experiment -> W01_Base_World -> Simulation -> W01_Base_World.pex***
 
 After finishing the scenario in PreScan, the model has to be built:
@@ -26,7 +26,7 @@ Once Simulink finishes loading, the path needs to be the folder containing the e
 
 In that folder, a Simulink file with the same name as the experiment can be found :
 
-*Note : you have to double click on the folder to be inside of it before clicking on the .slx file (If first simulation: double click on **Simulation** before opening the file)*
+***Note** : you have to double click on the folder to be inside of it before clicking on the .slx file (If first simulation: double click on **Simulation** before opening the file)*
 
 [[Images/Simulink_Experiment.png]]
 
