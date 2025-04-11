@@ -80,6 +80,6 @@ The process of creating a point cloud map is done in Simulink on a Windows compu
    - Ensure the PCD files do not contain only zeros. This issue can occur if the `Angles` property of the Pointcloud sensor is set to `True` in PreScan while the output mode is set to `World Position`. If this happens, change the output mode to `Range` and back to `World Position` through the object configuration window (not the property editor).
 
 
-
+**If everything is finished, You can now use your point cloud map to run a simulation by building the Simulink model**
 
 
