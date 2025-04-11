@@ -684,30 +684,27 @@ Before proceeding, check whether `spdlog` is already installed on your system.
    cmake ..   
 
 7. Build and Install `spdlog`
-```bash
-sudo make install
-```
+   ```bash
+   sudo make install
+   ```
 
 8. Verify Installation
-
    - After successful installation, ensure that `spdlogConfig.cmake` or `spdlog-config.cmake` exists in:
-```
-/usr/local/lib/cmake/spdlog
-```
+   ```
+   /usr/local/lib/cmake/spdlog
+   ```
 
 9. Set `CMAKE_PREFIX_PATH`
-
    - Set the `CMAKE_PREFIX_PATH` to the directory containing the configuration file and re-run CMake:
-```bash
-cmake -DCMAKE_PREFIX_PATH=/usr/local/lib/cmake ..
-```
+   ```bash
+   cmake -DCMAKE_PREFIX_PATH=/usr/local/lib/cmake ..
+   ```
 
 10. Re-run `catkin_make`
-
     - Navigate to the project directory and execute:
-```bash
-catkin_make
-```
+    ```bash
+    catkin_make
+    ```
 
 #### C. Potential Additional Errors and Fixes within the error
 
