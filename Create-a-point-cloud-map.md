@@ -64,7 +64,7 @@ The process of creating a point cloud map is done in Simulink on a Windows compu
 
 2. **Prepare for Point Cloud Map Creation:**
    - If creating the point cloud map later, delete any existing files first.
-   - In Simulink, connect the output of the sensors to the point cloud map creator block. The block assumes four sensors are used for mapping. (Copy and paste the block from another existing world if needed). Conceive it as shown below :
+   - In Simulink, connect the output of the sensors to the point cloud map creator block. The block assumes four sensors are used for mapping. (Copy and paste the block from another existing world if needed). Conceive it as shown below:
 
 <p align="center">
 <img src="Images/Create-a-point-cloud-map/Point_cloud_2.png" width="650">
