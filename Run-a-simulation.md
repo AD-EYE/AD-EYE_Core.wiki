@@ -81,3 +81,5 @@ Simulink often takes time to initialize the experiment when pressing the run but
 If that happens, go back to Prescan and rebuild the Prescan experiment. Then, reopen the Simulink file and regenerate the compilation sheet.
 
 If the problem is still not fixed then something is wrong with the experiment folder, it need to be reset to the latest working version from git.
+
+**Note :** Also make sure you have added the second GPU to your VM, for it to be able to run the simulation.
