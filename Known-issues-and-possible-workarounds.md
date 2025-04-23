@@ -693,6 +693,7 @@ Before proceeding, check whether `spdlog` is already installed on your system.
    ```
    /usr/local/lib/cmake/spdlog
    ```
+   - Otherwise, the installation failed. Retry the installation if theses files are not present.
 
 9. Set `CMAKE_PREFIX_PATH`
    - Set the `CMAKE_PREFIX_PATH` to the directory containing the configuration file and re-run CMake:
@@ -744,11 +745,6 @@ Before proceeding, check whether `spdlog` is already installed on your system.
     > Solution:
 
       Exclude the examples 
-      ```
-      $> sudo apt install python3-colcon-cmake
-      ```
-
-    > during configuration:
 
       ```bash
       cmake -DSPDLOG_BUILD_EXAMPLE=OFF ..
