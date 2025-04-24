@@ -37,7 +37,7 @@
    - If you look at the PX2 .bashrc file , you have two IP addresses:
 
 	```bash
-	 cat ~/.**bashrc
+	 cat ~/.bashrc
 	```
 
    - The ROS IP and ROS MASTER IP , theses two should be identical and also the same as the IP address when running:
