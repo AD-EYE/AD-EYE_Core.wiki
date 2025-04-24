@@ -93,7 +93,7 @@
   	 cd ~/AD-EYE_Core/AD-EYE/ROS_Packages/src/AD-EYE/launch
 	```
 
-  Note: It is normal that adeye-core has been renamed to AD-EYE_Core (due to hard-coded paths).
+  Note: It is normal that adeye-core has been renamed to AD-EYE_Core on PX2 (due to hard-coded paths).
 
 8. **Launch roscore on PX2:**
 	```bash
