@@ -76,12 +76,32 @@ Source: https://github.com/autowarefoundation/autoware/blob/master/ros/src/compu
 
 
 
-### Make: protoc issue:
-Problem:
+### Protoc issue:
+- **Possible Problem 1:** Make issue -> protoc : Command not found
 
-    make: protoc: Command not found
+  - **Solution:** Install the compiler with `sudo apt-get install protobuf-compiler`
 
-Solution: `sudo apt-get install protobuf-compiler`
+
+- **Possible Problem 2:** Error related to protoc version
+
+  - **Which version:** Make sure you have the right version of protoc with `protoc --version` (the right one should be the **2.6.1**)
+
+  - **Solution:** 
+    - Remove old version of protoc `sudo rm /usr/local/bin/protoc`
+    - Then downloands the 2.6.1 version of protoc on the git : https://github.com/protocolbuffers/protobuf/releases
+    - And unpack/install it : 
+        ```
+        tar -xzf protobuf-2.6.1.tar.gz
+        cd protobuf-2.6.1
+        ./configure
+
+        make
+        make check
+        sudo make install
+        sudo ldconfig
+        ```
+     - Verify the version with `protoc --version` (the right one should be the **2.6.1**)
+     - Verify that you can compile
 
 ### Fix `hdf5` naming problem
 Your machine may report the following error when compiling Caffe even though `libhdf5-serial-dev` package has been already installed in it.
