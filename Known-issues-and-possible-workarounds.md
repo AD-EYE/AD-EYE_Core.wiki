@@ -800,6 +800,52 @@ Before proceeding, check whether `spdlog` is already installed on your system.
       catkin_make
       ```
 
+
+## Issue 25: Protoc error: version or compiler
+
+### Make Issue (Compiler)
+
+> What are the symptoms?
+
+`protoc : Command not found`
+
+
+> Reason
+
+ Protoc compiler is not installed
+
+> How do I fix it?
+
+ Install the compiler with `sudo apt-get install protobuf-compiler`
+
+
+### Version Issue
+
+> What are the symptoms?
+
+`Error related to protoc version`
+
+> Reason
+
+ Make sure you have the right version of protoc with `protoc --version` (the right one should be the **2.6.1**)
+
+> How do I fix it?
+  - Remove old version of protoc `sudo rm /usr/local/bin/protoc`
+    - Then downloands the 2.6.1 version of protoc on the git : https://github.com/protocolbuffers/protobuf/releases
+    - And unpack/install it : 
+        ```
+        tar -xzf protobuf-2.6.1.tar.gz
+        cd protobuf-2.6.1
+        ./configure
+
+        make
+        make check
+        sudo make install
+        sudo ldconfig
+        ```
+     - Verify the version with `protoc --version` (the right one should be the **2.6.1**)
+     - Verify that you can compile
+
 ## One Page Wiki
 
 If you have a issue that is probably listed somewhere on the wiki but you cannot find where use the [one page wiki](One-Page-Wiki). It is a concatenation of all the other pages to allow easy search using `ctrl-f`.
