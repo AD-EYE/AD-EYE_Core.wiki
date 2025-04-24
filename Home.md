@@ -121,6 +121,7 @@ NOTE: Pay attention that not all information in this wiki is up to date. If you 
 - [Reset DPX2 to factory settings](Reset-DPX2): List of steps to reset DPX2 to factory settings.  
 - [Install Autoware DPX2](Install-Autoware-PX2): List of steps to install and set up Autoware.ai on the drive PX2. **NOTE: Acording to the guide, this has not been tested since 2019.**  
 - [Install AD-EYE on DPX2](Install-AD-EYE-on-DPX2): List of steps to install and set up AD-EYE (w/ Autoware) on the drive PX2. It also contains encountered bugs and possible workarounds. 
+- [How to use PX2](How-to-use-PX2): Run a first simulation on the PX2 beginner guide , How to configure your computer to connect to it
 
 ### FAQ
 
