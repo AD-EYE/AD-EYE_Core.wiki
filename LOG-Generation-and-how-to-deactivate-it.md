@@ -1,4 +1,4 @@
-# Run without any logs
+# Run without any logs generation
 
 ## The research (part 1-2)
 
