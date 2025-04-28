@@ -1,4 +1,4 @@
-# LOG Generation and how to deactivate it
+# Run without any logs
 
 ## The research (part 1-2)
 
