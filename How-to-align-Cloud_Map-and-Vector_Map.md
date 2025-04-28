@@ -9,7 +9,9 @@ An frequent issue you might encounter is that the Cloud_Map and Vector_Map aren'
 
 ### How to align them
 
-you can solve it by adding the “Ros_tf” node in your manager.launch file 
+This solution involves loading the cloud map frame into a specific new frame (to be used as an intermediate) and then using a node with the ros_tf functionality to modify the position and rotation parameters of the point cloud map. This new frame is then provided to the points map loader instead of the initial frame.
+
+You can solve it by adding the “static_transform_publisher” node in your manager.launch file 
 
     <node
         pkg="tf"
