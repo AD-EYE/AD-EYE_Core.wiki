@@ -147,7 +147,7 @@ NOTE: Pay attention that not all information in this wiki is up to date. If you 
 #### Other
 
 - [ROS message sizes in Simulink](ROS-message-sizes-in-Simulink)
-- [Deactivate ROS logging](LOG-Generation-and-how-to-deactivate-it) 
+- [Disabling ROS logging](LOG-Generation-and-how-to-deactivate-it) 
 - [Video creation](Video-creation)
 - [Retrain a CNN on a custom dataset with ssdCaffe](Retrain-a-CNN-with-ssdCaffe) 
 - [Store static objects layer in a file](Store-static-grid-map-layer-in-file)
