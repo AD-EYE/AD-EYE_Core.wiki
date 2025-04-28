@@ -33,11 +33,11 @@ Different solutions tested:
 
 **S2. Use “--screen” option of “roslaunch”:** to automatically force to screen every node ('roslaunch --screen adeye manager_performance.launch')
 
-> Remove a couple of line of different files , does not impact logs significantly.
+> Remove a couple of lines of different files , does not impact logs significantly.
 
 **S3. Not launching “rosout”:** with “roscore” to avoid certain logs, replacing 'roscore' with 'rosmaster --core'
 
-> Also Remove a couple of line of different files , does not impact logs significantly.
+> Also Remove a couple of lines of different files , does not impact logs significantly.
 
 **S4. Define the log level:** in each Python and C++ file (level = logging.CRITICAL)
 
