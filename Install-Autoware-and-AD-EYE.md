@@ -160,6 +160,10 @@ Melodic:
     cd AD-EYE/ROS_Packages
     catkin_make
 
+If you are getting lots of warnings being treated as errors due to Eigen3 (part of Ouster SDK), just compile with the following option to suppress the warnings:
+
+    catkin_make -DCMAKE_CXX_FLAGS="-w"
+
 **PS:** For compiling only one package use this:
 
 `catkin_make --only-pkg-with-deps <package_name>`
