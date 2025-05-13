@@ -67,19 +67,20 @@ You can solve it by adding the “static_transform_publisher” node in your man
 
    `<arg name="use_local_transform" value="true" />`
 
-  > **how does it works:**  
+   ###### > **how does it works:**  
 
- - The `use_local_transform` parameter applies a local transformation to the map and pose data, improving localization by aligning the **map frame** and the **vehicle's local frame**:
+  - The `use_local_transform` parameter applies a local transformation to the map and pose data, improving localization by aligning the **map frame** and the **vehicle's local frame**:
 
-    - _`use_local_transform` set to **`true`**: Applies a the same transformation made between the original `world` frame and the defined frame, aligning them._
-    - _`use_local_transform` set to **`false`**: Assumes the frames are already aligned, using pose data directly._
+     - _`use_local_transform` set to **`true`**: Applies a the same transformation made between the original `world` frame and the defined frame, aligning them._
+     - _`use_local_transform` set to **`false`**: Assumes the frames are already aligned, using pose data directly._
 
-   > **problematic:** 
+   ###### > **problematic:** 
 
- - If a local transformation is applied but `use_local_transform` is not set to **`true`**, the point cloud map may revert to its initial position when replaying a ROS bag or the car could start drifting from the position it should be.
+  - If a local transformation is applied but `use_local_transform` is not set to **`true`**, the point cloud map may revert to its initial position when replaying a ROS bag or the car could start drifting from the position it should be.
 
-   > **Solution:** 
- - Set `use_local_transform` to **`true`** to consistently apply the local transformation when aligning maps.
+
+   ###### > **Solution:** 
+  - Set `use_local_transform` to **`true`** to consistently apply the local transformation when aligning maps.
 
 ----
 
