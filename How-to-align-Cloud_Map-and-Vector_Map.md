@@ -51,7 +51,7 @@ You can solve it by adding the “static_transform_publisher” node in your man
 
 ### Second Step : How to make the car found its position 
 
-#### 1 - The car localization
+#### A - The car localization
 
 - To enable the car to localize in this new frame, a few modifications are needed.
 
@@ -61,7 +61,7 @@ You can solve it by adding the “static_transform_publisher” node in your man
 
   > After these changes, "base_link" should be connected to "map_temp."
 
-#### 2 - The `use_local_transform` parameter 
+#### B - The `use_local_transform` parameter 
 
 - Finally, in the **localization.launch** file, set the `use_local_transform` parameter to true when launching the **ndt_matching node**:
 
