@@ -20,4 +20,3 @@
 |[Pex2csv_diagram.pptx](files/Pex2csv_diagram.pptx)|
 |[Quick_Start_Files.xlsx](files/Quick_Start_Files.xlsx)|
 |[Traffic_lights_in_vector_maps.pptx](files/Traffic_lights_in_vector_maps.pptx)|
-|[Map_alignement.png](files/Map_alignement.png)|
