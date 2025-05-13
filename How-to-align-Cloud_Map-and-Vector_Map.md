@@ -7,7 +7,7 @@ An frequent issue you might encounter is that the Cloud_Map and Vector_Map aren'
 ----
 
 
-### How to align them
+### First Step : How to align them
 
 This solution involves loading the cloud map frame into a specific new frame (to be used as an intermediate) and then using a node with the ros_tf functionality to modify the position and rotation parameters of the point cloud map. This new frame is then provided to the points map loader instead of the initial frame.
 
@@ -46,6 +46,40 @@ You can solve it by adding the “static_transform_publisher” node in your man
 	- `roslaunch adeye manager_performance_testing.launch`
 
 	- `roslaunch adeye my_rviz.launch`
+
+----
+
+### Second Step : How to make the car found its position 
+
+#### 1 - The car localization
+
+- To enable the car to localize in this new frame, a few modifications are needed.
+
+  - Initially, the Tf tree had two frames: `"World"` and `"map"`, with everything referenced to `"map"`. We added a new frame, "map_temp," where the point cloud map is now referenced, while the vector map remains referenced to "map." The issue is that the car still localizes relative to "map."
+
+  - We need to change this to connect the car `("base_link")` to `"map_temp"`. To do this, modify all references from **`"map"`** or **`"/map"`** to **`"map_temp"`** and **`"/map_temp"`** in the **ndt_matching.cpp** file in Autoware (lines 112, 435, 443, 444, 451, 454, 612, 613, 642, ... to 1374).
+
+  > After these changes, "base_link" should be connected to "map_temp."
+
+#### 2 - The `use_local_transform` parameter 
+
+- Finally, in the **localization.launch** file, set the `use_local_transform` parameter to true when launching the **ndt_matching node**:
+
+   `<arg name="use_local_transform" value="true" />`
+
+  > **how does it works:**  
+
+ - The `use_local_transform` parameter applies a local transformation to the map and pose data, improving localization by aligning the **map frame** and the **vehicle's local frame**:
+
+    - _`use_local_transform` set to **`true`**: Applies a the same transformation made between the original `world` frame and the defined frame, aligning them._
+    - _`use_local_transform` set to **`false`**: Assumes the frames are already aligned, using pose data directly._
+
+   > **problematic:** 
+
+ - If a local transformation is applied but `use_local_transform` is not set to **`true`**, the point cloud map may revert to its initial position when replaying a ROS bag or the car could start drifting from the position it should be.
+
+   > **Solution:** 
+ - Set `use_local_transform` to **`true`** to consistently apply the local transformation when aligning maps.
 
 ----
 
