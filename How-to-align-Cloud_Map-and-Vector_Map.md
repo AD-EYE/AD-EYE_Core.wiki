@@ -84,6 +84,23 @@ You can solve it by adding the “static_transform_publisher” node in your man
 
 ----
 
+### Research of a New Solution (UNFINISHED)
+
+The goal was to find a solution that **avoids creating a new frame**, thus **preventing modifications to the ndt_matching.cpp file** and potentially other parts of Autoware.
+
+- We utilized the existing _**World to Map static transformers**_ in the `map.launch` file to apply the desired translation and rotation directly to the map frame, eliminating the need for a temporary frame.
+
+   - Keep the frame-id reference as `"map"` in the `point_map_loader.cpp`.
+   - Set the `use_local_transform` argument to true in the `ndt_matching` node within the `localization.launch` file.
+
+This approach allows the point cloud to move according to the given arguments while enabling the car to localize itself within the map frame without modifying `ndt_matching.cpp`.
+
+_**The main issue with this solution is that the vector map moves along with the point cloud map, causing misalignment. Attempts to resolve this by modifying the frame-id in `vector_map_loader.cpp` and `vector_map.cpp` have been unsuccessful.**_
+
+> To finalize this solution, we need to find a way to load the vector map in a different frame than the transformed map frame.
+
+----
+
 ### Usefull Websites
 
 About Ros_TF : https://wiki.ros.org/tf#static_transform_publisher
