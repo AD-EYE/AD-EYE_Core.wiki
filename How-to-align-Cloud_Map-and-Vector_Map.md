@@ -113,6 +113,6 @@ _**The main issue with this solution is that the vector map moves along with the
 
 About Ros_TF : https://wiki.ros.org/tf#static_transform_publisher
 
-About Ros_Frame :https://www.ros.org/reps/rep-0105.html
+About Ros_Frame : https://www.ros.org/reps/rep-0105.html
 
 For rotation conversion https://quaternions.online/
