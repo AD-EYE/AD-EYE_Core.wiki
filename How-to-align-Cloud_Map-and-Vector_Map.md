@@ -47,6 +47,8 @@ You can solve it by adding the “static_transform_publisher” node in your man
 
 	- `roslaunch adeye my_rviz.launch`
 
+![Map_alignement](https://github.com/user-attachments/assets/826fb572-b360-46b3-91a3-92d80fd2909e)
+
 ----
 
 ### Second Step : How to make the car found its position 
@@ -57,9 +59,13 @@ You can solve it by adding the “static_transform_publisher” node in your man
 
   - Initially, the Tf tree had two frames: `"World"` and `"map"`, with everything referenced to `"map"`. We added a new frame, "map_temp," where the point cloud map is now referenced, while the vector map remains referenced to "map." The issue is that the car still localizes relative to "map."
 
+ > ![framesTF](https://github.com/user-attachments/assets/aaab8040-696f-4cae-8cf1-9312b84c9b62)
+
   - We need to change this to connect the car `("base_link")` to `"map_temp"`. To do this, modify all references from **`"map"`** or **`"/map"`** to **`"map_temp"`** and **`"/map_temp"`** in the **ndt_matching.cpp** file in Autoware (lines 112, 435, 443, 444, 451, 454, 612, 613, 642, ... to 1374).
 
   > After these changes, "base_link" should be connected to "map_temp."
+
+ > ![framesnew](https://github.com/user-attachments/assets/7001d016-fc27-45b7-813a-d9f10f1a8b56) 
 
 #### B - The `use_local_transform` parameter 
 
@@ -87,6 +93,8 @@ You can solve it by adding the “static_transform_publisher” node in your man
 ### Research of a New Solution (UNFINISHED)
 
 The goal was to find a solution that **avoids creating a new frame**, thus **preventing modifications to the ndt_matching.cpp file** and potentially other parts of Autoware.
+
+ > ![frames](https://github.com/user-attachments/assets/7588bc5c-0e6d-4b2e-9a04-33241b7ec89c)
 
 - We utilized the existing _**World to Map static transformers**_ in the `map.launch` file to apply the desired translation and rotation directly to the map frame, eliminating the need for a temporary frame.
 
