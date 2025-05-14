@@ -30,7 +30,7 @@ You can solve it by adding the “static_transform_publisher” node in your man
 
 	- map_temp is the new **child frame**
 
-	- and 100 is the **frame rate** *(in milliseconds)*
+	- and 100 is the **publishing rate** *(in milliseconds)*
 
 
 - Also , you need to change the “points_map_loader.cpp” file in autoware to get  (at line 351):
