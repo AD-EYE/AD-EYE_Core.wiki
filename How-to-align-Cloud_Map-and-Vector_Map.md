@@ -5,9 +5,59 @@
 An frequent issue you might encounter is that the Cloud_Map and Vector_Map aren't properly aligned when launching a simulation and visualing it with Rviz.
 
 ----
+## First Solution : Manually Moving the PointCloud Map (Recommended)
+
+This method **is the recommended one** as it doesn't require any code modification. The objective here is to use an external open-source software (CloudCompare) to visualize and adjust the point cloud map's position, aligning it with the vector map, and then saving it.
+
+### A - Install CloudCompare
+
+We will install the CloudCompare software, first ensure that **snapd** is installed on your computer (this will make installing CloudCompare easier):
+
+```bashwindow
+sudo apt update
+sudo apt install snapd
+```
+
+Then, install CloudCompare with snap: **`sudo snap install cloudcompare`** (version 2.11.1 is recommended).
+
+#### B - Change Orientation of the PCD Map
+
+ - First we will align the orientation of maps :
+   - **Open your PCD file** in CloudCompare (either drag and drop or select it). You should see the map in the 3D space.
+
+   ![CloudCompMapalignement1](https://github.com/user-attachments/assets/3678d0eb-b31b-49e1-8ded-58b4b3fc978f)
 
 
-### First Step : How to align them
+   - In the _**"DB Tree"**_ section on the left, select your cloud.
+
+   ![CloudCompMapAlignement2](https://github.com/user-attachments/assets/e4228b5f-c3de-4ff1-8ac6-63ed55d81dd2)
+
+
+   - Press **`Ctrl + T`** to open the _**Transformation Window**_.
+   - In the window, go to the _**"Axis,Angle"**_ page.
+
+   ![CloudCompMapAlignement3](https://github.com/user-attachments/assets/1ae4efb1-30c9-4d90-972c-ff8026e48259)
+
+
+   - Here, you can **modify the rotation angle** in degrees to align it with the vector map.
+   - Apply the transformation.
+
+   - **Save it** by pressing **`Ctrl + S`** as a _**"Point Cloud library cloud"**_ file.
+   - **To test it**, you can **visualize it in RVIZ** when launching your simulation.
+
+#### C - Change Position of the PCD Map
+
+ - Once the rotation is properly aligned : 
+
+   - Do the same but to **apply the desired translation** on _the X, Y, and Z axes_. 
+
+_(Don't forget to clear the rotation values before applying the translation, otherwise it will keep changing the orientation of your map.)_
+
+
+----
+## Second Solution : Moving the PointCloud map in the code with Static transform 
+
+### First Step - How to align them
 
 This solution involves loading the cloud map frame into a specific new frame (to be used as an intermediate) and then using a node with the ros_tf functionality to modify the position and rotation parameters of the point cloud map. This new frame is then provided to the points map loader instead of the initial frame.
 
@@ -90,7 +140,7 @@ You can solve it by adding the “static_transform_publisher” node in your man
 
 ----
 
-### Research of a New Solution (UNFINISHED)
+## Third Solution : Research of a New Solution (UNFINISHED)
 
 The goal was to find a solution that **avoids creating a new frame**, thus **preventing modifications to the ndt_matching.cpp file** and potentially other parts of Autoware.
 
