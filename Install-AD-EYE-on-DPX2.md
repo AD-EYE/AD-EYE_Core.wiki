@@ -361,14 +361,14 @@ If `catkin_make` fails to compile on PX2 (for example, when it skips **ouster-sd
    source ~/.bashrc
    ```
 
-4. Retry cleaning the workspace:
+  Retry cleaning the workspace:
    ```
    catkin clean
    ```
 
-5. Verify cleanup: Make sure the `/build` and `/devel` directories are successfully removed before proceeding. Ensure there is only the `/src` directory under `ROS_Packages`.
+4. Verify cleanup: Make sure the `/build` and `/devel` directories are successfully removed before proceeding. Ensure there is only the `/src` directory under `ROS_Packages`.
 
-6. Build using catkin build:
+5. Build using catkin build:
    ```
    catkin build
    ```
