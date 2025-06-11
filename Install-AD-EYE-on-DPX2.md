@@ -337,7 +337,8 @@ Summary: 26 packages finished [13min 6s]
 
 Solution: `sudo apt-get update`, and then followed by `sudo apt-get install -y 'your_missing_package_name'` (in this case it would be `sudo apt-get install ros-kinetic-nmea-msgs`. Note that some packages were not installed when `sudo apt-get install -y ros-kinetic-desktop-full` was executed).
 
-- Alternative Build Method for Failed Compilation on PX2
+
+- Alternative way to install **ouster-ros** or **ouster-sdk** on PX2
 
 If `catkin_make` fails to compile on PX2 (for example, when it skips **ouster-sdk** or any submodules), try using `catkin build` as an alternative method.
 
@@ -345,7 +346,7 @@ If `catkin_make` fails to compile on PX2 (for example, when it skips **ouster-sd
 
 1. Navigate to the ROS_Packages folder:
    ```
-   cd ~/AD-EYE_Core/AD-EYE/ROS_Packages
+   cd /path_to_your_adeye_folder/ROS_Packages
    ```
 
 2. Clean the workspace:
@@ -353,7 +354,7 @@ If `catkin_make` fails to compile on PX2 (for example, when it skips **ouster-sd
    catkin clean
    ```
 
-3. If you get "catkin: command not found" error, install catkin-tools:
+3. (Optional) If you get "catkin: command not found" error, install catkin-tools:
    ```
    sudo apt update
    sudo apt install python3-catkin-tools
@@ -373,6 +374,7 @@ If `catkin_make` fails to compile on PX2 (for example, when it skips **ouster-sd
    ```
 
 **Note:** The `catkin build` command provides better dependency resolution and parallel building capabilities compared to `catkin_make`, which can help resolve compilation issues with complex package dependencies.
+
 
 ## Connection between DPX2 and Prescan (Windows) when testing AD-EYE
 
