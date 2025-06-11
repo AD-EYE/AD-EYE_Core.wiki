@@ -337,6 +337,43 @@ Summary: 26 packages finished [13min 6s]
 
 Solution: `sudo apt-get update`, and then followed by `sudo apt-get install -y 'your_missing_package_name'` (in this case it would be `sudo apt-get install ros-kinetic-nmea-msgs`. Note that some packages were not installed when `sudo apt-get install -y ros-kinetic-desktop-full` was executed).
 
+- Alternative Build Method for Failed Compilation on PX2
+
+If `catkin_make` fails to compile on PX2 (for example, when it skips **ouster-sdk** or any submodules), try using `catkin build` as an alternative method.
+
+**Steps to use catkin build:**
+
+1. Navigate to the ROS_Packages folder:
+   ```
+   cd ~/AD-EYE_Core/AD-EYE/ROS_Packages
+   ```
+
+2. Clean the workspace:
+   ```
+   catkin clean
+   ```
+
+3. If you get "catkin: command not found" error, install catkin-tools:
+   ```
+   sudo apt update
+   sudo apt install python3-catkin-tools
+   source ~/.bashrc
+   ```
+
+4. Retry cleaning the workspace:
+   ```
+   catkin clean
+   ```
+
+5. Verify cleanup: Make sure the `/build` and `/devel` directories are successfully removed before proceeding. Ensure there is only the `/src` directory under `ROS_Packages`.
+
+6. Build using catkin build:
+   ```
+   catkin build
+   ```
+
+**Note:** The `catkin build` command provides better dependency resolution and parallel building capabilities compared to `catkin_make`, which can help resolve compilation issues with complex package dependencies.
+
 ## Connection between DPX2 and Prescan (Windows) when testing AD-EYE
 
 If the connection/communication between the prescan computer (host) and the PX2 is not working but no error messages are displayed on the host computer, it is most likely due to the argument of the command used to setup the connection. The command used is `rosinit('IP_OF_COMPUTER')` where `IP_OF_COMPUTER` can either be the network address or the set name associated with the IP. Due to a Prescan bug, the command should always use the name which is, unless changed, `tegra-ubuntu`. 
