@@ -194,7 +194,7 @@ Processing triggers for libc-bin (2.23-0ubuntu11) ...
 
 ## SSDCaffe
 
-The main steps for installing SSDCaffe are listed [here](../install_guides/Install-Caffe.md). 
+The main steps for installing SSDCaffe are listed [here](https://github.com/AD-EYE/AD-EYE_Core/wiki/Install-Caffe). 
 
 - Note that SSDCaffe requires OpenCV: 
 
@@ -234,14 +234,14 @@ sudo apt-get install libopenblas-dev
 - Clone the SSDCaffe repository and switch to the recomended branch: 
 
 ```
-git clone-b ssd https://github.com/weiliu89/caffe.git ssdcaffe
+git clone -b ssd https://github.com/weiliu89/caffe.git ssdcaffe
 
 cd ~/ssdcaffe
 
 git checkout 4817bf8b4200b35ada8ed0dc378dceaf38c539e4
 ```
 
-- Follow the [Install SSDCAFE](../install_guides/Install-Caffe.md) guide to modify the `Makefile` and `Makefile.config` files. 
+- Follow the [Install SSDCAFE](https://github.com/AD-EYE/AD-EYE_Core/wiki/Install-Caffe) guide to modify the `Makefile` and `Makefile.config` files. 
 
 - Compile the library (so build is generated):
 
