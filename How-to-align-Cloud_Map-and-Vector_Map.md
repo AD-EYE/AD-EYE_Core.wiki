@@ -4,10 +4,41 @@
 
 An frequent issue you might encounter is that the Cloud_Map and Vector_Map aren't properly aligned when launching a simulation and visualing it with Rviz.
 
-----
-## First Solution : Manually Moving the PointCloud Map (Recommended)
+The first solution is about moving the VectorMap towards the Pointcloud map (Recommanded), while the three last solutions are about moving the Pointcloud Map towards the VectorMap.
 
-This method **is the recommended one** as it doesn't require any code modification. The objective here is to use an external open-source software (CloudCompare) to visualize and adjust the point cloud map's position, aligning it with the vector map, and then saving it.
+The two first solution are manually moving , while the two last one try to dynamically move maps (which is impossible with VectorMap).
+
+----
+## First Solution : Manually Moving the VectorMap (Recommended)
+This method **is the recommended one** as it doesn't require any code modification or external software. The objective here is to use an home python script to  adjust the Vector map's position in space, aligning it with the pointcloud map.
+
+![Screenshot from 2025-06-26 15-18-53](https://github.com/user-attachments/assets/b379d085-5e83-4871-a79a-df79c71e584a)
+
+#### A - Change Orientation of the Vector Map
+
+ - First we will align the orientation of maps :
+   - Visualize both your map in RVIZ
+   - **Find the script** : `_shift_VectorMap_coordinates.py_`
+   - Choose the rotation you want
+   - **Execute the script** with the path of the original csv , the `--angle_deg` argument followed by the rotation you want :
+ 
+     ```python3 shift_coordinates.py point.csv --angle_deg -82```
+
+   - You will get a new CSV file named `point_rotated_shifted.csv`, **rename it to `point.csv` and replace the old one in the experiment folder**
+   - **To test it**, you can **visualize back it in RVIZ** when launching your simulation.
+
+#### B - Change Position of the Vector Map
+
+ - Once the rotation is properly aligned : 
+
+   - Do the same but to **apply the desired translation** on _the X, Y, and Z axes_ with the --dy and --dx parameters this time. 
+
+     ```python3 shift_coordinates.py point.csv --dx -31 --dy 58```
+
+----
+## Second Solution : Manually Moving the PointCloud Map 
+
+This method **is also a recommended one** as it also doesn't require any code modification, but it use's an external open-source software (CloudCompare) to visualize and adjust the point cloud map's position, aligning it with the vector map, and then saving it.
 
 ### A - Install CloudCompare
 
@@ -55,7 +86,7 @@ _(Don't forget to clear the rotation values before applying the translation, oth
 
 
 ----
-## Second Solution : Moving the PointCloud map in the code with Static transform 
+## Third Solution : Moving the PointCloud map in the code with Static transform 
 
 ### First Step - How to align them
 
@@ -140,7 +171,7 @@ You can solve it by adding the “static_transform_publisher” node in your man
 
 ----
 
-## Third Solution : Research of a New Solution (UNFINISHED)
+## Fourth Solution : Research of a New Solution (UNFINISHED)
 
 The goal was to find a solution that **avoids creating a new frame**, thus **preventing modifications to the ndt_matching.cpp file** and potentially other parts of Autoware.
 
