@@ -18,7 +18,7 @@ This method **is the recommended one** as it doesn't require any code modificati
 
  - First we will align the orientation of maps :
    - Visualize both your map in RVIZ
-   - **Find the script** : `_shift_VectorMap_coordinates.py_`
+   - **Find the script** : ` _shift_VectorMap_coordinates.py_ ` (probably in `/home/adeye/AD-EYE_Core/Pex_Data_Extraction/pex2csv`)
    - Choose the rotation you want
    - **Execute the script** with the path of the original csv , the `--angle_deg` argument followed by the rotation you want :
  
