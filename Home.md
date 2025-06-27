@@ -23,7 +23,6 @@ NOTE: Pay attention that not all information in this wiki is up to date. If you 
 ## (Main) Contacts
 
 - Naveen Mohan: naveenm@kth.se
-- Konstatin Tyurin : konstaty@kth.se
 
 ---
 
