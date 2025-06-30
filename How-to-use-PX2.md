@@ -16,6 +16,37 @@
        ssh adeye@tegra-b.local
      ```
 
+**If you encounter SSH connection issues** (such as "Missing privilege separation directory: /var/run/sshd"), you need to set up the SSH directory service fix. Run these commands on the PX2:
+
+**Create the systemd service:**
+```
+sudo vim /etc/systemd/system/ssh-directory.service
+```
+**Add this content:**
+```
+[Unit]
+Description=Create SSH privilege separation directory
+Before=ssh.service
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/mkdir -p /var/run/sshd
+ExecStart=/bin/chown root /var/run/sshd
+ExecStart=/bin/chmod 744 /var/run/sshd
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+**Enable and start the service:**
+```
+sudo systemctl enable ssh-directory.service
+sudo systemctl daemon-reload
+sudo systemctl start ssh-directory.service
+```
+
+This fix automatically creates the SSH privilege separation directory at boot time, ensuring future SSH connections work reliably.
 ---
 
 ### Step 2: Change to your Git Branch
