@@ -14,7 +14,7 @@ If work on your own **PC**, clone the BIG adeye repo:
 
     git clone https://github.com/AD-EYE/AD-EYE_Core
 
-If on the **PX2**, clone the SMAILL adeye repo:
+If on the **PX2**, clone the SMALL adeye repo:
 
     git clone git@github.com:AD-EYE/adeye-core.git AD-EYE_Core
 
