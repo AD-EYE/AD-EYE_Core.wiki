@@ -8,12 +8,24 @@ sudo apt install git-lfs
 
 ## Cloning the repository
 
-Clone the AD-EYE repository and checkout to the dev branch
+Clone the AD-EYE repository 
+
+If work on your own **PC**, clone the BIG adeye repo:
 
     git clone https://github.com/AD-EYE/AD-EYE_Core
+
+If on the **PX2**, clone the SMAILL adeye repo:
+
+    git clone git@github.com:AD-EYE/adeye-core.git AD-EYE_Core
+
+
+Checkout to the dev branch
+
     cd AD-EYE_Core
     git checkout dev
     git submodule update --init --recursive
+
+
 
 Fetch and checkout large files with git-lfs
 
