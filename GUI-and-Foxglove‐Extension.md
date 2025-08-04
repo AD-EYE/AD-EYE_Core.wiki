@@ -4,9 +4,7 @@ This wiki page covers the usage of the AD-EYE user interface. We are developing 
 
 To compile and display our panels, we create an "Extension" for Foxglove. The following tutorial is designed to help you manage this GUI
 
-
-<img width="1394" height="890" alt="Screenshot from 2025-08-04 13-35-28" src="https://github.com/user-attachments/assets/e6323331-58a5-4a6f-b7a8-ede5e343b333" />
-
+<img width="1085" height="1023" alt="Screenshot from 2025-08-04 13-38-22" src="https://github.com/user-attachments/assets/8d68e966-e225-4ea8-b697-7a7a61f09054" />
 
 ____________________________________________
 ## Initial Requirements
