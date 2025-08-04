@@ -37,6 +37,8 @@ ____________________________________________
 
 [Foxglove Studio](https://github.com/foxglove/studio) allows developers to create extensions or custom code that is loaded and executed inside the Foxglove Studio application. This can be used to add custom panels. Extensions are authored in TypeScript using the `@foxglove/studio` SDK.
 
+____________________________________________
+
 ## Create custom Panels
 
 To build custom panels, such as domain-specific or project-specific panels, we need the Foxglove extension. For more details, refer to the [Foxglove Panel API documentation](https://docs.foxglove.dev/docs/visualization/extensions/api/panel-api).
