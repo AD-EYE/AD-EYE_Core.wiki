@@ -46,52 +46,52 @@ Custom panels can:
 2. Advertise and publish messages.
 3. Display message information.
 
-### Isolate Project-Specific Panels
+- ### A ) Isolate Project-Specific Panels
 
-- Upon installing Foxglove, default panels provided by `@foxglove/studio-base` are included for project use. However, in the latest version of Foxglove, the `studio-base` package has been deprecated.
+   - Upon installing Foxglove, default panels provided by `@foxglove/studio-base` are included for project use. However, in the latest version of Foxglove, the `studio-base` package has been deprecated.
 
-```sh
-Foxglove-update
-```
+    ```sh
+     Foxglove-update
+    ```
 
    - Our project panels are also developed using `studio-base`, and there is currently no direct option to import them into `foxglove-extension`. Consequently, we must manually write all panels according to the logic and structure of `foxglove-extension`.
 
-### Panel API
+- ### B ) Panel API
 
-- The `PanelAPI` in `studio-base` has been replaced by `PanelExtensionContext`. It exposes properties and methods for writing, accessing a custom panel, and rendering UI updates. This context includes methods to subscribe to messages, receive updates, and configure the panel's settings.
+    - The `PanelAPI` in `studio-base` has been replaced by `PanelExtensionContext`. It exposes properties and methods for writing, accessing a custom panel, and rendering UI updates. This context includes methods to subscribe to messages, receive updates, and configure the panel's settings.
 
-### Publishing a Topic
+- ### C ) Publishing a Topic
 
-- To publish a topic, you need to advertise it first:
+   - To publish a topic, you need to advertise it first:
 
-```typescript
-advertise(topic: string, datatype: string, options?: Record<string, unknown>)
-```
-- Use context.advertise to indicate the intent to publish a specific datatype on a topic. A panel must call context.advertise before being able to publish on the topic using context.publish. Options are specific to the data source.
+    ```typescript
+     advertise(topic: string, datatype: string, options?: Record<string, unknown>)
+    ```
+   - Use context.advertise to indicate the intent to publish a specific datatype on a topic. A panel must call context.advertise before being able to publish on the topic using context.publish. Options are specific to the data source.
 
-```typescript
-context.advertise("/my_image_topic", "sensor_msgs/Image");
-```
+    ```typescript
+     context.advertise("/my_image_topic", "sensor_msgs/Image");
+    ```
 
-- Common datatype definitions are available in the @foxglove/rosmsg-msgs-common package. To use these, install the rosmsg-msgs-common package locally in your GUI directory:
-```
-npm i @foxglove/rosmsg
-npm i @foxglove/rosmsg-msgs-common
-```
+   - Common datatype definitions are available in the @foxglove/rosmsg-msgs-common package. To use these, install the rosmsg-msgs-common package locally in your GUI directory:
+    ```
+     npm i @foxglove/rosmsg
+     npm i @foxglove/rosmsg-msgs-common
+    ```
 
- - Here's an example of how to use it in your code:
-```typescript
-import { ros1 } from "@foxglove/rosmsg-msgs-common";
+   - Here's an example of how to use it in your code:
+    ```typescript
+     import { ros1 } from "@foxglove/rosmsg-msgs-common";
 
-context.advertise?.(currentTopic, "sensor_msgs/Joy", {
-  datatypes: new Map([
-    ["std_msgs/Header", ros1["std_msgs/Header"]],
-    ["std_msgs/Float32", ros1["std_msgs/Float32"]],
-    ["std_msgs/Int32", ros1["std_msgs/Int32"]],
-    ["sensor_msgs/Joy", ros1["sensor_msgs/Joy"]],
-  ]),
-});
-```
+     context.advertise?.(currentTopic, "sensor_msgs/Joy", {
+       datatypes: new Map([
+         ["std_msgs/Header", ros1["std_msgs/Header"]],
+         ["std_msgs/Float32", ros1["std_msgs/Float32"]],
+         ["std_msgs/Int32", ros1["std_msgs/Int32"]],
+         ["sensor_msgs/Joy", ros1["sensor_msgs/Joy"]],
+       ]),
+     });
+    ```
 ____________________________________________
 
 ## Build the panels
