@@ -846,6 +846,23 @@ Before proceeding, check whether `spdlog` is already installed on your system.
      - Verify the version with `protoc --version` (the right one should be the **2.6.1**)
      - Verify that you can compile
 
+## Issue 26: The car lift behaves weirdly when trying to lower the car 
+
+> What are the symptoms?
+
+When trying to lower the car from the lift, the lift platforms only go upwards, or they end up being lowered to different heights.
+
+> How to know if I have this specific issue?
+
+The car lift works generally fine, the platforms are not blocked, but lowering them does not work. This issue is triggered in particular by pressing the buttons momentarily instead of keeping them pressed continuously.
+
+> How do I fix it?
+
+Keep the "Down" button pressed until the lift reaches the top position. Afterwards the plaftorms should start lowering themselves, and the lift should work normally.
+
+Generally when either raising or lowering the lift, keep the respective buttons pressed. Momentary presses and releases of the control buttons can disrupt the controls of the lift, and lead to unexpected behaviour. Always follow the safety instructions.
+
+
 ## One Page Wiki
 
 If you have a issue that is probably listed somewhere on the wiki but you cannot find where use the [one page wiki](One-Page-Wiki). It is a concatenation of all the other pages to allow easy search using `ctrl-f`.
