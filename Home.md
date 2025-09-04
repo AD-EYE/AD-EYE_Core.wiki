@@ -136,7 +136,8 @@ NOTE: Pay attention that not all information in this wiki is up to date. If you 
 - [Create a point cloud map from a rosbag](pointcloud_map_from_rosbag)  
 - [Create map from OpenStreetMap](Create-map-from-OpenStreetMap)  
 - [Add roads and actors to Pex file](Add-road-and-actors-to-Pex-file)  
-- [How to align Cloud_Map and Vector_Map](How-to-align-Cloud_Map-and-Vector_Map)  
+- [How to align Cloud_Map and Vector_Map](How-to-align-Cloud_Map-and-Vector_Map)
+- [Research Proposal GPS position and Maps alignement](Research Proposal : Enhancing Vehicle Localization through Multi‐Sensor Fusion and Dynamic Map and GPS Alignment)
 
 #### Working with City skylines
 
