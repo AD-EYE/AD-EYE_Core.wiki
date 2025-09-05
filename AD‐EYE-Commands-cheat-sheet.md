@@ -1,0 +1,227 @@
+# AD-EYE Commands cheat sheet 
+
+_____________________________________________________________________________________________________________
+
+## GIT COMMANDS LIST :
+
+
+#### DELETING / MOVING / RENAMING
+
+>    - **git reset file**           : Remove file from index but keep modification in workspace
+>    - **git reset --hard HEAD**    : Reset all not commited changes
+>    - **git clean -fd**            : Delete untracked files
+>    - **git checkout --**          : Delete local modification but not untracked files
+>    - **git revert commit**	    : Create new commit that revert modification of specified commit
+>    - **git rm**		    : Remove file from workspace and git index
+>    - **git mv old new**	    : Move or rename file 
+>    - **git tag name**		    : Create new tag for current commit
+
+#### COMMIT
+
+>    - **git add file**              : Add one file to be commited
+>    - **git add -A**                : Add all file to be commited
+>    - **git commit -m "message"**   : New commit (all staged changes)
+>    - **git log**		     : History of all previous commits
+>    - **git diff**		     : Differences between new changes and last commit
+>    - **git diff --cached**	     : Differences between new added changes and last commit
+
+#### BRANCH
+
+>    - **git checkout -b newbranch** : Create new branch
+>    - **git checkout branchname**   : Change branch
+>    - **git branch**		     : See all local and current branchs
+>    - **git branch -r**	     : See all distant branchs
+>    - **git branch -a**	     : See all local and distant branchs
+>    - **git branch -d branchname**  : Delete specified branch
+>    - **git branch -D branchname**  : Force deleting specified branch
+>    - **git show-branch --all**     : See all branchs with more infos
+>    - **git merge branch**	     : Merge branch with current branch
+
+#### USUAL 
+
+>    - **git help**		        : Git wiki for help
+>    - **git status**		        : Current file status
+>    - **git pull**		        : Pull all new change on the branch
+>    - **git push origin newbranch**    : Push commited change
+>    - **git push -u origin newbranch** : Push for the first time a new branch
+
+#### STASH
+
+>    - **git stash**		    : Save current non-validated modification in a temporary stash
+>    - **git stash apply**	    : Reapply modification from the stash
+
+
+#### REPO
+
+>    - **git remote -v**	    : List all remote repo
+>    - **git remote add name url**  : Add news remote repo
+>    - **git fetch**		    : Get all modification from remote repo without merging them automaticaly
+	
+#### SETTINGS
+>    - **git config --global user.name "name"**   : Setting user git name
+>    - **git config --global user.email "email"** : Setting user git email
+	
+
+### Notes :
+
+- **Never use**:
+   > - `git add *`
+   > - the force, `-f`, option with `push`
+
+- **Avoid using:**
+   > - `git add -a`
+   > - `git add .`
+
+
+Always make sure you know what you are staging (`git add`) and committing (`git commit`). In case of doubt use `git status` and, eventually, go back to the git tutorial.
+
+_Try to avoid merges. If one is required, a pull has probably been forgotten._
+
+
+**The most common git commands are represented in the next diagram:**
+
+<p align="center">
+<img src="Images/Git-Commands/Git_Diagram.png" width="400">
+</p>
+
+- _Some other commands can be found [here](Git_hints)_
+- _A tutorial about git can be found [Here](https://marklodato.github.io/visual-git-guide/index-en.html)_
+
+_____________________________________________________________________________________________________________
+
+## ROS Commands list :
+
+
+#### BASIC
+
+>    - **roscore** 			 	: Starts the ROS master, which is necessary for ROS nodes to communicate
+>    - **rosrun [package] [node]** 	 	: Runs a specific node from a package
+>    - **roslaunch [package] [launchfile]** 	: Launches multiple nodes defined in a launch file
+>    - **rosnode list** 			: Lists all active nodes
+>    - **rosnode info [node]** 		 	: Displays information about a specific node
+
+
+#### TOPICS
+
+>    - **rostopic list** 			   : Lists all active topics
+>    - **rostopic info [topic]** 		   : Displays information about a specific topic 
+>    - **rostopic echo [topic]** 		   : Displays messages published to a specific topic 
+>    - **rostopic pub [topic] [msg_type] [args]**  : Publishes a message to a specific topic
+	
+
+#### SERVICES
+
+>    - **rosservice list**		        : Lists all active services
+>    - **rosservice info [service]** 		: Displays information about a specific service
+>    - **rosservice call [service] [args]** 	: Calls a service with specific arguments
+
+
+>    - **rosmsg show [msg_type]** 		: Displays the structure of a message type
+>    - **rossrv show [srv_type]**		: Displays the structure of a service type
+	
+
+#### PARAMS
+
+>    - **rosparam list** 				: Lists all parameters on the parameter server
+>    - **rosparam get [param]**			        : Retrieves the value of a specific parameter
+>    - **rosparam set [param] [value]** 		: Sets the value of a specific parameter
+	
+
+#### VISUALIZATION / DEBUG
+
+>    - **rqt_graph** 				: Opens a graphical interface to visualize nodes, topics, and services
+>    - **rqt_console** 				: Opens a graphical interface to visualize node logs
+>    - **rqt_logger_level**		        : Opens a graphical interface to adjust node log levels
+>    - **rviz** 					: Opens RViz, the 3D visualization tool for ROS
+
+
+#### USUAL / DEV
+
+>    - **catkin_make** 					: Compiles a Catkin workspace
+>    - **source devel/setup.bash** 			: Loads the environment of the Catkin workspace
+>    - **catkin_init_workspace** 				: Initializes a new Catkin workspace
+>    - **catkin_create_pkg [package_name] [dependencies]** : Creates a new Catkin package
+>    - **roscd [package]** 				:  Changes the current directory to a specific package's directory
+>    - **rosed [package] [file]** 				: Opens a file from a specific package in a text editor
+>    - **roscp [package] [file] [destination]** 		: Copies a file from a specific package to a destination
+
+____________
+
+## ROS Commands specific to AD-EYE project   : 
+
+### To launch a ROSBAG simulation 
+
+#### ///////////  REQUIRED  ///////////
+Be sure to have in your launch file:
+
+    <rosparam>
+        use_sim_time: true
+    </rosparam>
+
+
+
+#### ///////////  Launch the simulation  ///////////
+
+ > - `roslaunch adeye my_rviz.launch` **(Launching a preconfigured RIVZ for our project)**
+ > - `roslaunch adeye manager_simulation.launch`  **(Launching the project)**
+
+
+#### ///////////  Start playing the record  ///////////
+ > - `rosbag info Name_of_the_ROSBAG.bag` **(To get infos on the ROSBAG)**
+ > - `rosbag play Name_of_the_ROSBAG.bag --clock --topics /fix /os_cloud_node/imu /os_cloud_node/points` **(Playing ROSBAG with options)**
+
+_Press space in the ROSBAG terminal to pose it_
+
+#### ///////////  Visualize it  ///////////
+- > **Wait a minute** for everithing to be initialized
+- > **Press space** in the ROSBAG terminal to unpose it
+- > **use the 2D estimate tool** in RIVZ to set the starting point of the car
+- > If done right you should see the car start moving , Look if the car is moving 
+
+_____________________________________________________________________________________________________________
+
+## VIM Basic Commands 
+
+#### Entering Insert Mode :
+
+>    - Press i to enter Insert Mode before the cursor
+>    - Press a to enter Insert Mode after the cursor
+>    - Press I to enter Insert Mode at the beginning of the line
+>    - Press A to enter Insert Mode at the end of the line
+
+
+#### Exiting Insert Mode :
+
+>    - Press Esc to return to Normal Mode.
+
+
+#### Saving and Exiting :
+
+>    - To save changes and exit, type 	   : wq and press Enter.
+>    - To exit without saving changes, type   : q! and press Enter.
+>    - To save changes without exiting, type  : w and press Enter.
+
+
+#### Navigation in Normal Mode :
+
+>    - h	: Move left
+>    - j	: Move down
+>    - k	: Move up
+>    - l	: Move right
+>    - 0	: Move to the beginning of the line
+>    - $	: Move to the end of the line
+>    - gg : Move to the beginning of the file
+>    - G	: Move to the end of the file
+
+
+#### Editing in Normal Mode :
+
+>    - dd	: Delete the current line
+>    - yy	: Copy (yank) the current line
+>    - p	: Paste after the cursor
+>    - P	: Paste before the cursor
+>    - u	: Undo the last action
+>    - x	: Delete the character under the cursor
+>    - r	: Replace the character under the cursor (followed by the new character)
+
+_Ctrl + r: Redo the last undone action_
