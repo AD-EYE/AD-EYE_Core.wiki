@@ -46,7 +46,7 @@ NOTE: Pay attention that not all information in this wiki is up to date. If you 
 
 - [Information about AD-EYE](Autonomous-Driving-Intelligence-(ADI))
 - [Information about autoware.ai](Working-on-autoware)
-- [AD‐EYE Commands cheat sheet](AD‐EYE Commands cheat sheet)
+- [AD‐EYE Commands cheat sheet](AD‐EYE-Commands-cheat-sheet)
 
 ### Getting Started
  
