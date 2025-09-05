@@ -19,6 +19,7 @@ NOTE: Pay attention that not all information in this wiki is up to date. If you 
 
 - One drive: [One Drive Link](https://kth-my.sharepoint.com/:f:/r/personal/naveenm_ug_kth_se/Documents/[ADEYE_OD](https://kth-my.sharepoint.com/:f:/r/personal/naveenm_ug_kth_se/Documents/ADEYE_OD?csf=1&web=1&e=b2f6lm)?csf=1&web=1&e=b2f6lm)
 - Trello: [https://trello.com/b/kBRz7fwb/ad-eye](https://trello.com/b/kBRz7fwb/ad-eye)
+- Helping sheet : [AD‐EYE Commands cheat sheet](AD‐EYE-Commands-cheat-sheet)
 
 ## (Main) Contacts
 
@@ -46,7 +47,6 @@ NOTE: Pay attention that not all information in this wiki is up to date. If you 
 
 - [Information about AD-EYE](Autonomous-Driving-Intelligence-(ADI))
 - [Information about autoware.ai](Working-on-autoware)
-- [AD‐EYE Commands cheat sheet](AD‐EYE-Commands-cheat-sheet)
 
 ### Getting Started
  
