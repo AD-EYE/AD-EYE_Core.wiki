@@ -93,7 +93,6 @@ NOTE: Pay attention that not all information in this wiki is up to date. If you 
 
 #### Git
 - [How to use Git on Windows](How-to-use-Git-on-Windows)
-- [Git Commands](Git-Commands)
 - [Git LFS](Git-LFS)
 - [Git Statistics](Git-statistics)
 - [Redoing Git History](Redoing-Git-History)
@@ -138,7 +137,7 @@ NOTE: Pay attention that not all information in this wiki is up to date. If you 
 - [Create map from OpenStreetMap](Create-map-from-OpenStreetMap)  
 - [Add roads and actors to Pex file](Add-road-and-actors-to-Pex-file)  
 - [How to align Cloud_Map and Vector_Map](How-to-align-Cloud_Map-and-Vector_Map)
-- [Research Proposal GPS position and Maps alignement](Research-Proposal--:-Enhancing-Vehicle-Localization-through-Multi‐Sensor-Fusion-and-Dynamic-Map-and-GPS-Alignment)
+- [Research Proposal GPS position and Maps alignement](Research-Proposal-:-Enhancing-Vehicle-Localization-through-Multi‐Sensor-Fusion-and-Dynamic-Map-and-GPS-Alignment)
 
 #### Working with City skylines
 
