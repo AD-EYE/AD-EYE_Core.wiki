@@ -4,82 +4,68 @@ ________________________________________________________________________________
 
 ## GIT COMMANDS LIST :
 
-
 #### DELETING / MOVING / RENAMING
-
->    - **git reset file**           : Remove file from index but keep modification in workspace
->    - **git reset --hard HEAD**    : Reset all not commited changes
->    - **git clean -fd**            : Delete untracked files
->    - **git checkout --**          : Delete local modification but not untracked files
->    - **git revert commit**	    : Create new commit that revert modification of specified commit
->    - **git rm**		    : Remove file from workspace and git index
->    - **git mv old new**	    : Move or rename file 
->    - **git tag name**		    : Create new tag for current commit
+>    - **git reset {file}**           : Remove file from index but keep modification in workspace
+>    - **git reset --hard HEAD**      : Reset all not commited changes
+>    - **git clean -fd**              : Delete untracked files
+>    - **git checkout --**            : Delete local modification but not untracked files
+>    - **git revert {commit}**          : Create new commit that reverts modification of specified commit
+>    - **git rm**              : Remove file from workspace and git index
+>    - **git mv {old} {new}**          : Move or rename file
+>    - **git tag {name}**          : Create new tag for current commit
 
 #### COMMIT
-
->    - **git add file**              : Add one file to be commited
->    - **git add -A**                : Add all file to be commited
->    - **git commit -m "message"**   : New commit (all staged changes)
->    - **git log**		     : History of all previous commits
->    - **git diff**		     : Differences between new changes and last commit
->    - **git diff --cached**	     : Differences between new added changes and last commit
+>    - **git add {file}**              : Add one file to be commited
+>    - **git add -A**                 : Add all files to be commited
+>    - **git commit -m "message"**    : New commit (all staged changes)
+>    - **git log**              : History of all previous commits
+>    - **git diff**              :  Differences between current changes and index
+>    - **git diff --cached**          : Differences between new added changes and last commit
 
 #### BRANCH
+>    - **git checkout {branchname}**  : Change branch
+>    - **git checkout -b {branchname}** : Create new branch and change to it
+>    - **git branch**              : See all local branches
+>    - **git branch -r**          : See all remote branches
+>    - **git branch -a**          : See all local and remote branches
+>    - **git branch -d  {branchname}**  : Delete specified branch
+>    - **git branch -D {branchname}** : Force deleting specified branch
+>    - **git show-branch --all**      : See all branches with more infos
+>    - **git merge {branchname}**     : Merge {branchname} into the current one 
 
->    - **git checkout -b newbranch** : Create new branch
->    - **git checkout branchname**   : Change branch
->    - **git branch**		     : See all local and current branchs
->    - **git branch -r**	     : See all distant branchs
->    - **git branch -a**	     : See all local and distant branchs
->    - **git branch -d branchname**  : Delete specified branch
->    - **git branch -D branchname**  : Force deleting specified branch
->    - **git show-branch --all**     : See all branchs with more infos
->    - **git merge branch**	     : Merge branch with current branch
-
-#### USUAL 
-
->    - **git help**		        : Git wiki for help
->    - **git status**		        : Current file status
->    - **git pull**		        : Pull all new change on the branch
->    - **git push origin newbranch**    : Push commited change
->    - **git push -u origin newbranch** : Push for the first time a new branch
+#### USUAL
+>    - **git help**                    : Git wiki for help
+>    - **git status**                    : Current file status
+>    - **git pull**                    : Pull all new change on the branch
+>    - **git push origin {branchname}**     : Push commited change
+>    - **git push -u origin {newbranch}**   : Push for the first time a new branch
 
 #### STASH
-
->    - **git stash**		    : Save current non-validated modification in a temporary stash
->    - **git stash apply**	    : Reapply modification from the stash
-
+>    - **git stash**            : Save current local modifications in a temporary stash
+>    - **git stash apply**        : Reapply modification from the stash
 
 #### REPO
-
->    - **git remote -v**	    : List all remote repo
->    - **git remote add name url**  : Add news remote repo
->    - **git fetch**		    : Get all modification from remote repo without merging them automaticaly
-	
+>    - **git remote -v**            : List all remote repos
+>    - **git remote add {name} {url}**  : Add new remote repo
+>    - **git fetch**                : Get all modification from remote repo without merging them automaticaly
+    
 #### SETTINGS
 >    - **git config --global user.name "name"**   : Setting user git name
 >    - **git config --global user.email "email"** : Setting user git email
-	
 
 ### Notes :
-
 - **Never use**:
    > - `git add *`
    > - the force, `-f`, option with `push`
-
 - **Avoid using:**
    > - `git add -a`
    > - `git add .`
 
-
 Always make sure you know what you are staging (`git add`) and committing (`git commit`). In case of doubt use `git status` and, eventually, go back to the git tutorial.
 
-_Try to avoid merges. If one is required, a pull has probably been forgotten._
-
+_Make sure to pull the dev/main/master branch before merging, and create pull requests for merging larger features._
 
 **The most common git commands are represented in the next diagram:**
-
 <p align="center">
 <img src="Images/Git-Commands/Git_Diagram.png" width="400">
 </p>
