@@ -82,7 +82,7 @@ ________________________________________________________________________________
 
 >    - **roscore** 			 	: Starts the ROS master, which is necessary for ROS nodes to communicate
 >    - **rosrun [package] [node]** 	 	: Runs a specific node from a package
->    - **roslaunch [package] [launchfile]** 	: Launches multiple nodes defined in a launch file
+>    - **roslaunch [package] [launchfile]** 	: Launches ROS master and multiple nodes defined in a launch file
 >    - **rosnode list** 			: Lists all active nodes
 >    - **rosnode info [node]** 		 	: Displays information about a specific node
 
@@ -92,7 +92,7 @@ ________________________________________________________________________________
 >    - **rostopic list** 			   : Lists all active topics
 >    - **rostopic info [topic]** 		   : Displays information about a specific topic 
 >    - **rostopic echo [topic]** 		   : Displays messages published to a specific topic 
->    - **rostopic pub [topic] [msg_type] [args]**  : Publishes a message to a specific topic
+>    - **rostopic pub [topic] [msg_type] [args]**  : Publishes a message to a specific topic / options : -1 for publishing once, -r for publishing continuously with a given rate (see rostopic pub --help for more info)
 	
 
 #### SERVICES
@@ -127,7 +127,7 @@ ________________________________________________________________________________
 >    - **source devel/setup.bash** 			: Loads the environment of the Catkin workspace
 >    - **catkin_init_workspace** 				: Initializes a new Catkin workspace
 >    - **catkin_create_pkg [package_name] [dependencies]** : Creates a new Catkin package
->    - **roscd [package]** 				:  Changes the current directory to a specific package's directory
+>    - **roscd [package]** 				:  Changes the current working directory to a specific ROS package’s directory
 >    - **rosed [package] [file]** 				: Opens a file from a specific package in a text editor
 >    - **roscp [package] [file] [destination]** 		: Copies a file from a specific package to a destination
 
