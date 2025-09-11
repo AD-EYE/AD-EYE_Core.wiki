@@ -133,36 +133,41 @@ ________________________________________________________________________________
 
 ____________
 
-## ROS Commands specific to AD-EYE project   : 
+## ROS Commands specific to AD-EYE project   :
 
-### To launch a ROSBAG simulation 
+### To launch a ROSBAG simulation
 
 #### ///////////  REQUIRED  ///////////
-Be sure to have in your launch file:
+Be sure to have in your launch file:    
 
     <rosparam>
         use_sim_time: true
     </rosparam>
 
+- This parameter tells all ROS nodes in your launch file to use the simulation time (published on the /clock topic) instead of the system's wall-clock time.
 
+#### ///////////  Launch the simulation  /////////// 
+ > - `roslaunch adeye my_rviz.launch` **(Launching a preconfigured RViz for our project)**
+ > - `roslaunch adeye manager_simulation.launch`  **(Launch the AD-EYE software)**
 
-#### ///////////  Launch the simulation  ///////////
-
- > - `roslaunch adeye my_rviz.launch` **(Launching a preconfigured RIVZ for our project)**
- > - `roslaunch adeye manager_simulation.launch`  **(Launching the project)**
-
-
-#### ///////////  Start playing the record  ///////////
+#### ///////////  Playing back recorded data  ///////////
  > - `rosbag info Name_of_the_ROSBAG.bag` **(To get infos on the ROSBAG)**
  > - `rosbag play Name_of_the_ROSBAG.bag --clock --topics /fix /os_cloud_node/imu /os_cloud_node/points` **(Playing ROSBAG with options)**
 
-_Press space in the ROSBAG terminal to pose it_
+Opions : 
+  - **--clock** , Publishes the clock time from the bag file 
+  - **--topics /fix /os_cloud_node/imu /os_cloud_node/points** , Specifies which topics from the bag file should be published during playback. In this example:
+     - /fix: GPS position topic
+     - /os_cloud_node/imu: IMU (Inertial Measurement Unit) from the LiDAR sensor
+     - /os_cloud_node/points: point cloud data from the LiDAR sensor
+
+_Press space in the ROSBAG terminal to pause it_
 
 #### ///////////  Visualize it  ///////////
 - > **Wait a minute** for everithing to be initialized
-- > **Press space** in the ROSBAG terminal to unpose it
-- > **use the 2D estimate tool** in RIVZ to set the starting point of the car
-- > If done right you should see the car start moving , Look if the car is moving 
+- > **Press space** in the ROSBAG terminal to unpause it
+- > **use the 2D pose estimate tool** in RViz to set the starting point of the car
+- > If done right you should see the car start moving, look if the car is moving
 
 _____________________________________________________________________________________________________________
 
