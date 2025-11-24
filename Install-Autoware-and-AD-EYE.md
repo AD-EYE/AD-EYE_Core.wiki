@@ -44,6 +44,7 @@ Then run:
     bash Helper_Scripts/Install_AD-EYE.bash
 
 You will be prompted git username and token as the different required repositories will be cloned.
+The script checks that correct versions of gcc, g++ and cpp are being used, and will throw an error otherwise. If that happens, see [Known Issues #27](Known-issues-and-possible-workarounds#issue-27-incorrect-versions-of-gcc-g-or-cpp).
 
 ## Manual Installation
 
