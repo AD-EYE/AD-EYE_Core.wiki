@@ -866,7 +866,7 @@ Generally when either raising or lowering the lift, keep the respective buttons 
 
 > What are the symptoms?
 
-If your computer for any reason uses incorrect versions of gcc, g++ or cpp, compilation of autoware will fail. The `Install_AD-EYE.sh" script checks that in the beginning of its run.
+If your computer for any reason uses incorrect versions of gcc, g++ or cpp, compilation of autoware will fail. The `Install_AD-EYE.sh` script checks that in the beginning of its run.
 
 > How do I fix it?
 
