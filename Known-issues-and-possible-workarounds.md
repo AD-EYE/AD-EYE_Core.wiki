@@ -870,7 +870,7 @@ If your computer for any reason uses incorrect versions of gcc, g++ or cpp, comp
 
 > How do I fix it?
 
-Make sure that the `/usr/bin/gcc` symlink points to `gcc-5`, and not a newer version such as gcc-7, by runnng `ls -la /usr/bin/gcc`. Sometimes the link might first go through `/etc/alternatives/gcc`, then pointing back to `gcc-5` in `/usr/bin/`, that is okay. If not, relink it to the correct version using `sudo update-alternatives --config gcc`. If `gcc-5` does not show up in the config list but is otherwise installed, add it to the list with `sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 100`. Same process applies to g++ and cpp.
+Make sure that the `/usr/bin/gcc` symlink points to `gcc-5`, and not a newer version such as `gcc-7`, by runnng `ls -la /usr/bin/gcc`. Sometimes the link might first go through `/etc/alternatives/gcc`, then pointing back to `gcc-5` in `/usr/bin/`, that is okay. If not, relink it to the correct version using `sudo update-alternatives --config gcc`. If `gcc-5` does not show up in the config list but is otherwise installed, add it to the list with `sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 100`. Same process applies to g++ and cpp.
 
 ## One Page Wiki
 
