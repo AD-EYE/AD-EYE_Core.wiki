@@ -872,6 +872,17 @@ If your computer for any reason uses incorrect versions of gcc, g++ or cpp, comp
 
 Make sure that the `/usr/bin/gcc` symlink points to `gcc-5`, and not a newer version such as `gcc-7`, by runnng `ls -la /usr/bin/gcc`. Sometimes the link might first go through `/etc/alternatives/gcc`, then pointing back to `gcc-5` in `/usr/bin/`, that is okay. If not, relink it to the correct version using `sudo update-alternatives --config gcc`. If `gcc-5` does not show up in the config list but is otherwise installed, add it to the list with `sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 100`. Same process applies to g++ and cpp.
 
+## Issue 27: Compilation of autoware fails due to incorrect Eigen library versions
+
+> What are the symptoms?
+
+Compilation fails, with errors pointing to Eigen-related classes, example error:
+`/usr/local/include/eigen3/Eigen/src/misc/RealSvd2x2.h:19:6: error: redefinition of ‘template<class MatrixType, class RealScalar, class Index> void Eigen::internal::real_2x2_jacobi_svd(const MatrixType&, Index, Index, Eigen::JacobiRotation<RealScalar>*, Eigen::JacobiRotation<RealScalar>*)’`
+
+> How do I fix it?
+
+Reinstall Eigen - might need manual installation, in which case use: https://gitlab.com/libeigen/eigen/-/releases/3.3.9 and compile it manually as per instructions in the INSTALL file. For the version to fully take you might need to first uninstall it with apt, then purge the remains in `/usr/local/include`.
+
 ## One Page Wiki
 
 If you have a issue that is probably listed somewhere on the wiki but you cannot find where use the [one page wiki](One-Page-Wiki). It is a concatenation of all the other pages to allow easy search using `ctrl-f`.
