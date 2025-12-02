@@ -881,7 +881,7 @@ Compilation fails, with errors pointing to Eigen-related classes, example error:
 
 > How do I fix it?
 
-Reinstall Eigen - might need manual installation, in which case use: https://gitlab.com/libeigen/eigen/-/releases/3.3.9 and compile it manually as per instructions in the INSTALL file. For the version to fully take you might need to first uninstall it with apt, then purge the remains in `/usr/local/include`.
+Reinstall Eigen - might need manual installation, in which case use: https://gitlab.com/libeigen/eigen/-/releases/3.3.9 and compile it manually as per instructions in the INSTALL file. For the correct version installation to fully take you might need to first uninstall it and related packages with apt (`sudo apt remove libeigen3-dev ros-kinetic-eigen-conversions ros-kinetic-tf2-eigen`), then purge the remains in `/usr/local/include` and `/usr/include/` (either could still house directories called `eigen3`). **Afterwards**, manually install the library, then, finally, rerun `rosdep` as per the autoware installation instructions. Curiously, sometimes you might need to also install the package `ros-kinetic-velodyne` which is not always picked up by `rosdep`.
 
 ## One Page Wiki
 
