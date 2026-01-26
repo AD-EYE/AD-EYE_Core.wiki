@@ -14,13 +14,3 @@ The latest combination of versions that have been tested together.
 |Matlab|2019a|
 | PreScan|2020.1|
 |SketchUp|2019|
-
-# Credentials
-
-
-## Cities skylines: steam account
-
-    Username: naveenm123
-    Password:  Mechatronics1!
-
-
