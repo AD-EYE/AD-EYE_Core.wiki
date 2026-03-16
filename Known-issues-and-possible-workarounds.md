@@ -886,9 +886,11 @@ Reinstall Eigen - might need manual installation, in which case use: https://git
 ## Issue 28: VM does not start as the virtio-win ISO file is missing.
 
 > What are the symptoms?
+
 Sometimes, the virtio-win-[version_number].iso file (I/O drivers) can go missing. It's usually places in the Downloads/ directory and can be accidentally deleted. Attempting to start the VM results will throw an error, also naming the missing version of the drivers.
 
 > How do I fix it?
+
 Find the correct version of the driver file and put it in the correct directory. Here is an example repository with various different versions:
 https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/
 
