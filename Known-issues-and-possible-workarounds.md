@@ -883,6 +883,15 @@ Compilation fails, with errors pointing to Eigen-related classes, example error:
 
 Reinstall Eigen - might need manual installation, in which case use: https://gitlab.com/libeigen/eigen/-/releases/3.3.9 and compile it manually as per instructions in the INSTALL file. For the correct version installation to fully take you might need to first uninstall it and related packages with apt (`sudo apt remove libeigen3-dev ros-kinetic-eigen-conversions ros-kinetic-tf2-eigen`), then purge the remains in `/usr/local/include` and `/usr/include/` (either could still house directories called `eigen3`). **Afterwards**, manually install the library, then, finally, rerun `rosdep` as per the autoware installation instructions. Curiously, sometimes you might need to also install the package `ros-kinetic-velodyne` which is not always picked up by `rosdep`.
 
+## Issue 28: VM does not start as the virtio-win ISO file is missing.
+
+> What are the symptoms?
+Sometimes, the virtio-win-[version_number].iso file (I/O drivers) can go missing. It's usually places in the Downloads/ directory and can be accidentally deleted. Attempting to start the VM results will throw an error, also naming the missing version of the drivers.
+
+> How do I fix it?
+Find the correct version of the driver file and put it in the correct directory. Here is an example repository with various different versions:
+https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/
+
 ## One Page Wiki
 
 If you have a issue that is probably listed somewhere on the wiki but you cannot find where use the [one page wiki](One-Page-Wiki). It is a concatenation of all the other pages to allow easy search using `ctrl-f`.
